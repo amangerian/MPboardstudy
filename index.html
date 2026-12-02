@@ -6692,6 +6692,118 @@ const GAMES = [
         ]
       }
     ]
+  },
+  // OCD Jeopardy (Dec 2026): a whole board on OCD plus one category on hair
+  // pulling and skin picking. Written to avoid every fact on Anxiety & OCD
+  // Jeopardy and the other boards. Sources: DSM-5-TR; FDA labels (Zoloft, Prozac,
+  // fluvoxamine, Anafranil, Paxil); APA OCD guideline 2007 + 2013 watch; original
+  // studies cited per clue. Wizard-ready and fact-checked by a separate pass.
+  {
+    id: "ocd-jeopardy",
+    title: "OCD Jeopardy",
+    kind: "Jeopardy",
+    blurb: "A whole board on OCD: what obsessions and compulsions are really about, diagnosis and look-alikes, course and brain circuits, the medication evidence, ERP and neuromodulation, and one round on hair pulling and skin picking.",
+    tags: ["Board review", "6 categories", "30 clues + Final"],
+    subtitle: "Obsessions & Compulsions · Diagnosis & Differential · Course & Circuits · Medications · ERP & Beyond · Picking & Pulling · Final Jeopardy",
+    categories: [
+      {
+        name: "Obsessions & Compulsions",
+        clues: [
+          // Abramowitz & Jacoby, J Obsessive Compuls Relat Disord 2014;3:140-149 (scrupulosity)
+          { value: 100, clue: "Obsessive fear of having sinned or offended God, with repeated confessing or praying for forgiveness, is called this.", answer: "What is scrupulosity? It is the religious and moral form of OCD and responds to the same ERP approach. Clergy can be helpful partners in setting exposure goals.", short: "Scrupulosity", decoys: ["Hyperreligiosity", "Moral injury"] },
+          // Shafran, Thordarson & Rachman, J Anxiety Disord 1996
+          { value: 200, clue: "Believing that thinking about a car crash makes one more likely, or that a violent thought is as bad as a violent act, is called this.", answer: "What is thought-action fusion? It has a likelihood form and a moral form. Cognitive therapy for OCD tests the belief directly, for example by deliberately thinking the feared thought.", short: "Thought-action fusion", decoys: ["Catastrophizing", "Emotional reasoning"] },
+          // Summerfeldt, J Clin Psychol 2004; Coles et al., Behav Res Ther 2003
+          { value: 300, clue: "Many ordering and symmetry rituals are driven not by fear of harm but by this uncomfortable sense that things feel not just right.", answer: "What is incompleteness? Harm avoidance and incompleteness are the two core motivations described in OCD. Incompleteness and not-just-right experiences are especially common when OCD occurs with tics.", short: "Incompleteness", decoys: ["Harm avoidance", "Disgust sensitivity"] },
+          // DSM-5-TR OCD; Fairbrother et al., J Clin Psychiatry 2022;83(2):21m14006 (perinatal harm thoughts)
+          { value: 400, clue: "A new mother is horrified by unwanted images of drowning her baby and avoids bath time. Unlike delusions in postpartum psychosis, these thoughts are this.", answer: "What is ego-dystonic? She recognizes the thoughts as foreign and repugnant, and avoids the trigger to protect the baby. Intrusive harm thoughts of this kind are not linked to a higher risk of harming the child, whereas postpartum psychosis is a psychiatric emergency.", short: "Ego-dystonic", decoys: ["Ego-syntonic", "Mood-congruent"] },
+          // van den Hout & Kindt, Behav Res Ther 2003; Radomsky et al., Behav Res Ther 2014
+          { value: 500, clue: "Experiments show that repeated checking lowers this, even though memory accuracy stays the same.", answer: "What is memory confidence (along with vividness and detail)? Checking more makes people trust their memory less, which drives still more checking. This is one reason response prevention, not reassurance, breaks the cycle.", short: "Memory confidence", decoys: ["Memory accuracy", "Attention span"] }
+        ]
+      },
+      {
+        name: "Diagnosis & Differential",
+        clues: [
+          // DSM-5 (2013) / DSM-5-TR chapter structure
+          { value: 100, clue: "DSM-5 moved OCD out of this chapter and into a new obsessive-compulsive and related disorders chapter.", answer: "What is anxiety disorders? The new chapter also holds body dysmorphic disorder, hoarding disorder, trichotillomania, excoriation disorder, and substance- or medical-condition-induced forms.", short: "Anxiety disorders", decoys: ["Mood disorders", "Somatoform disorders"] },
+          // DSM-5-TR OCD specifiers
+          { value: 200, clue: "Besides insight, DSM-5-TR lets you add this OCD specifier when the patient has a current or past tic disorder.", answer: "What is tic-related? Tic-related OCD is more common in males with childhood onset, and symmetry and just-right symptoms are typical. Tourette disorder, OCD and ADHD frequently co-occur.", short: "Tic-related", decoys: ["Childhood onset", "With catatonia"] },
+          // Goodman et al., Arch Gen Psychiatry 1989 (Y-BOCS)
+          { value: 300, clue: "The Y-BOCS severity scale has 10 items, each scored 0 to 4, giving this maximum total.", answer: "What is 40? Five items cover obsessions and five cover compulsions: time, interference, distress, resistance and control. A symptom checklist is completed first. There is a children's version, the CY-BOCS.", short: "40", decoys: ["27", "52"] },
+          // DSM-5-TR stereotypic movement disorder and OCD differential
+          { value: 400, clue: "Rhythmic hand flapping that soothes a child, isn't preceded by an urge and isn't driven by an obsession is this, not a compulsion.", answer: "What is a stereotypy? Stereotypies are rhythmic, start early and often seem soothing. Tics are sudden, nonrhythmic and often preceded by an urge. Compulsions are aimed at neutralizing an obsession or following a rigid rule.", short: "Stereotypy", decoys: ["Complex motor tic", "Akathisia"] },
+          // Rascovsky et al., Brain 2011 (bvFTD criteria)
+          { value: 500, clue: "A 61-year-old with no psychiatric history develops rigid new rituals, apathy and disinhibition. Consider this before diagnosing late-onset OCD.", answer: "What is behavioral variant frontotemporal dementia? Compulsive or ritualistic behavior is one of its six core features, along with disinhibition, apathy, loss of empathy, hyperorality and executive deficits. New OCD symptoms late in life call for a neurologic work-up.", short: "Behavioral variant FTD", decoys: ["Alzheimer disease", "Lewy body dementia"] }
+        ]
+      },
+      {
+        name: "Course & Circuits",
+        clues: [
+          // Saxena & Rauch, Psychiatr Clin North Am 2000; Menzies et al., Neurosci Biobehav Rev 2008
+          { value: 100, clue: "Functional imaging in OCD most consistently shows hyperactivity in this prefrontal region just above the eyes.", answer: "What is the orbitofrontal cortex? It is part of the cortico-striato-thalamo-cortical loop, along with the caudate, thalamus and anterior cingulate. The hyperactivity falls with successful treatment by medication or ERP.", short: "Orbitofrontal cortex", decoys: ["Primary visual cortex", "Posterior parietal cortex"] },
+          // DSM-5-TR OCD course
+          { value: 200, clue: "Without treatment, OCD most often follows this course.", answer: "What is chronic, with waxing and waning symptoms? DSM-5-TR notes that some patients have an episodic course and a minority deteriorate. Remission without treatment is uncommon in adults.", short: "Chronic, waxing and waning", decoys: ["Episodic, full remission", "Steadily progressive"] },
+          // Ruscio et al., Mol Psychiatry 2010 (NCS-R); DSM-5-TR OCD development and course
+          { value: 300, clue: "In the U.S. National Comorbidity Survey Replication, OCD began at this mean age.", answer: "What is about 19 or 20 (19.5 years)? The median was 18, and nearly a quarter of males began before age 10. New onsets after the early 30s are rare and should prompt a medical look.", short: "About 20", decoys: ["About 10", "About 35"] },
+          // Swedo et al., Am J Psychiatry 1989; Asbahr et al., Am J Psychiatry 1998
+          { value: 400, clue: "Obsessions and compulsions are common in this autoimmune movement disorder of rheumatic fever.", answer: "What is Sydenham chorea? In controlled studies, OCD symptoms were far more frequent with Sydenham chorea than with rheumatic fever without chorea. It is a model for basal ganglia involvement in OCD.", short: "Sydenham chorea", decoys: ["Huntington disease", "Wilson disease"] },
+          // Mataix-Cols et al., JAMA Psychiatry 2013; van Grootheest et al., Twin Res Hum Genet 2005
+          { value: 500, clue: "Large Swedish family and twin data put the heritability of OCD at roughly this.", answer: "What is about 50% (about 0.47)? The rest of the risk is mostly environmental factors that relatives don't share. First-degree relatives have several times the general population risk.", short: "About 50%", decoys: ["About 10%", "About 90%"] }
+        ]
+      },
+      {
+        name: "Medications",
+        clues: [
+          // APA OCD Practice Guideline 2007 and 2013 Guideline Watch
+          { value: 100, clue: "Compared with doses for depression, effective SSRI doses for OCD are usually this.", answer: "What is higher? Patients often need the upper end of the labeled range, or beyond it with monitoring. Response is slow, so a trial needs adequate dose and time before it is judged.", short: "Higher", decoys: ["Lower", "About the same"] },
+          // FDA labels: Zoloft (OCD age 6+), Luvox/fluvoxamine (8+), Prozac (7+), Anafranil (10+)
+          { value: 200, clue: "This SSRI is FDA-approved for OCD in children as young as 6.", answer: "What is sertraline? Fluoxetine is approved from age 7, fluvoxamine from 8 and clomipramine from 10. Paroxetine has an adult OCD indication only.", short: "Sertraline", decoys: ["Fluvoxamine", "Paroxetine"] },
+          // Zohar & Judge, Br J Psychiatry 1996; Skapinakis et al., Lancet Psychiatry 2016
+          { value: 300, clue: "Clomipramine looks stronger against placebo, but in head-to-head trials against SSRIs it is this.", answer: "What is about equally effective? It is also less well tolerated (anticholinergic effects, weight gain, cardiac and seizure risk, lethality in overdose), so SSRIs come first.", short: "About equally effective", decoys: ["Clearly more effective", "Clearly less effective"] },
+          // Bloch et al., Mol Psychiatry 2006; Veale et al., BMC Psychiatry 2014
+          { value: 400, clue: "For OCD that responds poorly to an SRI, the best-studied augmentation is a low dose of this drug class.", answer: "What are antipsychotics (risperidone and aripiprazole have the best evidence)? About a third of SRI-refractory patients respond. Patients with comorbid tics may benefit most.", short: "Antipsychotics", decoys: ["Mood stabilizers", "Benzodiazepines"] },
+          // Balant-Gorgia et al., Clin Pharmacokinet 1991 (clomipramine)
+          { value: 500, clue: "Clomipramine strongly blocks serotonin reuptake, but its active metabolite desmethylclomipramine mainly blocks reuptake of this.", answer: "What is norepinephrine? The metabolite adds noradrenergic effects and side effects. Fluvoxamine is sometimes combined with clomipramine to shift the ratio toward the parent drug, which requires level monitoring.", short: "Norepinephrine", decoys: ["Serotonin", "Dopamine"] }
+        ]
+      },
+      {
+        name: "ERP & Beyond",
+        clues: [
+          // Lebowitz, Scharfstein & Jones, Depress Anxiety 2014; Wu et al., Clin Psychol Rev 2016
+          { value: 100, clue: "Parents who answer the same reassurance questions, wait through rituals or buy extra soap are doing this, which predicts worse OCD.", answer: "What is family accommodation? It is reported in most families of people with OCD and is linked to greater severity and poorer treatment response. Family-based CBT teaches relatives to reduce it.", short: "Family accommodation", decoys: ["Expressed emotion", "Enmeshment"] },
+          // Foa et al., Exposure and Response (Ritual) Prevention for OCD; APA OCD guideline 2007
+          { value: 200, clue: "When the feared outcome, like causing a fatal fire, can't be faced in real life, ERP uses this form of exposure.", answer: "What is imaginal exposure? The patient writes and repeatedly listens to or rereads a script of the feared scenario, usually alongside in vivo exposure to real triggers such as leaving the stove unchecked.", short: "Imaginal exposure", decoys: ["Interoceptive exposure", "Systematic desensitization"] },
+          // Craske et al., Behav Res Ther 2014 (inhibitory learning)
+          { value: 300, clue: "The inhibitory learning model says exposure works best when it maximizes this, rather than waiting for anxiety to fall.", answer: "What is expectancy violation? The patient sets a specific prediction, then tests it, and learns most when the feared outcome doesn't happen. Habituation within a session does not predict outcome well.", short: "Expectancy violation", decoys: ["Within-session habituation", "Cognitive restructuring"] },
+          // FDA HDE H050003 (Medtronic Reclaim DBS, 2009) and its clinical summary; Greenberg et al., Mol Psychiatry 2010
+          { value: 400, clue: "Deep brain stimulation for severe refractory OCD under the 2009 FDA humanitarian device exemption targets this site.", answer: "What is the ventral capsule/ventral striatum (anterior limb of the internal capsule)? In the device's pivotal data about half responded at 12 months. The subthalamic nucleus has been studied too, but it is not the approved target.", short: "Ventral capsule/striatum", decoys: ["Subgenual cingulate", "Ventral intermediate thalamus"] },
+          // Mataix-Cols et al., World Psychiatry 2016 (consensus definitions)
+          { value: 500, clue: "International consensus defines treatment response in OCD as at least this percentage drop in Y-BOCS score.", answer: "What is 35% (plus a CGI-Improvement of much or very much improved)? A 25 to 35% drop (with at least minimal CGI improvement) counts as partial response. Remission means a Y-BOCS of 12 or lower plus a CGI-Severity of normal or borderline, for at least a week.", short: "35%", decoys: ["25%", "50%"] }
+        ]
+      },
+      {
+        name: "Picking & Pulling",
+        clues: [
+          // Flessner et al., Behav Res Ther 2008 (MIST-A); DSM-5-TR trichotillomania
+          { value: 100, clue: "Hair pulling done without awareness while reading or watching TV is called this pulling style.", answer: "What is automatic pulling? Focused pulling is deliberate and aimed at an urge or emotion. Most people do both, and skin picking shows the same split. Treatment targets each: awareness training for automatic, emotion regulation for focused.", short: "Automatic pulling", decoys: ["Focused pulling", "Ritual pulling"] },
+          // Woods & Twohig 2008; Mansueto et al., Clin Psychol Rev 1997 (ComB model)
+          { value: 200, clue: "Wearing gloves while watching TV or covering mirrors to block pulling or picking is this behavioral technique.", answer: "What is stimulus control? It changes the setting to make pulling or picking harder, and is used with habit reversal. A barrier is different from an action done in place of the habit.", short: "Stimulus control", decoys: ["Competing response", "Awareness training"] },
+          // Rakowska et al., Acta Derm Venereol 2014 (trichoscopy of trichotillomania); DSM-5-TR differential
+          { value: 300, clue: "Exclamation-mark hairs on trichoscopy point to this condition rather than trichotillomania.", answer: "What is alopecia areata? Trichotillomania instead shows hairs broken at different lengths, coiled and flame hairs, and the V-sign. A scalp biopsy can help when the picture is unclear.", short: "Alopecia areata", decoys: ["Tinea capitis", "Traction alopecia"] },
+          // DSM-5-TR excoriation disorder and delusional disorder, somatic type
+          { value: 400, clue: "A man with no drug use is sure bugs live under his skin and digs at it to remove them despite normal work-ups.", answer: "What is delusional parasitosis (delusional disorder, somatic type)? The picking serves a fixed false belief, so excoriation disorder isn't diagnosed. Rule out stimulant use, which causes formication, and actual infestation such as scabies.", short: "Delusional parasitosis", decoys: ["Excoriation disorder", "Body dysmorphic disorder"] },
+          // Vaughan, Sawyers & Scott, Surgery 1968; Gorter et al., Pediatr Surg Int 2010
+          { value: 500, clue: "A trichobezoar whose tail extends from the stomach into the small bowel is called this.", answer: "What is Rapunzel syndrome? Trichobezoars come from swallowing pulled hair (trichophagia), seen in a minority with trichotillomania. They can cause obstruction or perforation and usually need surgical removal.", short: "Rapunzel syndrome", decoys: ["Bouveret syndrome", "Ogilvie syndrome"] }
+        ]
+      },
+      {
+        name: "Final Jeopardy ★",
+        clues: [
+          // POTS Team, JAMA 2004
+          { value: 1000, clue: "In the 2004 Pediatric OCD Treatment Study, this arm had the highest remission rate.", answer: "What is CBT plus sertraline? Remission was about 54% with the combination, 39% with CBT alone, 21% with sertraline alone and 4% with placebo. CBT alone and sertraline alone did not differ significantly from each other, and on remission the combination's edge over CBT alone was not statistically significant either. Guidelines recommend CBT with ERP first for mild to moderate pediatric OCD.", short: "CBT plus sertraline", decoys: ["CBT alone", "Sertraline alone"] }
+        ]
+      }
+    ]
   }
 ];
 /* ===================== END GAME REGISTRY ===================== */
