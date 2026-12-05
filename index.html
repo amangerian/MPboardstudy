@@ -3768,6 +3768,383 @@
   .cr-beta { display: inline-block; margin-left: 10px; padding: 2px 7px; border: 1px solid var(--cr-amber); color: var(--cr-amber); font-size: 11px; font-weight: 700; letter-spacing: 1.5px; vertical-align: middle; font-family: var(--cr-sans); text-transform: uppercase; }
   .game-card .beta-badge { display: inline-block; margin-left: 10px; vertical-align: middle; padding: 2px 8px; border: 1px solid #8a5d00; color: #8a5d00; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; background: transparent; }
   @media (max-width: 820px) { .cr-chap-cols { grid-template-columns: minmax(0, 1fr); } }
+  /* ============================================================
+   * GROW YOUR KIDNEY (lecture game, format: "lecture")
+   * A warm, paper-light deck: it projects well in a lit room. All of
+   * it is scoped to #lecView, #kqWin, .kq-phone and the .kidney hub card.
+   * The presenter view is a fixed 1600 x 900 canvas scaled to the
+   * window, so every slide looks the same on any laptop or projector.
+   * ============================================================ */
+  :root {
+    --kq-paper: #fbf5ec;
+    --kq-card: #fffdf9;
+    --kq-ink: #2b1d1c;
+    --kq-ink-soft: #6b5552;
+    --kq-line: #e8d8c5;
+    --kq-line-strong: #d6bfa6;
+    --kq-red: #b8433f;
+    --kq-red-deep: #8f2f2c;
+    --kq-teal: #2a7f86;
+    --kq-amber: #b07d12;
+    --kq-gold: #f2c230;
+    --kq-ok: #2e8b57;
+    --kq-ok-bg: #e4f3e8;
+    --kq-no-bg: #f8e3df;
+    --kq-sans: 'Avenir Next', 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  }
+  html.lec-active, html.lec-active body { background: #e9dfd2; overflow: hidden; }
+  #lecView { position: fixed; inset: 0; z-index: 5; color: var(--kq-ink); font-family: var(--kq-sans); }
+  #lecView button { font-family: inherit; }
+  .kq-canvas {
+    position: absolute; left: 50%; top: 50%; width: 1600px; height: 900px;
+    transform-origin: 50% 50%;
+    background: var(--kq-paper);
+    background-image: radial-gradient(ellipse 70% 60% at 85% 0%, rgba(242,194,48,.10), transparent 70%),
+                      radial-gradient(ellipse 60% 50% at 0% 100%, rgba(184,67,63,.07), transparent 70%);
+    display: grid; grid-template-rows: 62px minmax(0, 1fr) auto;
+    box-shadow: 0 10px 60px rgba(60,30,20,.25);
+    overflow: hidden;
+  }
+
+  /* ---- top bar ---- */
+  .kq-top {
+    display: flex; align-items: center; gap: 14px; padding: 0 22px;
+    border-bottom: 1px solid var(--kq-line); background: rgba(255,253,249,.85);
+    position: relative;
+  }
+  .kq-top a.kq-back {
+    color: var(--kq-ink-soft); text-decoration: none; font-size: 14px; font-weight: 700;
+    letter-spacing: 1.2px; text-transform: uppercase; border: 1px solid var(--kq-line-strong);
+    border-radius: 20px; padding: 6px 14px; white-space: nowrap;
+  }
+  .kq-top a.kq-back:hover { color: var(--kq-red); border-color: var(--kq-red); }
+  .kq-brand { font: italic 900 22px Georgia, serif; color: var(--kq-red); white-space: nowrap; }
+  .kq-sections { display: flex; gap: 6px; margin-left: 8px; }
+  .kq-sec {
+    border: 1px solid var(--kq-line-strong); background: transparent; color: var(--kq-ink-soft);
+    border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 700; cursor: pointer; letter-spacing: .4px;
+  }
+  .kq-sec:hover { border-color: var(--kq-ink); color: var(--kq-ink); }
+  .kq-sec.on { background: var(--sec, var(--kq-ink)); border-color: var(--sec, var(--kq-ink)); color: #fff; }
+  .kq-count { font-size: 14px; color: var(--kq-ink-soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .kq-spacer { flex: 1; }
+  .kq-tbtn {
+    border: 1px solid var(--kq-line-strong); background: var(--kq-card); color: var(--kq-ink);
+    border-radius: 10px; padding: 7px 12px; font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap;
+  }
+  .kq-tbtn:hover { border-color: var(--kq-red); color: var(--kq-red); }
+  .kq-tbtn.room-live { border-color: var(--kq-ok); color: var(--kq-ok); }
+  .kq-tbtn.arrow { font-size: 18px; padding: 5px 14px; }
+  .kq-progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 4px; display: flex; gap: 2px; }
+  .kq-progress i { flex: 1; background: var(--kq-line); }
+  .kq-progress i.done { background: var(--sec, var(--kq-ink-soft)); opacity: .55; }
+  .kq-progress i.now { background: var(--sec, var(--kq-ink)); opacity: 1; }
+
+  /* ---- stage ---- */
+  .kq-stage { position: relative; overflow: hidden; padding: 30px 56px 18px; --fs: 1; }
+  .kq-slide { height: 100%; display: flex; flex-direction: column; font-size: calc(25px * var(--fs)); line-height: 1.4; }
+  .kq-kicker {
+    font-size: calc(15px * var(--fs)); font-weight: 800; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--sec, var(--kq-red));
+  }
+  .kq-title {
+    font: 900 calc(48px * var(--fs))/1.12 Georgia, serif; color: var(--kq-ink);
+    margin: 4px 0 calc(18px * var(--fs));
+  }
+  .kq-k-lecture .kq-body { margin-bottom: 14px; }
+  .kq-body { flex: 0 0 auto; display: flex; flex-direction: column; gap: calc(16px * var(--fs)); }
+  .kq-body.split { display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); gap: 34px; align-items: start; }
+  .kq-body.split > .kq-col { display: flex; flex-direction: column; gap: calc(16px * var(--fs)); min-width: 0; }
+  .kq-src { margin-top: auto; font-size: 14px; color: var(--kq-ink-soft); border-top: 1px solid var(--kq-line); padding-top: 8px; }
+  .kq-src b { letter-spacing: 1.5px; text-transform: uppercase; font-size: 12px; margin-right: 8px; }
+
+  .kq-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .kq-stat { background: var(--kq-card); border: 2px solid var(--kq-line); border-radius: 18px; padding: 16px 20px; text-align: center; }
+  .kq-stat .big { font: 900 calc(44px * var(--fs)) Georgia, serif; color: var(--sec, var(--kq-red)); }
+  .kq-stat .lab { font-size: calc(17px * var(--fs)); color: var(--kq-ink-soft); margin-top: 2px; }
+  .kq-cols { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); gap: 20px; }
+  .kq-colcard { background: var(--kq-card); border: 1px solid var(--kq-line); border-top: 5px solid var(--sec, var(--kq-red)); border-radius: 14px; padding: 14px 20px 16px; }
+  .kq-colcard h4 { margin: 0 0 8px; font-size: calc(19px * var(--fs)); letter-spacing: 1.2px; text-transform: uppercase; color: var(--kq-ink-soft); }
+  .kq-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: calc(7px * var(--fs)); }
+  .kq-list li { position: relative; padding-left: 22px; }
+  .kq-list li::before { content: ''; position: absolute; left: 2px; top: .58em; width: 9px; height: 9px; border-radius: 50%; background: var(--sec, var(--kq-red)); opacity: .8; }
+  .kq-colcard .kq-list { font-size: .9em; }
+  .kq-steps { margin: 0; padding: 0; list-style: none; counter-reset: kqs; display: flex; flex-direction: column; gap: calc(8px * var(--fs)); }
+  .kq-steps li { counter-increment: kqs; display: flex; gap: 14px; align-items: baseline; }
+  .kq-steps li::before {
+    content: counter(kqs); flex: 0 0 auto; width: 1.5em; height: 1.5em; border-radius: 50%;
+    display: inline-grid; place-items: center; font: 900 .8em Georgia, serif; color: #fff; background: var(--sec, var(--kq-red));
+    transform: translateY(-.05em);
+  }
+  .kq-callout { border-radius: 14px; padding: 13px 20px; font-size: .92em; border: 1px solid; }
+  .kq-callout.tip { background: #fff7dc; border-color: #ecd38a; }
+  .kq-callout.key { background: #eaf4f4; border-color: #a9d3d5; }
+  .kq-callout.warn { background: var(--kq-no-bg); border-color: #e7b1a8; }
+  .kq-placeholder {
+    border: 3px dashed var(--kq-line-strong); border-radius: 16px; padding: 18px 22px; color: var(--kq-ink-soft);
+    background: repeating-linear-gradient(135deg, transparent 0 14px, rgba(214,191,166,.18) 14px 28px); font-size: .9em;
+  }
+  .kq-placeholder b { color: var(--kq-ink); display: block; letter-spacing: 1.5px; text-transform: uppercase; font-size: .7em; margin-bottom: 4px; }
+  .kq-table { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--kq-card); border: 1px solid var(--kq-line); border-radius: 14px; overflow: hidden; font-size: .86em; }
+  .kq-table th { text-align: left; background: #f3e8da; color: var(--kq-ink-soft); font-size: .74em; letter-spacing: 1.5px; text-transform: uppercase; padding: 10px 16px; }
+  .kq-table td { padding: 9px 16px; border-top: 1px solid var(--kq-line); vertical-align: top; }
+  .kq-table td:first-child { font-weight: 700; }
+
+  /* KDIGO heat map, drawn rather than copied */
+  .kq-heat { display: grid; grid-template-columns: 1.35fr repeat(3, 1fr); gap: 4px; font-size: calc(17px * var(--fs)); }
+  .kq-heat > div { border-radius: 8px; padding: 8px 10px; }
+  .kq-heat .hd { background: #f3e8da; color: var(--kq-ink-soft); font-weight: 800; text-align: center; line-height: 1.15; }
+  .kq-heat .hd small { display: block; font-weight: 600; font-size: .78em; }
+  .kq-heat .rh { background: #f3e8da; font-weight: 800; color: var(--kq-ink); line-height: 1.15; }
+  .kq-heat .rh small { display: block; font-weight: 600; color: var(--kq-ink-soft); font-size: .8em; }
+  .kq-heat .c { display: grid; place-items: center; font: 900 calc(28px * var(--fs)) Georgia, serif; color: rgba(0,0,0,.72); min-height: calc(50px * var(--fs)); text-align: center; line-height: 1; }
+  .kq-heat .c small { display: block; font: 700 calc(11px * var(--fs)) var(--kq-sans); letter-spacing: .5px; }
+  .kq-heat .lo { background: #7cc98a; } .kq-heat .mo { background: #f4dc5c; }
+  .kq-heat .hi { background: #f3a456; } .kq-heat .vh { background: #e0645b; color: #fff; }
+  .kq-heat .vh small { color: #fff; }
+  .kq-heat-key { display: flex; gap: 14px; flex-wrap: wrap; font-size: calc(15px * var(--fs)); color: var(--kq-ink-soft); margin-top: 6px; }
+  .kq-heat-key i { display: inline-block; width: 14px; height: 14px; border-radius: 4px; margin-right: 6px; vertical-align: -2px; }
+
+  /* GFR clock */
+  .kq-clockwrap { display: flex; flex-direction: column; align-items: center; }
+  .kq-clockwrap svg { width: 100%; max-width: calc(560px * var(--fs)); max-height: calc(560px * var(--fs)); height: auto; display: block; font-family: var(--kq-sans); }
+  .kq-clockcap { font-size: calc(15px * var(--fs)); color: var(--kq-ink-soft); margin-top: 4px; }
+  .kq-kfre-case { margin: -2px 0 12px; padding: 8px 12px; border-radius: 10px; background: #fff7dc; border: 1px solid #ecd38a; font-size: .95em; }
+
+  /* KFRE calculator */
+  .kq-kfre { background: var(--kq-card); border: 2px solid var(--kq-line); border-radius: 18px; padding: 16px 20px; font-size: calc(18px * var(--fs)); }
+  .kq-kfre h4 { margin: 0 0 10px; font: 900 calc(22px * var(--fs)) Georgia, serif; }
+  .kq-kfre-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; }
+  .kq-kfre label { display: flex; flex-direction: column; gap: 4px; font-size: .78em; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--kq-ink-soft); }
+  .kq-kfre input, .kq-kfre select {
+    font: 700 calc(22px * var(--fs)) var(--kq-sans); color: var(--kq-ink); padding: 6px 10px;
+    border: 2px solid var(--kq-line-strong); border-radius: 10px; background: #fff; width: 100%;
+  }
+  .kq-kfre input:focus, .kq-kfre select:focus { outline: none; border-color: var(--kq-teal); }
+  .kq-kfre-out { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+  .kq-risk { border-radius: 14px; padding: 10px 14px; background: #f3e8da; text-align: center; }
+  .kq-risk .v { font: 900 calc(40px * var(--fs)) Georgia, serif; }
+  .kq-risk .k { font-size: .72em; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--kq-ink-soft); }
+  .kq-risk .w { font-size: .8em; font-weight: 700; margin-top: 2px; }
+  .kq-risk.lo { background: #e4f3e8; } .kq-risk.hi { background: #fde9cf; } .kq-risk.vh { background: #f8d9d4; }
+  .kq-kfre-note { font-size: .72em; color: var(--kq-ink-soft); margin-top: 10px; display: flex; gap: 14px; align-items: center; }
+  .kq-kfre-note .qr { flex: 0 0 auto; }
+
+  /* ---- title, join, section, standings ---- */
+  .kq-hero { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .kq-hero h1 { margin: 0; font: italic 900 108px/1 Georgia, serif; color: var(--kq-red); letter-spacing: -1px; text-shadow: 0 4px 0 rgba(143,47,44,.12); }
+  .kq-hero .sub { font-size: 30px; color: var(--kq-ink-soft); margin-top: 12px; }
+  .kq-ladder { display: flex; align-items: flex-end; gap: 8px; margin-top: 34px; }
+  .kq-ladder .rung { width: 120px; text-align: center; font-size: 14px; font-weight: 700; color: var(--kq-ink-soft); }
+  .kq-ladder .rung svg { width: 120px; height: 131px; display: block; }
+  .kq-ladder .arrow { font-size: 30px; color: var(--kq-line-strong); align-self: center; margin-bottom: 30px; }
+  .kq-hero .hint { margin-top: 28px; font-size: 18px; color: var(--kq-ink-soft); }
+  .kq-hero .hint kbd { font: 700 15px var(--kq-sans); border: 1px solid var(--kq-line-strong); border-bottom-width: 3px; border-radius: 6px; padding: 1px 7px; background: #fff; }
+
+  .kq-join { display: grid; grid-template-columns: 560px minmax(0, 1fr); gap: 40px; flex: 1; min-height: 0; }
+  .kq-roomcard { background: var(--kq-card); border: 2px solid var(--kq-line); border-radius: 22px; padding: 22px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .kq-roomcard .qrwrap { background: #fff; padding: 10px; border-radius: 12px; border: 1px solid var(--kq-line); line-height: 0; }
+  .kq-roomcard .code { font: 900 64px Georgia, serif; letter-spacing: 10px; color: var(--kq-red); margin: 10px 0 0 10px; line-height: 1; }
+  .kq-roomcard .url { font-size: 17px; font-weight: 700; color: var(--kq-ink); word-break: break-all; margin-top: 6px; }
+  .kq-roomcard .who { font-size: 15px; color: var(--kq-ink-soft); margin-top: 10px; line-height: 1.45; }
+  .kq-roomcard .acts { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; justify-content: center; }
+  .kq-roomcard .closed-note { font-size: 19px; color: var(--kq-ink-soft); margin: 8px 0 16px; line-height: 1.45; }
+  .kq-btn {
+    border: 2px solid var(--kq-ink); background: var(--kq-card); color: var(--kq-ink);
+    border-radius: 12px; padding: 10px 18px; font-size: 17px; font-weight: 800; cursor: pointer; box-shadow: 3px 3px 0 var(--kq-ink);
+  }
+  .kq-btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--kq-ink); }
+  .kq-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--kq-ink); }
+  .kq-btn.primary { background: var(--kq-red); border-color: var(--kq-red-deep); color: #fff; box-shadow: 3px 3px 0 var(--kq-red-deep); }
+  .kq-btn.go { background: var(--kq-ok); border-color: #1f6b41; color: #fff; box-shadow: 3px 3px 0 #1f6b41; }
+  .kq-btn.small { font-size: 14px; padding: 7px 12px; box-shadow: 2px 2px 0 var(--kq-ink); }
+  .kq-btn:disabled { opacity: .45; cursor: default; transform: none; }
+  .kq-howto { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  .kq-howto h3 { margin: 0; font: 900 34px Georgia, serif; }
+  .kq-howto ol { margin: 0; padding-left: 28px; font-size: 22px; display: flex; flex-direction: column; gap: 6px; }
+  .kq-teams-ed { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .kq-teams-ed .t { display: flex; align-items: center; gap: 6px; background: var(--kq-card); border: 1px solid var(--kq-line-strong); border-radius: 12px; padding: 5px 6px 5px 10px; }
+  .kq-teams-ed input { font: 800 18px var(--kq-sans); border: none; border-bottom: 2px dashed var(--kq-line-strong); width: 150px; background: transparent; color: var(--kq-ink); padding: 2px 0; }
+  .kq-teams-ed input:focus { outline: none; border-bottom-color: var(--kq-red); }
+  .kq-teams-ed .x { border: none; background: none; font-size: 20px; color: var(--kq-ink-soft); cursor: pointer; padding: 0 4px; }
+  .kq-teams-ed .x:hover { color: var(--kq-red); }
+  .kq-seg { display: inline-flex; align-self: flex-start; border: 2px solid var(--kq-ink); border-radius: 10px; overflow: hidden; }
+  .kq-seg button { border: none; background: var(--kq-card); padding: 7px 12px; font-size: 15px; font-weight: 800; cursor: pointer; color: var(--kq-ink); }
+  .kq-seg button + button { border-left: 2px solid var(--kq-ink); }
+  .kq-seg button[aria-pressed="true"] { background: var(--kq-ink); color: var(--kq-paper); }
+  .kq-label { font-size: 13px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--kq-ink-soft); }
+
+  .kq-divider { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .kq-divider .rnd { font: 900 30px var(--kq-sans); letter-spacing: 6px; text-transform: uppercase; color: var(--sec); }
+  .kq-divider h2 { margin: 6px 0 0; font: 900 92px/1.02 Georgia, serif; }
+  .kq-divider p { font-size: 30px; color: var(--kq-ink-soft); margin: 18px 0 0; max-width: 1100px; }
+  .kq-divider .meta { margin-top: 26px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .kq-chip { border: 2px solid var(--sec, var(--kq-ink)); color: var(--sec, var(--kq-ink)); border-radius: 999px; padding: 5px 16px; font-size: 18px; font-weight: 800; }
+
+  /* ---- question ---- */
+  .kq-qhead { display: flex; align-items: center; gap: 16px; }
+  .kq-qnum { font: 900 18px var(--kq-sans); letter-spacing: 3px; text-transform: uppercase; color: var(--sec); }
+  .kq-clock { margin-left: auto; font: 900 52px Georgia, serif; font-variant-numeric: tabular-nums; color: var(--kq-ink); min-width: 140px; text-align: right; }
+  .kq-clock.urgent { color: var(--kq-red); }
+  .kq-clock.over { font-size: 26px; color: var(--kq-ink-soft); letter-spacing: 1px; }
+  .kq-qtext { font: 800 52px/1.22 Georgia, serif; margin: 14px 0 18px; max-width: 1400px; }
+  .kq-slide.revealed .kq-qtext { font-size: 34px; margin: 8px 0 12px; }
+  .kq-qstate { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .kq-qstate .note { font-size: 19px; color: var(--kq-ink-soft); }
+  .kq-chips { display: flex; gap: 10px; flex-wrap: wrap; }
+  .kq-tchip { border: 2px solid var(--kq-line-strong); border-radius: 999px; padding: 6px 14px; font-size: 18px; font-weight: 800; background: var(--kq-card); }
+  .kq-tchip small { font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: var(--kq-ink-soft); margin-left: 8px; }
+  .kq-tchip.typing { border-color: var(--kq-gold); }
+  .kq-tchip.typing small { color: #8a6500; }
+  .kq-tchip.locked { border-color: var(--kq-ok); }
+  .kq-tchip.locked small { color: var(--kq-ok); }
+  .kq-reveal { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 26px; flex: 1; min-height: 0; }
+  .kq-anscard { background: var(--kq-card); border: 2px solid var(--sec); border-radius: 18px; padding: 16px 22px; overflow: auto; }
+  .kq-anscard .k { font-size: 14px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--sec); }
+  .kq-anscard .short { font: 900 34px/1.2 Georgia, serif; margin: 4px 0 10px; }
+  .kq-anscard .long { font-size: 19px; line-height: 1.5; color: var(--kq-ink); }
+  .kq-anscard .acc { font-size: 15px; color: var(--kq-ink-soft); margin-top: 10px; border-top: 1px dashed var(--kq-line-strong); padding-top: 8px; }
+  .kq-anscard .src { font-size: 14px; color: var(--kq-ink-soft); margin-top: 8px; }
+  .kq-judge { display: flex; flex-direction: column; gap: 10px; overflow: auto; }
+  .kq-judge .hint { font-size: 14px; color: var(--kq-ink-soft); }
+  .kq-jrow { display: grid; grid-template-columns: 58px minmax(0, 1fr) auto; gap: 12px; align-items: center; background: var(--kq-card); border: 2px solid var(--kq-line); border-radius: 14px; padding: 8px 12px; }
+  .kq-jrow.yes { border-color: var(--kq-ok); background: var(--kq-ok-bg); }
+  .kq-jrow.no { border-color: #e2aaa1; background: var(--kq-no-bg); }
+  .kq-jrow svg { width: 58px; height: 63px; display: block; }
+  .kq-jrow .nm { font-size: 15px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--kq-ink-soft); }
+  .kq-jrow .nm kbd { font: 800 12px var(--kq-sans); border: 1px solid var(--kq-line-strong); border-radius: 4px; padding: 0 5px; margin-right: 6px; background: #fff; }
+  .kq-jrow .tx { font-size: 21px; font-weight: 700; color: var(--kq-ink); overflow-wrap: anywhere; line-height: 1.3; }
+  .kq-jrow .tx.none { font-style: italic; font-weight: 400; color: var(--kq-ink-soft); }
+  .kq-jrow .tx small { font-size: 13px; color: var(--kq-ink-soft); font-weight: 600; margin-left: 6px; }
+  .kq-jbtns { display: flex; gap: 6px; }
+  .kq-jbtns button { border: 2px solid var(--kq-line-strong); background: #fff; border-radius: 10px; padding: 8px 12px; font-size: 16px; font-weight: 800; cursor: pointer; }
+  .kq-jbtns .y[aria-pressed="true"] { background: var(--kq-ok); border-color: var(--kq-ok); color: #fff; }
+  .kq-jbtns .n[aria-pressed="true"] { background: var(--kq-red); border-color: var(--kq-red); color: #fff; }
+
+  /* ---- standings ---- */
+  .kq-podium { flex: 1; display: flex; align-items: flex-end; justify-content: center; gap: 30px; padding-bottom: 10px; }
+  .kq-podium .p { text-align: center; width: 300px; }
+  .kq-podium .p svg { width: 300px; height: 327px; display: block; }
+  .kq-podium .p .nm { font: 900 28px Georgia, serif; margin-top: 4px; }
+  .kq-podium .p .sc { font-size: 19px; color: var(--kq-ink-soft); }
+  .kq-podium .p.lead .nm { color: var(--kq-red); }
+
+  /* ---- refs ---- */
+  .kq-refs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+  .kq-ref { background: var(--kq-card); border: 1px solid var(--kq-line); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; }
+  .kq-ref .qrwrap { background: #fff; padding: 6px; border-radius: 8px; line-height: 0; border: 1px solid var(--kq-line); }
+  .kq-ref .lab { font: 900 20px/1.2 Georgia, serif; color: var(--kq-ink); }
+  .kq-ref .cite { font-size: 14px; line-height: 1.4; color: var(--kq-ink-soft); }
+  .kq-ref a { font-size: 12px; color: var(--kq-teal); word-break: break-all; }
+  .kq-also { font-size: 15px; color: var(--kq-ink-soft); margin-top: 16px; line-height: 1.5; }
+  .kq-refacts { display: flex; gap: 12px; margin-top: 16px; align-items: center; flex-wrap: wrap; }
+
+  /* ---- kidney rail ---- */
+  .kq-rail { display: flex; gap: 12px; justify-content: center; align-items: flex-end; padding: 8px 20px 10px; border-top: 1px solid var(--kq-line); background: rgba(255,253,249,.75); }
+  .kq-rail[hidden] { display: none !important; }
+  .kq-team { position: relative; display: flex; align-items: flex-end; gap: 8px; background: var(--kq-card); border: 2px solid var(--kq-line); border-radius: 16px; padding: 4px 14px 6px 6px; min-width: 210px; }
+  .kq-team svg { width: 140px; height: 153px; display: block; flex: 0 0 auto; }
+  .kq-team .info { padding-bottom: 6px; min-width: 0; }
+  .kq-team .nm { font: 900 20px/1.1 Georgia, serif; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 170px; }
+  .kq-team .sc { font-size: 15px; font-weight: 800; color: var(--kq-ink-soft); margin-top: 2px; }
+  .kq-team .lv { font-size: 13px; color: var(--kq-red); font-weight: 800; letter-spacing: .5px; margin-top: 1px; }
+  .kq-team .st { position: absolute; top: -12px; right: 10px; font-size: 12px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; border-radius: 999px; padding: 2px 9px; background: #fff; border: 2px solid var(--kq-line-strong); color: var(--kq-ink-soft); }
+  .kq-team .st.locked { border-color: var(--kq-ok); color: var(--kq-ok); }
+  .kq-team .st.typing { border-color: var(--kq-gold); color: #8a6500; }
+  .kq-team .st.yes { background: var(--kq-ok); border-color: var(--kq-ok); color: #fff; }
+  .kq-team .st.no { background: var(--kq-red); border-color: var(--kq-red); color: #fff; }
+  .kq-team.grew svg { animation: kqGrow .9s cubic-bezier(.2,1.6,.4,1); }
+  .kq-team.grew::after {
+    content: '+1'; position: absolute; left: 44px; top: -6px; font: 900 28px Georgia, serif; color: var(--kq-ok);
+    animation: kqPlus 1.2s ease-out forwards; pointer-events: none;
+  }
+  @keyframes kqGrow { 0% { transform: scale(.82); } 55% { transform: scale(1.14); } 100% { transform: scale(1); } }
+  @keyframes kqPlus { 0% { opacity: 0; transform: translateY(8px); } 25% { opacity: 1; } 100% { opacity: 0; transform: translateY(-26px); } }
+  .kq-rail.mini .kq-team { min-width: 0; padding: 2px 12px 2px 4px; border-radius: 12px; }
+  .kq-rail.mini .kq-team svg { width: 46px; height: 50px; }
+  .kq-rail.mini .kq-team .nm { font-size: 16px; }
+  .kq-rail.mini .kq-team .sc { font-size: 13px; }
+  .kq-rail.mini .kq-team .lv, .kq-rail.mini .kq-team .st { display: none; }
+  .kq-rail.mini { padding: 4px 20px 5px; }
+
+  /* ---- overlays inside the canvas ---- */
+  .kq-overlay { position: absolute; inset: 62px 0 0 0; z-index: 20; background: var(--kq-paper); padding: 26px 40px; overflow: auto; }
+  .kq-overlay[hidden] { display: none !important; }
+  .kq-overlay h3 { margin: 0 0 14px; font: 900 32px Georgia, serif; display: flex; align-items: center; gap: 16px; }
+  .kq-ov-sec { margin-bottom: 18px; }
+  .kq-ov-sec .h { font-size: 14px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--sec, var(--kq-ink-soft)); margin-bottom: 6px; }
+  .kq-ov-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+  .kq-ov-item { text-align: left; border: 1px solid var(--kq-line-strong); background: var(--kq-card); border-radius: 10px; padding: 8px 10px; cursor: pointer; font-size: 15px; line-height: 1.3; min-height: 62px; color: var(--kq-ink); }
+  .kq-ov-item small { display: block; font-size: 11px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: var(--sec, var(--kq-ink-soft)); }
+  .kq-ov-item.q { border-left: 5px solid var(--sec); }
+  .kq-ov-item.done small::after { content: ' \2713'; color: var(--kq-ok); }
+  .kq-ov-item.now { outline: 3px solid var(--kq-red); }
+  .kq-ov-item:hover { border-color: var(--kq-ink); }
+  .kq-settings { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+  .kq-settings .box { background: var(--kq-card); border: 1px solid var(--kq-line); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+  .kq-keys { font-size: 16px; line-height: 1.8; }
+  .kq-keys kbd { font: 700 14px var(--kq-sans); border: 1px solid var(--kq-line-strong); border-bottom-width: 3px; border-radius: 6px; padding: 1px 7px; background: #fff; }
+  .kq-err { position: absolute; left: 50%; top: 70px; transform: translateX(-50%); z-index: 30; background: var(--kq-no-bg); border: 2px solid var(--kq-red); color: var(--kq-red-deep); border-radius: 12px; padding: 8px 16px; font-weight: 700; font-size: 16px; }
+  .kq-err[hidden] { display: none !important; }
+
+  /* ---- the winner: dancing kidneys, yellow confetti ---- */
+  .kq-win { position: fixed; inset: 0; z-index: 95; overflow: hidden; cursor: pointer;
+    background: radial-gradient(ellipse at 50% 35%, #fff6d6 0%, #fbe7b0 45%, #f0c96a 100%); }
+  .kq-win[hidden] { display: none !important; }
+  .kq-win .confetti { position: absolute; inset: 0; pointer-events: none; }
+  .kq-win .cf { position: absolute; top: -6vh; width: var(--w); height: var(--h); background: var(--c); border-radius: var(--r, 2px);
+    animation: kqFall var(--dur) linear var(--delay) infinite; opacity: .95; }
+  @keyframes kqFall {
+    0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+    100% { transform: translate3d(var(--drift), 112vh, 0) rotate(var(--spin)); }
+  }
+  .kq-win .card { position: absolute; left: 50%; top: 5vh; transform: translateX(-50%); text-align: center; z-index: 2; width: min(1100px, 92vw); }
+  .kq-win .eyebrow { font: 800 clamp(14px, 1.6vw, 22px) var(--kq-sans); letter-spacing: 6px; text-transform: uppercase; color: #8a5a00; }
+  .kq-win h2 { margin: 6px 0 0; font: italic 900 clamp(36px, 5.6vw, 92px)/1.05 Georgia, serif; color: var(--kq-red-deep); text-shadow: 0 4px 0 rgba(255,255,255,.6); }
+  .kq-win .sub { font: 700 clamp(16px, 1.8vw, 28px) var(--kq-sans); color: #6b4a10; margin-top: 8px; }
+  .kq-win .stage { position: absolute; left: 0; right: 0; bottom: 3vh; display: flex; align-items: flex-end; justify-content: center; gap: 5vw; z-index: 1; }
+  .kq-win .dancer { flex: 0 0 auto; transform-origin: 50% 100%; animation: kqDance var(--beat, .7s) ease-in-out var(--off, 0s) infinite alternate; text-align: center; }
+  .kq-win .dancer svg { width: var(--sz, 14vw); height: auto; display: block; }
+  .kq-win .dancer .kq-wtag { font: 900 clamp(13px, 1.3vw, 22px) Georgia, serif; color: var(--kq-ink); margin-top: -4px; }
+  .kq-win .dancer.champ .kq-wtag { color: var(--kq-red-deep); font-size: clamp(16px, 1.8vw, 30px); }
+  .kq-win .dancer .kq-arm-l { transform-origin: -50px -14px; animation: kqWave var(--beat, .7s) ease-in-out infinite alternate; }
+  .kq-win .dancer .kq-arm-r { transform-origin: 40px -32px; animation: kqWave var(--beat, .7s) ease-in-out infinite alternate-reverse; }
+  @keyframes kqDance { 0% { transform: translateY(0) rotate(-7deg); } 100% { transform: translateY(-9%) rotate(7deg); } }
+  @keyframes kqWave { 0% { transform: rotate(-12deg); } 100% { transform: rotate(14deg); } }
+  @keyframes kqBob { 0% { transform: translateY(0); } 100% { transform: translateY(-8px); } }
+  .kq-win .dismiss { position: absolute; right: 18px; bottom: 12px; z-index: 3; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: #8a5a00; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kq-win .cf, .kq-win .dancer, .kq-win .dancer .kq-arm-l, .kq-win .dancer .kq-arm-r,
+    .kq-team.grew svg, .kq-team.grew::after, .kq-phone .kq-pk.grew svg { animation: none !important; }
+    .kq-win .cf { display: none; }
+  }
+
+  /* ---- hub card ---- */
+  .game-card.kidney { background: linear-gradient(160deg, #fffaf2, #f9e8d6 70%, #f3d6bf); border-color: #c9655a; }
+  .game-card.kidney:hover { border-color: #8f2f2c; }
+  .game-card.kidney .kind { color: #8f2f2c; }
+  .game-card.kidney h2 { color: #b8433f; text-shadow: none; font-style: italic; }
+  .game-card.kidney p { color: #3b2a28; }
+  .game-card.kidney .tag { background: #fffdf9; border-color: #e0bfa8; color: #6b4a46; }
+  .game-card.kidney .play-cue { color: #8f2f2c; }
+
+  /* ---- the phone, in a lecture room ---- */
+  .kq-phone { margin: 0 0 14px; }
+  .kq-pk { display: flex; align-items: center; gap: 12px; background: #fffaf2; color: #2b1d1c; border-radius: 16px; padding: 8px 14px 8px 8px; border: 2px solid #e8d8c5; }
+  .kq-pk svg { width: 96px; height: 105px; flex: 0 0 auto; display: block; }
+  .kq-pk.grew svg { animation: kqGrow .9s cubic-bezier(.2,1.6,.4,1); }
+  .kq-pk .lv { font: 900 20px/1.15 Georgia, serif; color: #b8433f; }
+  .kq-pk .sc { font-size: 15px; font-weight: 700; color: #6b5552; margin-top: 2px; }
+  .kq-pk .bar { height: 8px; border-radius: 6px; background: #efe1d0; margin-top: 8px; overflow: hidden; position: relative; }
+  .kq-pk .bar i { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, #bd7465, #d8574c); border-radius: 6px; }
+  .kq-pk .bar i.super { background: linear-gradient(90deg, #d8574c, #f2c230); }
+  .kq-pk .rank { font-size: 13px; color: #6b5552; margin-top: 4px; }
+  .kq-ptalk { text-align: center; font-size: 15px; color: var(--muted); margin: 10px 0 0; line-height: 1.45; }
+  .kq-ptalk b { color: var(--gold); }
+  .kq-pwin { margin-top: 10px; border-radius: 14px; padding: 12px 14px; text-align: center; background: linear-gradient(160deg, #fff3c4, #f2c230); color: #5a3a00; font: 900 20px/1.25 Georgia, serif; }
+  .kq-pwin small { display: block; font: 700 13px Arial, sans-serif; margin-top: 4px; }
+  textarea.type-input { resize: none; overflow: hidden; line-height: 1.3; min-height: 56px; display: block; }
 </style>
 </head>
 <body>
@@ -3785,7 +4162,7 @@
   <div class="section-label soon-label" id="soonLabel" hidden>Coming soon</div>
   <div class="game-grid" id="soonGrid" hidden></div>
 
-  <footer class="hint">Built for teaching and board review &nbsp;&bull;&nbsp; educational use only, not clinical guidance &nbsp;&bull;&nbsp; last updated 21 October 2026</footer>
+  <footer class="hint">Built for teaching and board review &nbsp;&bull;&nbsp; educational use only, not clinical guidance &nbsp;&bull;&nbsp; last updated 5 December 2026</footer>
 </div>
 
 <!-- ===================== GAME VIEW ===================== -->
@@ -4343,6 +4720,7 @@
       <span id="buzzPlayerName"></span>
       <span class="buzz-room-tag" id="buzzRoomTag"></span>
     </div>
+    <div class="kq-phone" id="kqPhone" hidden></div>
     <div class="buzz-team-line" id="buzzTeamLine" hidden>
       <span id="buzzTeamName"></span>
       <button type="button" class="link-btn" id="buzzTeamSwitch">Switch team</button>
@@ -4366,9 +4744,9 @@
       </div>
       <div class="type-clock" id="typeClock" hidden></div>
       <div id="typeEntry" hidden>
-        <input class="type-input" id="typeInput" maxlength="80" autocomplete="off" autocorrect="off"
+        <textarea class="type-input" id="typeInput" rows="1" maxlength="80" autocomplete="off" autocorrect="off"
                autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="Your team's answer"
-               aria-label="Your team's answer">
+               aria-label="Your team's answer"></textarea>
         <button class="wiz-start type-lock" id="typeLockBtn" disabled>Lock in for the team</button>
       </div>
       <div class="type-status" id="typeStatus">Waiting for the host to open a clue</div>
@@ -4827,6 +5205,46 @@
   <div class="cr-modal" id="crModal" hidden>
     <div class="cr-modal-card" id="crModalCard" role="dialog" aria-modal="true" aria-labelledby="crModalTitle"></div>
   </div>
+</div>
+
+<!-- ===================== LECTURE GAME (format: "lecture") ===================== -->
+<!-- A deck of slides and questions on one 1600 x 900 canvas, scaled to the
+     window. Teams answer on their phones through the same rooms as the
+     Jeopardy boards; every right answer grows that team's kidney. -->
+<div id="lecView" hidden>
+  <div class="kq-canvas" id="kqCanvas">
+    <header class="kq-top">
+      <a class="kq-back" href="#games">&larr; Games</a>
+      <span class="kq-brand" id="kqBrand"></span>
+      <div class="kq-sections" id="kqSections"></div>
+      <span class="kq-count" id="kqCount"></span>
+      <span class="kq-spacer"></span>
+      <button type="button" class="kq-tbtn" id="kqRoomBtn" title="Phone room (J shows the big join screen)">Phones: off</button>
+      <button type="button" class="kq-tbtn" id="kqOverviewBtn" title="All slides (O)">Slides</button>
+      <button type="button" class="kq-tbtn" id="kqSettingsBtn" title="Teams, timer and keys">Teams &amp; settings</button>
+      <button type="button" class="kq-tbtn" id="kqFullBtn" title="Full screen (F)">&#x26F6;</button>
+      <button type="button" class="kq-tbtn arrow" id="kqPrevBtn" title="Back (&larr;)">&lsaquo;</button>
+      <button type="button" class="kq-tbtn arrow" id="kqNextBtn" title="Next step (&rarr; or Space)">&rsaquo;</button>
+      <div class="kq-progress" id="kqProgress"></div>
+    </header>
+    <main class="kq-stage" id="kqStage"></main>
+    <footer class="kq-rail" id="kqRail"></footer>
+
+    <div class="kq-overlay" id="kqOverview" hidden></div>
+    <div class="kq-overlay" id="kqSettings" hidden></div>
+    <div class="kq-err" id="kqErr" hidden></div>
+  </div>
+</div>
+
+<div class="kq-win" id="kqWin" hidden>
+  <div class="confetti" id="kqConfetti" aria-hidden="true"></div>
+  <div class="card">
+    <div class="eyebrow" id="kqWinEyebrow">The strongest kidney</div>
+    <h2 id="kqWinTitle"></h2>
+    <div class="sub" id="kqWinSub"></div>
+  </div>
+  <div class="stage" id="kqWinStage" aria-hidden="true"></div>
+  <div class="dismiss">Click, Esc or &rarr; to continue</div>
 </div>
 
 <script>
@@ -6804,6 +7222,664 @@ const GAMES = [
         ]
       }
     ]
+  },
+  // Grow Your Kidney (December 2026): a lecture game, not a board. format "lecture" opens it in
+  // LEC; wizard: false keeps it out of Wizard's Escape until Alex decides to add it. Written from
+  // KDIGO 2024 and the KDIGO guidelines it cites, the Annals synopsis, the JAMA 2019 review and the
+  // trials named in each src; checked by a separate fact-checking pass.
+  {
+    id: "ckd-grow-your-kidney",
+    title: "Grow Your Kidney: CKD in Primary Care",
+    short: "Grow Your Kidney",
+    kind: "Lecture game · teams on phones",
+    format: "lecture",
+    kidney: true,
+    wizard: false,
+    blurb: "A lecture you play. Three rounds of questions, each followed by teaching slides: defining, staging and screening for CKD; the workup and reversible causes; and management in primary care. Teams answer on their phones, and every right answer grows their kidney from shriveled to healthy to super. Strongest kidney wins.",
+    tags: ["Nephrology", "19 questions", "3 rounds + teaching slides", "Teams on phones", "KDIGO 2024"],
+    subtitle: "Chronic kidney disease in primary care · a lecture you play",
+    lecture: {
+      heading: "Grow Your Kidney",
+      sections: [
+        {
+          key: "s1",
+          round: "Round 1",
+          title: "Define, classify, screen",
+          blurb: "What CKD is, how to stage it, and who to test.",
+          colour: "#2a7f86",
+          slides: [
+            {
+              kicker: "Define",
+              title: "What counts as CKD",
+              blocks: [
+                {
+                  type: "stats",
+                  items: [
+                    {
+                      big: "eGFR < 60",
+                      label: "mL/min/1.73 m²"
+                    },
+                    {
+                      big: "ACR ≥ 30",
+                      label: "mg/g (3 mg/mmol)"
+                    },
+                    {
+                      big: "> 3 months",
+                      label: "proof of chronicity"
+                    }
+                  ]
+                },
+                {
+                  type: "cols",
+                  items: [
+                    {
+                      head: "Other markers of damage count too",
+                      items: [
+                        "Urine sediment: hematuria, red cell casts",
+                        "Tubular disorders: electrolyte wasting",
+                        "Abnormal histology, or imaging such as cysts",
+                        "A history of kidney transplantation"
+                      ]
+                    },
+                    {
+                      head: "Proving it is chronic",
+                      items: [
+                        "Old creatinine values, old imaging",
+                        "Repeat eGFR **and** ACR after 3 months",
+                        "Never from a single value: it could be AKI or AKD",
+                        "eGFR 60 stays the cutoff at every adult age"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              src: "KDIGO 2024, chapter 1; Chen et al, JAMA 2019"
+            },
+            {
+              kicker: "Classify",
+              title: "Stage it: Cause · GFR · Albuminuria",
+              blocks: [
+                {
+                  type: "heatmap",
+                  numbers: false
+                },
+                {
+                  type: "bullets",
+                  items: [
+                    "**C**ause: is there a systemic disease, and where is the lesion: glomerular, tubulointerstitial, vascular, cystic or congenital?",
+                    "GFR and albuminuria carry risk independently: a G1–G2 patient with A3 albuminuria is already **high risk**",
+                    "Stage albuminuria with the **ACR**, not a dipstick, whenever you can"
+                  ]
+                }
+              ],
+              src: "KDIGO 2024, Tables 2–3 and the prognosis heat map"
+            },
+            {
+              kicker: "Screen",
+              title: "Who to test, and how",
+              blocks: [
+                {
+                  type: "cols",
+                  items: [
+                    {
+                      head: "Test these patients",
+                      items: [
+                        "**Hypertension**",
+                        "**Diabetes**: yearly ACR and eGFR (type 2 from diagnosis, type 1 after 5 years)",
+                        "**Cardiovascular disease**, including heart failure",
+                        "Prior AKI; family history of kidney failure",
+                        "Lupus, vasculitis, HIV, hepatitis B or C (JAMA 2019)",
+                        "Lithium, NSAIDs, calcineurin inhibitors",
+                        "Stones, urinary tract structural disease, recurrent UTI",
+                        "Preterm birth, preeclampsia; lead or cadmium exposure"
+                      ]
+                    },
+                    {
+                      head: "How to test",
+                      items: [
+                        "Both together: **eGFR + urine ACR**",
+                        "First-morning midstream urine is preferred",
+                        "Confirm a high ACR on a repeat first-morning sample",
+                        "Positive dipstick? Confirm it with a lab ACR",
+                        "USPSTF: the 2012 “insufficient evidence” statement is out of date; an update is in progress"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  type: "callout",
+                  tone: "tip",
+                  text: "Cardiology agrees: the **2026 ESC/ERA** guideline tests everyone with cardiovascular disease with eGFR and urine ACR, and the **2025 ACC/AHA** BP guideline adds a urine ACR for every adult with hypertension."
+                }
+              ],
+              src: "KDIGO 2024, PP 1.1.1.1, Table 5, PP 1.3.1.1–1.3.1.2; Chen et al, JAMA 2019; ADA Standards of Care 2026; ACC/AHA 2025; ESC/ERA 2026; USPSTF"
+            },
+            {
+              kicker: "Diagnose",
+              title: "Finding the cause",
+              blocks: [
+                {
+                  type: "steps",
+                  items: [
+                    "**History**: how long the diabetes or hypertension, retinopathy, every medication and supplement, family history, systemic symptoms",
+                    "**Exam**: volume status, bruits, rash, edema, palpable kidneys",
+                    "**Urinalysis with microscopy**: dysmorphic red cells and red cell casts mean glomerular disease",
+                    "**Quantify**: ACR; add a PCR or urine protein electrophoresis if tubular or overflow proteinuria is suspected",
+                    "**Kidney ultrasound**: size, symmetry, cysts, obstruction",
+                    "**Targeted**: serologies, SPEP with free light chains, genetic testing, biopsy (2D) when it would change treatment"
+                  ]
+                }
+              ],
+              src: "KDIGO 2024, PP 1.1.4.1–1.1.4.2, Table 6, Rec 1.1.4.1; Chen et al, JAMA 2019"
+            },
+            {
+              kicker: "Remember the cut-offs",
+              title: "The GFR clock",
+              blocks: [
+                {
+                  type: "clock"
+                },
+                {
+                  type: "steps",
+                  items: [
+                    "**Add a zero to the hours**: 3 is 30, 6 is 60, 9 is 90, 12 is 120",
+                    "**Right half, steps of 15**: G5 below 15, G4 15–29, G3b 30–44, G3a 45–59",
+                    "**Left half, steps of 30**: G2 60–89, G1 90 and up",
+                    "Below 60, every quarter step changes the plan: monitoring, drug doses, referral",
+                    "Albuminuria is separate: A1 < 30, A2 30–300, A3 > 300 mg/g"
+                  ]
+                }
+              ],
+              src: "GFR clock after Parmar MS, BMJ 2002;325:85–90, as shown by the Renal Fellow Network (2018); KDIGO 2024, Table 2"
+            }
+          ]
+        },
+        {
+          key: "s2",
+          round: "Round 2",
+          title: "Workup and reversible causes",
+          blurb: "Rule out the impostors before you label it, and know when creatinine lies.",
+          colour: "#b8433f",
+          slides: [
+            {
+              kicker: "Reversible causes",
+              title: "Before you call it CKD: the impostors",
+              blocks: [
+                {
+                  type: "cols",
+                  items: [
+                    {
+                      head: "Creatinine up, but not CKD",
+                      items: [
+                        "Volume depletion: diarrhea, vomiting, over-diuresis",
+                        "NSAID + ACEi or ARB + diuretic: the **triple whammy**",
+                        "Hard exercise, a big cooked-meat meal, creatine",
+                        "Blocked creatinine secretion: trimethoprim, cimetidine, dolutegravir"
+                      ]
+                    },
+                    {
+                      head: "Albuminuria up, kidney maybe fine",
+                      items: [
+                        "Exercise in the previous day",
+                        "Fever, acute illness, a symptomatic UTI",
+                        "Menstruation or other hematuria",
+                        "Low creatinine excretion (frailty, low muscle mass) inflates the ACR"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  type: "callout",
+                  tone: "key",
+                  text: "Look back, fix what you can, repeat. An eGFR change of more than **20%** between tests, or a **doubling** of ACR, is beyond expected variability."
+                }
+              ],
+              src: "KDIGO 2024, PP 1.1.3.1–1.1.3.2, PP 2.1.3–2.1.5, Table 16; ADA Standards of Care 2026; Lapi et al, BMJ 2013"
+            },
+            {
+              kicker: "Structure and vessels",
+              title: "Look for a vascular or urologic cause",
+              blocks: [
+                {
+                  type: "cols",
+                  items: [
+                    {
+                      head: "Renovascular clues",
+                      items: [
+                        "Creatinine up **more than 30%** within 4 weeks of an ACEi or ARB",
+                        "Flash pulmonary edema",
+                        "Abdominal bruit; resistant or newly severe hypertension",
+                        "Kidneys of unequal size"
+                      ]
+                    },
+                    {
+                      head: "Obstruction and urologic clues",
+                      items: [
+                        "Nocturia, weak stream, incomplete emptying",
+                        "Current or past kidney stones",
+                        "Recurrent UTIs or reflux",
+                        "Next step: **kidney and bladder ultrasound**, with a post-void residual"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  type: "callout",
+                  tone: "tip",
+                  text: "**Sick-day rules (SADMANS):** hold sulfonylureas, ACE inhibitors, diuretics, metformin, ARBs, NSAIDs and SGLT2 inhibitors during a dehydrating illness, and restart once eating and drinking."
+                }
+              ],
+              src: "KDIGO 2024, PP 3.6.4, Figure 21, chapter 4; Chen et al, JAMA 2019"
+            },
+            {
+              kicker: "Cystatin C",
+              title: "When creatinine lies",
+              blocks: [
+                {
+                  type: "table",
+                  head: ["Creatinine misleads with…", "Cystatin C misleads with…"],
+                  rows: [
+                    ["High muscle mass, bodybuilding, creatine, high-protein diet", "Thyroid dysfunction"],
+                    ["Low muscle mass: frailty, amputation, spinal cord injury", "High-dose glucocorticoids"],
+                    ["Drugs that block creatinine secretion", "Smoking, obesity, inflammation"],
+                    [
+                      "Vegetarian diet; eating disorders",
+                      "Cancer, cirrhosis, heart failure, catabolic illness: both mislead, so **measure GFR**"
+                    ]
+                  ]
+                },
+                {
+                  type: "bullets",
+                  items: [
+                    "**Rec 1.2.2.1 (1C):** use eGFRcr-cys when eGFRcr is less accurate **and** the GFR will change a decision",
+                    "Typical uses: confirming G3a with no other marker of damage, unusual body build, dosing a drug near its cutoff",
+                    "Use the race-free CKD-EPI 2021 equations",
+                    "Need real precision (kidney donation, toxic drugs)? **Measure** GFR with an exogenous marker such as iohexol"
+                  ]
+                }
+              ],
+              src: "KDIGO 2024, Rec 1.2.2.1, PP 1.2.2.2, Table 8"
+            }
+          ]
+        },
+        {
+          key: "s3",
+          round: "Round 3",
+          title: "Management in primary care",
+          blurb: "BP goals, the drugs that protect kidneys, the labs to check and when to refer.",
+          colour: "#b07d12",
+          slides: [
+            {
+              kicker: "Blood pressure",
+              title: "BP goals and the four pillars",
+              blocks: [
+                {
+                  type: "table",
+                  head: ["Guideline", "Target in CKD"],
+                  rows: [
+                    ["**KDIGO 2021, kept in 2024** (2B)", "Systolic **< 120** if tolerated, standardized office BP"],
+                    ["ACC/AHA 2025", "Systolic < 130 (< 130/80 overall)"],
+                    ["ESC/ERA 2026 (I, A)", "Systolic 120–129 if tolerated (eGFR ≥ 30); individualized below 30"]
+                  ]
+                },
+                {
+                  type: "cols",
+                  items: [
+                    {
+                      head: "Kidney-protective drugs",
+                      items: [
+                        "**ACEi or ARB** at the highest tolerated dose for A2–A3",
+                        "**SGLT2 inhibitor** (1A)",
+                        "**Finerenone** for type 2 diabetes with albuminuria (2A)",
+                        "**GLP-1 RA** for type 2 diabetes not at goal (1B)",
+                        "**Statin** from age 50 (1A if eGFR < 60)"
+                      ]
+                    },
+                    {
+                      head: "ACEi and ARB pearls",
+                      items: [
+                        "Check BP, creatinine and K 2–4 weeks after starting or raising",
+                        "Keep going unless creatinine rises **> 30%** in 4 weeks",
+                        "Keep it when eGFR falls below 30",
+                        "Never combine any two of ACEi, ARB and renin inhibitor"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              src: "KDIGO 2024, Recs 3.4.1, 3.6.1–3.6.4, 3.7.1, 3.8.1, 3.9.1, 3.15.1.1, PP 3.6.1–3.6.7; ACC/AHA 2025; ESC/ERA 2026"
+            },
+            {
+              kicker: "SGLT2 inhibitors",
+              title: "Who, which, and how",
+              blocks: [
+                {
+                  type: "cols",
+                  items: [
+                    {
+                      head: "Who",
+                      items: [
+                        "Type 2 diabetes + CKD, eGFR ≥ 20 (1A)",
+                        "CKD with eGFR ≥ 20 and ACR ≥ 200 mg/g (1A)",
+                        "Heart failure, any albuminuria (1A)",
+                        "eGFR 20–45 with ACR < 200 (2B)"
+                      ]
+                    },
+                    {
+                      head: "Which",
+                      items: [
+                        "**Dapagliflozin 10 mg**: DAPA-CKD (2020)",
+                        "**Empagliflozin 10 mg**: EMPA-KIDNEY (2023)",
+                        "Canagliflozin 100 mg: CREDENCE (2019), type 2 diabetes only",
+                        "Use one proven in a kidney-outcome trial"
+                      ]
+                    },
+                    {
+                      head: "How",
+                      items: [
+                        "Expect a small, reversible eGFR dip; don't stop",
+                        "Continue below eGFR 20 until dialysis or transplant",
+                        "Hold for prolonged fasting, surgery or critical illness",
+                        "Glucose lowering fades below eGFR 45; kidney benefit doesn't",
+                        "Mind volume with diuretics; counsel on genital infections and ketoacidosis"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              src: "KDIGO 2024, Recs 3.7.1–3.7.3, PP 3.7.1–3.7.3; DAPA-CKD, EMPA-KIDNEY, CREDENCE; FDA labels"
+            },
+            {
+              kicker: "MRA",
+              title: "Mineralocorticoid receptor antagonists",
+              blocks: [
+                {
+                  type: "cols",
+                  items: [
+                    {
+                      head: "Finerenone (nonsteroidal)",
+                      items: [
+                        "Type 2 diabetes, eGFR > 25, ACR > 30 on max RASi, normal K (2A)",
+                        "Start if K ≤ 4.8 (KDIGO), ≤ 5.0 on the label",
+                        "10 mg if eGFR 25–59; 20 mg if 60 or more",
+                        "Potassium at 1 month, then every 4 months (KDIGO)",
+                        "Hold if K > 5.5; restart once ≤ 5.0",
+                        "Stacks with a RASi and an SGLT2 inhibitor"
+                      ]
+                    },
+                    {
+                      head: "Steroidal (spironolactone, eplerenone)",
+                      items: [
+                        "Heart failure with reduced ejection fraction",
+                        "Primary hyperaldosteronism",
+                        "Resistant hypertension (KDIGO: if eGFR ≥ 45)",
+                        "More BP lowering, more hyperkalemia"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  type: "callout",
+                  tone: "tip",
+                  text: "**CONFIDENCE** (NEJM 2025): in type 2 diabetes with CKD, starting finerenone and empagliflozin together cut albuminuria about 30% more than either alone. **FIND-CKD** (NEJM 2026): finerenone slowed eGFR decline in CKD without diabetes; FDA review pending as of December 2026."
+                }
+              ],
+              src: "KDIGO 2024, Rec 3.8.1, PP 3.8.1–3.8.5, Figure 26; finerenone label; CONFIDENCE; FIND-CKD"
+            },
+            {
+              kicker: "Monitoring",
+              title: "Monitoring labs in primary care",
+              blocks: [
+                {
+                  type: "heatmap",
+                  numbers: true
+                },
+                {
+                  type: "table",
+                  head: ["Lab", "When"],
+                  rows: [
+                    ["eGFR + ACR", "Per the map: 1 to 4+ times a year"],
+                    ["Hemoglobin", "G3 yearly; G4–G5 twice yearly; every 3 months if anemic"],
+                    [
+                      "Calcium, phosphate, PTH, alk phos",
+                      "Start at **G3a**: Ca/Phos every 6–12 mo in G3, 3–6 mo in G4"
+                    ],
+                    ["PTH", "G3 baseline, then by level and trend; G4 every 6–12 mo"],
+                    ["25-OH vitamin D", "May be measured (2C); repeat by result"],
+                    ["Potassium, bicarbonate", "Baseline and as needed; consider treating bicarbonate < 18"],
+                    ["Lipids", "Baseline; statin from age 50"]
+                  ]
+                }
+              ],
+              src: "Numbers: KDIGO 2024 Figure 13; colours: KDIGO prognosis heat map; PP 3.10.1; KDIGO 2017 CKD-MBD; KDIGO 2012 anemia"
+            },
+            {
+              kicker: "Referral",
+              title: "When to refer: use the formula",
+              blocks: [
+                {
+                  type: "kfre",
+                  case: "62-year-old woman, eGFR 41, urine ACR 380 mg/g. Refer?",
+                  age: 62,
+                  male: "0",
+                  egfr: 41,
+                  acr: 380
+                },
+                {
+                  type: "bullets",
+                  items: [
+                    "5-year KFRE risk **> 3–5%**: refer",
+                    "eGFR **< 30**, or a sustained fall > 20% (> 30% after a new RASi or SGLT2i)",
+                    "ACR consistently **> 700 mg/g**, or ≥ 300 with hematuria, or a doubling",
+                    "Red cell casts or > 20 RBC/hpf, unexplained",
+                    "Hypertension on **≥ 4** drugs; persistent potassium problems",
+                    "Hereditary disease, recurrent stones, or the cause is unknown"
+                  ]
+                }
+              ],
+              src: "KDIGO 2024, Rec 2.2.1, PP 2.2.1–2.2.4, PP 5.1.1, Figure 48; Tangri et al, JAMA 2011 and 2016"
+            }
+          ]
+        }
+      ],
+      refs: [
+        {
+          label: "KDIGO 2024 guideline",
+          cite: "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease. Kidney Int. 2024;105(4S):S117–S314.",
+          url: "https://kdigo.org/guidelines/ckd-evaluation-and-management/"
+        },
+        {
+          label: "ACP synopsis of KDIGO 2024",
+          cite: "Madero M, Levin A, Ahmed SB, et al. Evaluation and Management of Chronic Kidney Disease: Synopsis of the Kidney Disease: Improving Global Outcomes 2024 Clinical Practice Guideline. Ann Intern Med. 2025;178(5):705–713.",
+          url: "https://doi.org/10.7326/ANNALS-24-01926"
+        },
+        {
+          label: "ESC/ERA 2026 CVD & CKD guideline",
+          cite: "2026 ESC Guidelines for the management of cardiovascular disease and chronic kidney disease, in collaboration with the European Renal Association. Task force chairs K Damman, WG Herrington. Eur Heart J. 2026 (online 28 August 2026).",
+          url: "https://doi.org/10.1093/eurheartj/ehag098"
+        },
+        {
+          label: "The Curbsiders #384",
+          cite: "Updates in Chronic Kidney Disease with Dr. Joel Topf. The Curbsiders, 6 March 2023. Recorded before KDIGO 2024, still a helpful listen.",
+          url: "https://thecurbsiders.com/curbsiders-podcast/384-updates-in-chronic-kidney-disease-with-dr-joel-topf"
+        },
+        {
+          label: "JAMA 2019 review",
+          cite: "Chen TK, Knicely DH, Grams ME. Chronic Kidney Disease Diagnosis and Management: A Review. JAMA. 2019;322(13):1294–1304.",
+          url: "https://doi.org/10.1001/jama.2019.14745"
+        }
+      ],
+      also: "Also cited on the slides: KDIGO 2021 blood pressure guideline; KDIGO 2017 CKD-MBD update; KDIGO 2012 anemia guideline; 2025 ACC/AHA high blood pressure guideline; DAPA-CKD (NEJM 2020); EMPA-KIDNEY (NEJM 2023); CREDENCE (NEJM 2019); CONFIDENCE (NEJM 2025); FIND-CKD (NEJM 2026); Tangri et al, JAMA 2011 and 2016 (KFRE); Lapi et al, BMJ 2013; ADA Standards of Care 2026. KDIGO has a 2027 focused update on CKD medications in progress: recheck before presenting."
+    },
+    categories: [
+      {
+        name: "Define, Classify, Screen",
+        clues: [
+          {
+            value: 1,
+            clue: "Define CKD the KDIGO way: which abnormalities count, and for how long must they last?",
+            answer: "Abnormal kidney structure or function, with health implications, lasting more than 3 months. The usual markers are an eGFR below 60 mL/min/1.73 m² and/or albuminuria, a urine ACR of 30 mg/g (3 mg/mmol) or more. Other markers count too: urine sediment abnormalities such as hematuria or casts, tubular electrolyte disorders, abnormal histology or imaging, and a history of kidney transplantation.",
+            short: "Kidney damage or eGFR <60 for >3 months",
+            accept: "Needs a marker (eGFR under 60, ACR 30+ or another sign of damage) AND more than 3 months.",
+            src: "KDIGO 2024, chapter 1; Chen et al, JAMA 2019"
+          },
+          {
+            value: 1,
+            clue: "KDIGO stages CKD by “CGA.” What does each of the three letters stand for?",
+            answer: "Cause of CKD, GFR category (G1–G5) and albuminuria category (A1–A3). Cause is described by whether a systemic disease is present and where in the kidney the problem sits: glomerular, tubulointerstitial, vascular, or cystic and congenital. Both letters are staged because each carries risk on its own.",
+            short: "Cause, GFR category, Albuminuria category",
+            accept: "All three letters: cause, GFR (G1–G5) and albuminuria (A1–A3).",
+            src: "KDIGO 2024, Tables 2–3; cause classification from KDIGO 2012"
+          },
+          {
+            value: 1,
+            clue: "Persistent eGFR 38 and urine ACR 450 mg/g. Give the G and A category.",
+            answer: "G3b A3. An eGFR of 38 sits in the lower half of G3, and an ACR above 300 mg/g is A3. That puts the patient in the red, very-high-risk zone of the KDIGO heat map: monitor eGFR and ACR about 3 times a year, start every kidney-protective drug that applies, and run the kidney failure risk equation, which for most patients like this lands above the 5-year referral threshold.",
+            short: "G3b A3",
+            accept: "Both letters right: G3b and A3.",
+            src: "KDIGO 2024, prognosis heat map and Figure 13 (monitoring frequency)"
+          },
+          {
+            value: 1,
+            clue: "Name the three conditions KDIGO lists as the highest priority for CKD testing.",
+            answer: "Hypertension, diabetes and cardiovascular disease, including heart failure. Testing is also worthwhile after AKI, with a family history of kidney failure or genetic kidney disease, in multisystem diseases such as lupus, vasculitis or HIV, with nephrotoxic drugs (lithium, NSAIDs, calcineurin inhibitors), with stones or recurrent UTIs, after preterm birth or preeclampsia, and with occupational exposures such as lead or cadmium. The USPSTF's 2012 “insufficient evidence” statement on screening everyone is now marked out of date, and an update is in progress.",
+            short: "Hypertension, diabetes, cardiovascular disease",
+            accept: "All three: hypertension, diabetes, cardiovascular disease (heart failure counts).",
+            src: "KDIGO 2024, Table 5; Chen et al, JAMA 2019 (Box); USPSTF"
+          },
+          {
+            value: 1,
+            clue: "Testing an at-risk patient for CKD takes which two tests, done together?",
+            answer: "A creatinine-based eGFR and a urine albumin-to-creatinine ratio, ideally on a first-morning midstream sample. An eGFR alone misses the patient with normal filtration and heavy albuminuria (G1–G2, A2–A3). Confirm an ACR of 30 mg/g or more on a repeat first-morning sample, confirm a positive dipstick with a quantitative test, and repeat after 3 months to show chronicity.",
+            short: "eGFR plus urine ACR",
+            accept: "Both: a creatinine-based eGFR AND a urine albumin-to-creatinine ratio.",
+            src: "KDIGO 2024, PP 1.1.1.1, PP 1.3.1.1–1.3.1.2"
+          },
+          {
+            value: 1,
+            clue: "CKD is confirmed but the cause isn't obvious. Name three first-line tests to look for it.",
+            answer: "Urinalysis with microscopy (dysmorphic red cells and red cell casts point to the glomerulus), a quantified urine ACR (adding a protein-to-creatinine ratio or urine protein electrophoresis if tubular or overflow proteinuria is suspected, since the ACR can miss it), and a kidney ultrasound for size, symmetry, cysts and obstruction, all built on a careful history of medications, supplements, family history and systemic disease. Targeted tests follow the clues: serologies (ANA, complement, ANCA, anti-PLA2R, hepatitis B and C, HIV), serum protein electrophoresis with free light chains, genetic testing, and kidney biopsy when the answer would change treatment.",
+            short: "UA with microscopy, urine ACR, kidney ultrasound",
+            accept: "Any three of: urinalysis with microscopy, quantified ACR or PCR, kidney ultrasound, targeted serologies, SPEP with free light chains.",
+            src: "KDIGO 2024, PP 1.1.4.1–1.1.4.2, Table 6, Rec 1.1.4.1; Chen et al, JAMA 2019"
+          },
+          {
+            value: 1,
+            clue: "Name the five eGFR cut-offs, in mL/min/1.73 m², that divide CKD stages G1 through G5.",
+            answer: "90, 60, 45, 30 and 15. G1 is 90 or more, G2 60–89, G3a 45–59, G3b 30–44, G4 15–29 and G5 below 15. The GFR clock makes them stick: add a zero to the 3, 6, 9 and 12 on a clock face (30, 60, 90, 120) and mark 15 and 45 halfway along the first two quarters. Albuminuria has its own three: A1 below 30 mg/g, A2 30–300, A3 above 300.",
+            short: "90, 60, 45, 30, 15",
+            accept: "All five, any order: 90, 60, 45, 30 and 15.",
+            src: "KDIGO 2024, Table 2; GFR clock after Parmar, BMJ 2002, as shown by the Renal Fellow Network"
+          }
+        ]
+      },
+      {
+        name: "Workup and Reversible Causes",
+        clues: [
+          {
+            value: 1,
+            clue: "An eGFR of 52 shows up on routine labs. What two things do you do before calling it CKD?",
+            answer: "Look for earlier creatinine values or imaging that prove chronicity, and repeat the eGFR with a urine ACR. CKD needs the abnormality for more than 3 months, and a single low value can be AKI or acute kidney disease. A change of more than 20% between tests is beyond normal variability and deserves a look; a doubling of ACR is beyond laboratory variability.",
+            short: "Look for old values; repeat eGFR with ACR",
+            accept: "Look back (prior creatinine, imaging) AND repeat the eGFR with a urine ACR to prove more than 3 months.",
+            src: "KDIGO 2024, PP 1.1.3.1–1.1.3.2, PP 2.1.3, PP 2.1.5"
+          },
+          {
+            value: 1,
+            clue: "Name three things in the days before a blood draw that can raise creatinine without real CKD.",
+            answer: "Volume depletion from diarrhea, vomiting or poor intake; new or higher-dose diuretics; NSAIDs; a newly started ACE inhibitor or ARB; strenuous exercise; a large cooked-meat meal or creatine supplements; and drugs that block tubular creatinine secretion, such as trimethoprim, cimetidine and dolutegravir, which raise creatinine without lowering GFR. Fix what you can, then repeat.",
+            short: "Volume loss, NSAIDs, exercise or creatine",
+            accept: "Any three: dehydration or diarrhea, diuretics, NSAIDs, new ACEi or ARB, hard exercise, a big cooked-meat meal or creatine, trimethoprim or cimetidine.",
+            src: "KDIGO 2024, Table 8 and chapter 1; Chen et al, JAMA 2019"
+          },
+          {
+            value: 1,
+            clue: "What three-drug combination is the classic “triple whammy” for acute kidney injury?",
+            answer: "An ACE inhibitor or ARB, plus a diuretic, plus an NSAID. Efferent dilation, volume loss and afferent constriction together drop glomerular pressure; in a large case-control study the risk was highest in the first 30 days of the combination. Stop the NSAID, and teach sick-day rules: hold ACE inhibitors, ARBs, diuretics, metformin, SGLT2 inhibitors and sulfonylureas during a dehydrating illness.",
+            short: "ACEi or ARB + diuretic + NSAID",
+            accept: "All three: an ACE inhibitor or ARB, a diuretic and an NSAID.",
+            src: "Lapi et al, BMJ 2013; KDIGO 2024, chapter 4 (sick-day rules)"
+          },
+          {
+            value: 1,
+            clue: "Creatinine jumps 40% within weeks of starting an ACE inhibitor; she has had flash pulmonary edema. Likely diagnosis?",
+            answer: "Renovascular disease: bilateral renal artery stenosis, or stenosis of the artery to a single functioning kidney. Other clues are an abdominal bruit, resistant or newly severe hypertension, and kidneys of unequal size. KDIGO says to continue an ACE inhibitor or ARB unless creatinine rises more than 30% within 4 weeks; a bigger rise should prompt a search for volume depletion, interacting drugs such as NSAIDs and diuretics, and renal artery stenosis.",
+            short: "Bilateral renal artery stenosis",
+            accept: "Renovascular disease: bilateral renal artery stenosis, or stenosis to a solitary kidney.",
+            src: "KDIGO 2024, PP 3.6.4 and Figure 21; Chen et al, JAMA 2019"
+          },
+          {
+            value: 1,
+            clue: "CKD in a man with nocturia, a weak stream and a past kidney stone. Which imaging test comes first?",
+            answer: "A kidney and bladder ultrasound, ideally with a post-void residual. It answers four questions: is there hydronephrosis from obstruction (prostate, stones), are there stones, scarring or cysts, how big are the kidneys, and are they symmetric? Small, echogenic kidneys favour long-standing disease, and a marked size difference raises concern for renovascular disease. Recurrent UTIs earn the same scan.",
+            short: "Kidney and bladder ultrasound",
+            accept: "Ultrasound of the kidneys and bladder (a post-void residual is a bonus).",
+            src: "KDIGO 2024, Table 6; Chen et al, JAMA 2019"
+          },
+          {
+            value: 1,
+            clue: "A 28-year-old bodybuilder taking creatine has an eGFRcr of 55 and a normal ACR. Which test best clarifies his GFR?",
+            answer: "Cystatin C, reported as the combined creatinine–cystatin C eGFR. High muscle mass and creatine make creatinine overstate the problem. KDIGO recommends eGFRcr-cys whenever eGFRcr is likely to be inaccurate and the GFR will change a decision (1C), and a measured GFR when even more precision matters. Cystatin C has confounders of its own: thyroid disease, high-dose glucocorticoids, smoking, obesity and inflammation.",
+            short: "Cystatin C (eGFRcr-cys)",
+            accept: "Cystatin C, ideally as the combined creatinine–cystatin C eGFR. Measured GFR is also defensible.",
+            src: "KDIGO 2024, Rec 1.2.2.1, Table 8, PP 1.2.2.2"
+          }
+        ]
+      },
+      {
+        name: "Management in Primary Care",
+        clues: [
+          {
+            value: 1,
+            clue: "What is KDIGO's systolic BP target for most adults with CKD, and how should BP be measured?",
+            answer: "A systolic BP below 120 mm Hg when tolerated, using standardized office measurement (KDIGO Rec 3.4.1, grade 2B, carried over from the KDIGO 2021 BP guideline). Other societies set it differently: the 2025 ACC/AHA guideline a systolic below 130 in CKD (below 130/80 overall), the 2026 ESC/ERA guideline 120–129 if tolerated when eGFR is 30 or more, and individualized below 30. The SPRINT-based number assumes careful, seated, rested readings, not a rushed clinic check.",
+            short: "SBP <120, standardized office BP",
+            accept: "Both parts: systolic under 120 when tolerated, AND standardized office measurement.",
+            src: "KDIGO 2024, Rec 3.4.1; ACC/AHA 2025; ESC/ERA 2026"
+          },
+          {
+            value: 1,
+            clue: "What is the lowest eGFR at which KDIGO says you can start an SGLT2 inhibitor?",
+            answer: "An eGFR of 20 mL/min/1.73 m². Once started, keep it going even if eGFR falls below 20, until dialysis or transplant. It is recommended (1A) for type 2 diabetes with CKD, for CKD with an ACR of 200 mg/g or more, and for heart failure whatever the albuminuria, and suggested (2B) for an eGFR of 20–45 with an ACR below 200.",
+            short: "eGFR 20",
+            accept: "20 mL/min/1.73 m².",
+            src: "KDIGO 2024, Recs 3.7.1–3.7.3, PP 3.7.1"
+          },
+          {
+            value: 1,
+            clue: "Name an SGLT2 inhibitor shown in a kidney-outcome trial to protect people with CKD who don't have diabetes.",
+            answer: "Dapagliflozin (DAPA-CKD, 2020) or empagliflozin (EMPA-KIDNEY, 2023), each 10 mg daily, both FDA-approved for CKD with or without diabetes. Canagliflozin's kidney trial (CREDENCE, 2019) enrolled only people with type 2 diabetes and heavy albuminuria. Use an agent proven in a kidney-outcome trial.",
+            short: "Dapagliflozin or empagliflozin",
+            accept: "Dapagliflozin or empagliflozin. Canagliflozin does not count (its trial enrolled only type 2 diabetes).",
+            src: "Heerspink et al, NEJM 2020; EMPA-KIDNEY, NEJM 2023; Perkovic et al, NEJM 2019; FDA labels"
+          },
+          {
+            value: 1,
+            clue: "Finerenone: what entry criteria does KDIGO set for starting it?",
+            answer: "Type 2 diabetes, an eGFR above 25, a normal potassium, and albuminuria above 30 mg/g despite a maximally tolerated ACE inhibitor or ARB (2A). KDIGO writes “above 25”; the trials and the label use 25 or more. KDIGO's algorithm starts at a potassium of 4.8 or less (the label allows up to 5.0): 10 mg if eGFR is 25–59, 20 mg if 60 or more. Recheck potassium at 1 month and hold if it climbs above 5.5. It can sit on top of an SGLT2 inhibitor. Steroidal MRAs such as spironolactone are for heart failure, hyperaldosteronism and resistant hypertension.",
+            short: "T2D, eGFR >25, normal K, ACR >30 on max RASi",
+            accept: "Most of: type 2 diabetes, eGFR above 25 (25 or more is fine), normal potassium, albuminuria above 30 mg/g despite a maximally tolerated ACE inhibitor or ARB.",
+            src: "KDIGO 2024, Rec 3.8.1, PP 3.8.2–3.8.5, Figure 26; finerenone label"
+          },
+          {
+            value: 1,
+            clue: "At which GFR category does KDIGO start monitoring calcium, phosphate, PTH and alkaline phosphatase?",
+            answer: "From G3a, once eGFR is below 60 (KDIGO CKD-MBD, 1C). Calcium and phosphate every 6–12 months in G3 and every 3–6 months in G4; PTH at baseline in G3 and then by its level and trend, every 6–12 months in G4; alkaline phosphatase yearly from G4; 25-hydroxyvitamin D may be measured (2C) and repeated depending on the result. Check hemoglobin at least yearly in G3 and twice yearly in G4–G5, plus potassium and bicarbonate.",
+            short: "G3a (eGFR under 60)",
+            accept: "G3a, i.e. once eGFR is below 60.",
+            src: "KDIGO 2017 CKD-MBD update, Recs 3.1.1–3.1.3; KDIGO 2012 anemia guideline"
+          },
+          {
+            value: 1,
+            clue: "Using the Kidney Failure Risk Equation, what 5-year risk of kidney failure should prompt a nephrology referral?",
+            answer: "A 5-year risk above 3–5% (KDIGO 2024, PP 2.2.1 and Figure 48). The 4-variable KFRE uses age, sex, eGFR and urine ACR and is validated for G3–G5. A 2-year risk above 10% points to multidisciplinary care, and above 40% to dialysis and transplant planning. Other reasons to refer: eGFR below 30, ACR consistently above 700 mg/g (or 300 or more with hematuria), unexplained red cell casts or more than 20 red cells per high-power field, hypertension despite 4 or more drugs, persistent potassium problems, hereditary kidney disease, recurrent stones, and a sustained eGFR fall of more than 20% (more than 30% after starting a hemodynamically active drug).",
+            short: "More than 3–5%",
+            accept: "Anything in the 3–5% range.",
+            src: "KDIGO 2024, PP 2.2.1–2.2.3, PP 5.1.1, Figure 48; Tangri et al, JAMA 2016"
+          }
+        ]
+      }
+    ]
   }
 ];
 /* ===================== END GAME REGISTRY ===================== */
@@ -6941,7 +8017,7 @@ function makeCard(game) {
   // focus, and no hash to follow.
   const soon = !!game.comingSoon;
   const card = document.createElement(soon ? 'div' : 'a');
-  card.className = 'game-card' + (game.arcane ? ' arcane' : '') + (game.lab ? ' lab' : '') + (game.signal ? ' signal' : '') + (game.arena ? ' arena' : '') + (game.caserounds ? ' caserounds' : '') + (game.id === GAMES_LIST_ID ? ' collection' : '') + (soon ? ' soon' : '');
+  card.className = 'game-card' + (game.arcane ? ' arcane' : '') + (game.lab ? ' lab' : '') + (game.signal ? ' signal' : '') + (game.arena ? ' arena' : '') + (game.caserounds ? ' caserounds' : '') + (game.kidney ? ' kidney' : '') + (game.id === GAMES_LIST_ID ? ' collection' : '') + (soon ? ' soon' : '');
   if (soon) {
     card.setAttribute('aria-disabled', 'true');
   } else {
@@ -8469,6 +9545,8 @@ const BUZZ = (function () {
 
     const teams = room.teams || {};
     const onTeam = player.team && teams[player.team];
+    // A lecture room shows the team's kidney above everything else.
+    LEC.phone(room, onTeam && !player.picking ? player.team : null);
     if (!onTeam || player.picking) { showTeamPicker(teams); return; }
     teamPane.hidden = true;
     teamLine.hidden = false;
@@ -8585,7 +9663,7 @@ const BUZZ = (function () {
     if (!live) {
       stopPhoneClock();
       tCard.hidden = true; tClock.hidden = true; tEntry.hidden = true; tResult.hidden = true;
-      setTypeStatus(['Waiting for the host to open a clue']);
+      setTypeStatus(room.lecture ? LEC.phoneIdle(room) : ['Waiting for the host to open a clue']);
       return;
     }
 
@@ -8610,7 +9688,7 @@ const BUZZ = (function () {
     if (key !== player.clueKey) {
       player.clueKey = key;
       tCat.textContent = found.cat.name || '';
-      tVal.textContent = '$' + found.value;
+      tVal.textContent = room.lecture && room.clue.q ? room.clue.q : '$' + found.value;
       tText.textContent = found.clue.clue || '';
       if (found.clue.image) { tImg.src = found.clue.image; tImg.hidden = false; }
       else { tImg.hidden = true; tImg.removeAttribute('src'); }
@@ -8624,8 +9702,11 @@ const BUZZ = (function () {
     // does, an earlier draft coming back must not bring the button back.
     const pending = !locked && player.locking === round.id;
 
+    // Lecture answers run longer than a Jeopardy response.
+    tInput.maxLength = room.lecture ? 300 : 80;
     adoptTeamText(room);
     if (locked) tInput.value = ans.text || '';
+    growInput();
 
     tClock.hidden = false;
     if (open) startPhoneClock(); else { stopPhoneClock(); flushDraft(true); }
@@ -8665,8 +9746,9 @@ const BUZZ = (function () {
     const mine = vd && vd.v ? vd.v[player.team] : undefined;
     const line = document.createElement('div');
     line.className = 'verdict' + (mine === true ? ' yes' : mine === false ? ' no' : '');
-    line.textContent = mine === true ? 'Your team gets +' + (vd.value || found.value) + '!'
-      : mine === false ? 'Not this time.'
+    const lec = !!room.lecture;
+    line.textContent = mine === true ? (lec ? 'Right! Your kidney grows.' : 'Your team gets +' + (vd.value || found.value) + '!')
+      : mine === false ? (lec ? 'Not this time. Your kidney holds steady.' : 'Not this time.')
       : ans && ans.text ? 'Waiting for the judge…' : 'Your team didn’t send an answer.';
     tResult.appendChild(line);
     setTypeStatus(ans && ans.text ? ['Your team said: ', { b: ans.text }] : []);
@@ -8685,6 +9767,7 @@ const BUZZ = (function () {
     if (tInput.value !== text) {
       tInput.value = text;
       tLock.disabled = !text.trim();
+      growInput();
     }
     player.sent = text;
   }
@@ -8741,14 +9824,26 @@ const BUZZ = (function () {
     writeAnswer(text, false).catch(() => { player.sent = ''; });
   }
 
+  // The answer box is a textarea that grows with what is typed, so a longer
+  // answer stays readable on a phone.
+  function growInput() {
+    tInput.style.height = 'auto';
+    tInput.style.height = Math.max(56, tInput.scrollHeight + 4) + 'px';
+  }
   tInput.addEventListener('input', () => {
+    growInput();
     player.lastEdit = Date.now();
     tLock.disabled = !tInput.value.trim();
     clearTimeout(player.draftTimer);
     player.draftTimer = setTimeout(() => flushDraft(false), 300);
   });
   tInput.addEventListener('keydown', e => {
-    if (e.key === 'Enter') { e.preventDefault(); if (!tLock.disabled && !tLock.hidden) lockIn(); }
+    if (e.key !== 'Enter') return;
+    e.preventDefault();
+    // In a lecture room Enter just puts the keyboard away: a long answer locked
+    // in half-typed would be worse than one extra tap on the button.
+    if (player.room && player.room.lecture) { tInput.blur(); return; }
+    if (!tLock.disabled && !tLock.hidden) lockIn();
   });
 
   // One tap locks. The write queues behind any draft still on its way, so
@@ -8885,7 +9980,7 @@ const BUZZ = (function () {
     consoleWrap.hidden = !found;
     consoleIdle.hidden = !!found;
     if (!found) return;
-    consoleCat.textContent = found.cat.name + '  ·  $' + found.value;
+    consoleCat.textContent = found.cat.name + '  ·  ' + (room.lecture && room.clue && room.clue.q ? room.clue.q : '$' + found.value);
     consoleClue.textContent = found.clue.clue;
     consoleAnswer.textContent = found.stale
       ? 'This phone has an older copy of the site — reload the page to see the answer.'
@@ -9004,6 +10099,9 @@ const BUZZ = (function () {
     active() { return !!host.code && host.enabled; },
     endHosting: closeRoom,
     // exposed for tests
+    // the room plumbing, for the lecture game's host (LEC)
+    net: { put: put, patch: patch, del: del, listen: listen, url: url, SERVER_TIME: SERVER_TIME,
+           randomCode: randomCode, joinLink: joinLink },
     _test: { answerKey: answerKey, stripLead: stripLead, T: T, host: host, player: player },
   };
 })();
@@ -10223,8 +11321,9 @@ const WIZ = (function () {
 
   function allCategories() {
     const out = [];
-    // Parked games contribute no questions here either.
-    GAMES.filter(g => !g.comingSoon).forEach(g => (g.categories || []).forEach((cat, ci) => {
+    // Parked games contribute no questions here either, and nor does a game
+    // marked wizard: false (the lecture game, for now).
+    GAMES.filter(g => !g.comingSoon && g.wizard !== false).forEach(g => (g.categories || []).forEach((cat, ci) => {
       if (!roomClues(cat).length) return;
       out.push({ key: g.id + '::' + ci, gameId: g.id, gameTitle: g.title, cat: cat });
     }));
@@ -21096,6 +22195,1603 @@ const CASE = (function () {
     _test: { get st() { return st; }, set st(v) { st = v; }, startCase, enterScene, sign, setCart, CASES, render, showChapter, chapterOf, get tab() { return tab; }, set tab(v) { tab = v; } },
   };
 })();
+// ---------------- KIDNEY ART (Grow Your Kidney lecture game) ----------------
+// One parametric drawing, nineteen looks. Level 0 is a shriveled kidney about a
+// third of normal size; every correct answer grows it, and at KIDNEY.NORMAL
+// (10) it is a full-size healthy kidney. Past that it turns into a super
+// kidney: arms, then biceps that keep growing, a headband, a cape, an aura and
+// finally a crown at KIDNEY.MAX. Everything is drawn here as SVG so the site
+// stays one file and the phones draw exactly what the big screen draws.
+const KIDNEY = (function () {
+  const NORMAL = 10;   // correct answers to reach a healthy, full-size kidney
+  const MAX = 18;      // the last look; more correct answers keep this one
+
+  const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const toHex = c => '#' + c.map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('');
+  const mix = (a, b, t) => { const A = hex(a), B = hex(b); return toHex(A.map((v, i) => v + (B[i] - v) * t)); };
+  const shade = (h, f) => toHex(hex(h).map(v => v * f));
+  // shriveled grey-brown -> dusky -> healthy kidney red
+  function bodyColour(t) {
+    return t < 0.5 ? mix('#a58e80', '#bd7465', t / 0.5) : mix('#bd7465', '#d8574c', (t - 0.5) / 0.5);
+  }
+
+  function label(level) {
+    if (level <= 0) return 'Shriveled';
+    if (level <= 3) return 'Still shriveled';
+    if (level <= 6) return 'Recovering';
+    if (level <= 9) return 'Almost healthy';
+    if (level === NORMAL) return 'Healthy kidney!';
+    if (level <= 12) return 'Super kidney';
+    if (level <= 15) return 'Mighty kidney';
+    if (level < MAX) return 'Mega kidney';
+    return 'Ultimate kidney';
+  }
+
+  // The bean, hilum to the right. Local coordinates, centred near (0, 0).
+  const BODY = 'M -2,-74 C -38,-76 -58,-42 -57,-2 C -56,40 -36,74 0,75 C 28,76 46,60 46,40 ' +
+               'C 46,24 26,20 24,4 C 22,-10 44,-16 44,-36 C 44,-60 26,-73 -2,-74 Z';
+  // A shriveled kidney is lumpy, not just small: the outline is sampled from
+  // BODY and dented inward with lobules that smooth out as it recovers.
+  const SEGS = [
+    [[-2, -74], [-38, -76], [-58, -42], [-57, -2]], [[-57, -2], [-56, 40], [-36, 74], [0, 75]],
+    [[0, 75], [28, 76], [46, 60], [46, 40]], [[46, 40], [46, 24], [26, 20], [24, 4]],
+    [[24, 4], [22, -10], [44, -16], [44, -36]], [[44, -36], [44, -60], [26, -73], [-2, -74]],
+  ];
+  const bez = (p, u) => {
+    const v = 1 - u;
+    return [0, 1].map(i => v * v * v * p[0][i] + 3 * v * v * u * p[1][i] + 3 * v * u * u * p[2][i] + u * u * u * p[3][i]);
+  };
+  const bodyCache = {};
+  function bodyPath(t) {
+    const amp = 7 * Math.pow(1 - t, 1.4);
+    if (amp < 0.25) return BODY;
+    const key = amp.toFixed(2);
+    if (bodyCache[key]) return bodyCache[key];
+    const pts = [];
+    SEGS.forEach(seg => { for (let i = 0; i < 14; i++) pts.push(bez(seg, i / 14)); });
+    const n = pts.length, lobes = 11;
+    const dented = pts.map((p, i) => {
+      const a = pts[(i - 1 + n) % n], b = pts[(i + 1) % n];
+      let nx = b[1] - a[1], ny = -(b[0] - a[0]);            // outward normal (clockwise path)
+      const len = Math.hypot(nx, ny) || 1; nx /= len; ny /= len;
+      const d = -amp * (0.5 + 0.5 * Math.cos(lobes * 2 * Math.PI * i / n));
+      return [p[0] + nx * d, p[1] + ny * d];
+    });
+    // Catmull-Rom through the dented points, as cubic Beziers
+    let d = 'M ' + dented[0][0].toFixed(1) + ',' + dented[0][1].toFixed(1);
+    for (let i = 0; i < n; i++) {
+      const p0 = dented[(i - 1 + n) % n], p1 = dented[i], p2 = dented[(i + 1) % n], p3 = dented[(i + 2) % n];
+      d += ' C ' + (p1[0] + (p2[0] - p0[0]) / 6).toFixed(1) + ',' + (p1[1] + (p2[1] - p0[1]) / 6).toFixed(1) + ' ' +
+           (p2[0] - (p3[0] - p1[0]) / 6).toFixed(1) + ',' + (p2[1] - (p3[1] - p1[1]) / 6).toFixed(1) + ' ' +
+           p2[0].toFixed(1) + ',' + p2[1].toFixed(1);
+    }
+    return (bodyCache[key] = d + ' Z');
+  }
+
+  const WRINKLES = [
+    'M -46,-28 q 10,-7 21,0', 'M -47,22 q 12,7 23,0', 'M -22,50 q 9,-6 19,0',
+    'M 6,-52 q 9,6 18,0', 'M -38,-56 q 8,5 15,-2', 'M 14,44 q 7,-5 14,2',
+    'M -52,0 q 6,-4 12,0',
+  ];
+
+  // opts.uid keeps the clip path ids unique when several kidneys share a page.
+  let seq = 0;
+  function svg(levelIn, opts) {
+    opts = opts || {};
+    const level = Math.max(0, Math.min(MAX, Math.floor(Number(levelIn) || 0)));
+    const t = Math.min(level, NORMAL) / NORMAL;          // 0..1 to healthy
+    const k = Math.max(0, level - NORMAL);               // 0..8 super steps
+    const s = (0.34 + 0.66 * t) * (1 + 0.015 * k);       // a third -> full size
+    const fill = k ? '#dc5549' : bodyColour(t);
+    const line = shade(fill, 0.62);
+    const uid = 'kq' + (++seq);
+    const out = [];
+
+    // ground shadow, sized to the kidney
+    out.push('<ellipse cx="0" cy="104" rx="' + (24 + 40 * s).toFixed(1) + '" ry="' + (4 + 4 * s).toFixed(1) +
+             '" fill="#000" opacity=".13"/>');
+
+    // Whole figure scales from its feet, so it grows upward off the ground.
+    out.push('<g transform="translate(0,' + (104 - 98 * s).toFixed(2) + ') scale(' + s.toFixed(3) + ')">');
+
+    // aura (ultimate-ish)
+    if (k >= 7) {
+      out.push('<g class="kq-aura" stroke="#ffd23f" stroke-width="5" stroke-linecap="round" opacity=".85">');
+      for (let i = 0; i < 12; i++) {
+        const a = (i / 12) * Math.PI * 2, r1 = 96, r2 = 112 + (i % 2) * 10;
+        out.push('<line x1="' + (Math.cos(a) * r1).toFixed(1) + '" y1="' + (Math.sin(a) * r1 - 6).toFixed(1) +
+                 '" x2="' + (Math.cos(a) * r2).toFixed(1) + '" y2="' + (Math.sin(a) * r2 - 6).toFixed(1) + '"/>');
+      }
+      out.push('</g>');
+    }
+
+    // cape, behind everything
+    if (k >= 6) {
+      out.push('<path d="M -40,-52 C -70,10 -78,60 -66,96 L 60,96 C 70,60 62,10 34,-52 Z" fill="#f2c230" stroke="#b8860b" stroke-width="3"/>');
+      out.push('<path d="M -40,-52 C -60,0 -64,50 -58,92" fill="none" stroke="#d9a400" stroke-width="2" opacity=".6"/>');
+    }
+
+    // legs and feet
+    out.push('<g stroke="' + line + '" stroke-width="7" stroke-linecap="round" fill="none">' +
+             '<path class="kq-leg kq-leg-l" d="M -22,68 L -26,92"/><path class="kq-leg kq-leg-r" d="M 14,68 L 18,92"/></g>');
+    out.push('<ellipse cx="-30" cy="94" rx="11" ry="5.5" fill="' + line + '"/>');
+    out.push('<ellipse cx="22" cy="94" rx="11" ry="5.5" fill="' + line + '"/>');
+
+    // hilum: renal artery, renal vein, ureter
+    const vw = 3 + 4 * t;
+    out.push('<g fill="none" stroke-linecap="round">' +
+      '<path d="M 26,-6 C 44,-12 56,-14 70,-18" stroke="#c0392b" stroke-width="' + vw.toFixed(1) + '"/>' +
+      '<path d="M 27,3 C 46,2 58,4 72,6" stroke="#3d6fb6" stroke-width="' + (vw + 1).toFixed(1) + '"/>' +
+      '<path d="M 28,10 C 40,24 44,46 48,66" stroke="#e3b937" stroke-width="' + (vw * 0.8).toFixed(1) + '"/>' +
+      '</g>');
+
+    // arms (super kidney)
+    if (k >= 1) {
+      const b = 7 + k * 2.4;            // bicep radius grows every level
+      const arm = (sx, sy, ex, ey, fx, fy, side) => {
+        const mx = (sx + ex) / 2, my = (sy + ey) / 2 - b * 0.35;
+        let g = '<g class="kq-arm kq-arm-' + side + '">';
+        g += '<path d="M ' + sx + ',' + sy + ' L ' + ex + ',' + ey + ' L ' + fx + ',' + fy + '" fill="none" stroke="' + line +
+             '" stroke-width="' + (9 + k * 0.6).toFixed(1) + '" stroke-linecap="round" stroke-linejoin="round"/>';
+        g += '<ellipse cx="' + mx.toFixed(1) + '" cy="' + my.toFixed(1) + '" rx="' + b.toFixed(1) + '" ry="' + (b * 0.78).toFixed(1) +
+             '" fill="' + fill + '" stroke="' + line + '" stroke-width="3"/>';
+        if (k >= 5) {
+          g += '<path d="M ' + (mx - b * 0.4).toFixed(1) + ',' + (my - b * 0.1).toFixed(1) + ' q ' + (b * 0.3).toFixed(1) + ',' +
+               (-b * 0.35).toFixed(1) + ' ' + (b * 0.7).toFixed(1) + ',0" fill="none" stroke="' + line + '" stroke-width="2" opacity=".7"/>';
+        }
+        g += '<circle cx="' + fx + '" cy="' + fy + '" r="' + (8 + k * 0.5).toFixed(1) + '" fill="' + fill + '" stroke="' + line + '" stroke-width="3"/>';
+        return g + '</g>';
+      };
+      out.push(arm(-50, -14, -84, -22, -80, -58, 'l'));
+      out.push(arm(40, -32, 76, -42, 74, -78, 'r'));
+    }
+
+    // the body
+    out.push('<path d="' + bodyPath(t) + '" fill="' + fill + '" stroke="' + line + '" stroke-width="4" stroke-linejoin="round"' +
+             (t < 1 ? ' transform="scale(' + (0.9 + 0.1 * t).toFixed(3) + ',1)"' : '') + '/>');
+    // shine
+    out.push('<ellipse cx="-33" cy="-40" rx="8" ry="17" transform="rotate(-24 -33 -40)" fill="#fff" opacity="' +
+             (0.12 + 0.3 * t).toFixed(2) + '"/>');
+    // wrinkles fade out as it recovers
+    const wrinkles = Math.max(0, Math.round(7 * (1 - level / 7)));
+    if (wrinkles) {
+      out.push('<g fill="none" stroke="' + shade(fill, 0.55) + '" stroke-width="2.6" stroke-linecap="round" opacity=".75">' +
+               WRINKLES.slice(0, wrinkles).map(d => '<path d="' + d + '"/>').join('') + '</g>');
+    }
+
+    // headband
+    if (k >= 2) {
+      out.push('<path d="M -50,-46 C -30,-62 10,-64 38,-50" fill="none" stroke="#f2c230" stroke-width="9" stroke-linecap="round"/>' +
+               '<path d="M -50,-46 l -14,-6 m 14,6 l -12,10" stroke="#f2c230" stroke-width="6" stroke-linecap="round"/>');
+    }
+    // crown: the ultimate kidney's own, or a borrowed one for the winner
+    if (k >= 8 || opts.crown) {
+      out.push('<path d="M -24,-74 L -26,-98 L -12,-84 L -2,-104 L 8,-84 L 22,-98 L 20,-74 Z" fill="#ffd23f" stroke="#b8860b" stroke-width="3" stroke-linejoin="round"/>' +
+               '<circle cx="-2" cy="-86" r="3.5" fill="#c0392b"/>');
+    }
+
+    // ---- the face ----
+    const ex1 = -24, ex2 = 6, ey = -18;
+    if (level <= 3) {
+      // tired, half-shut eyes
+      out.push('<g fill="none" stroke="#3a2420" stroke-width="3" stroke-linecap="round">' +
+               '<path d="M ' + (ex1 - 5) + ',' + ey + ' q 5,4 10,0"/><path d="M ' + (ex2 - 5) + ',' + ey + ' q 5,4 10,0"/></g>');
+    } else {
+      const ry = level >= NORMAL ? 6 : 5;
+      out.push('<g fill="#3a2420"><ellipse cx="' + ex1 + '" cy="' + ey + '" rx="4" ry="' + ry + '"/>' +
+               '<ellipse cx="' + ex2 + '" cy="' + ey + '" rx="4" ry="' + ry + '"/></g>' +
+               '<g fill="#fff"><circle cx="' + (ex1 + 1.5) + '" cy="' + (ey - 2) + '" r="1.6"/><circle cx="' + (ex2 + 1.5) + '" cy="' + (ey - 2) + '" r="1.6"/></g>');
+    }
+    // brows: worried when shriveled, determined when super
+    if (level <= 2) {
+      out.push('<g stroke="#3a2420" stroke-width="2.6" stroke-linecap="round"><path d="M ' + (ex1 - 6) + ',' + (ey - 10) + ' l 10,-4"/><path d="M ' + (ex2 - 4) + ',' + (ey - 14) + ' l 10,4"/></g>');
+    } else if (k >= 3) {
+      out.push('<g stroke="#3a2420" stroke-width="3.4" stroke-linecap="round"><path d="M ' + (ex1 - 7) + ',' + (ey - 14) + ' l 11,5"/><path d="M ' + (ex2 - 4) + ',' + (ey - 9) + ' l 11,-5"/></g>');
+    }
+    // cheeks
+    if (level >= 6) {
+      out.push('<g fill="#ff8f8a" opacity=".55"><ellipse cx="' + (ex1 - 8) + '" cy="' + (ey + 14) + '" rx="7" ry="4"/>' +
+               '<ellipse cx="' + (ex2 + 9) + '" cy="' + (ey + 14) + '" rx="7" ry="4"/></g>');
+    }
+    // mouth: frown -> flat -> smile -> grin
+    const mx0 = -18, mx1 = 2, my = 6;
+    if (level >= NORMAL) {
+      out.push('<path d="M ' + (mx0 - 2) + ',' + my + ' Q ' + ((mx0 + mx1) / 2) + ',' + (my + 22) + ' ' + (mx1 + 2) + ',' + my +
+               ' Z" fill="#5a1e1a" stroke="#3a2420" stroke-width="2.5" stroke-linejoin="round"/>' +
+               '<path d="M ' + (mx0 + 5) + ',' + (my + 9) + ' Q ' + ((mx0 + mx1) / 2) + ',' + (my + 17) + ' ' + (mx1 - 5) + ',' + (my + 9) + '" fill="#ff8f8a"/>');
+    } else {
+      const curve = level <= 2 ? -9 : level <= 4 ? -2 : level <= 6 ? 6 : 11;
+      out.push('<path d="M ' + mx0 + ',' + (my + (curve < 0 ? 4 : 0)) + ' Q ' + ((mx0 + mx1) / 2) + ',' + (my + curve + (curve < 0 ? 4 : 0)) + ' ' + mx1 + ',' +
+               (my + (curve < 0 ? 4 : 0)) + '" fill="none" stroke="#3a2420" stroke-width="3" stroke-linecap="round"/>');
+    }
+    // a band-aid and a bead of sweat on the worst days
+    if (level <= 2) {
+      out.push('<g transform="rotate(28 18 -46)"><rect x="4" y="-52" width="28" height="11" rx="5" fill="#f3d2a2" stroke="#c9a06a" stroke-width="1.6"/>' +
+               '<rect x="14" y="-52" width="8" height="11" fill="#e9c08a"/></g>');
+    }
+    if (level <= 1) {
+      out.push('<path d="M -52,-40 q -6,9 0,12 q 6,-3 0,-12 Z" fill="#7cc4ff" stroke="#3d8fd6" stroke-width="1.2"/>');
+    }
+    out.push('</g>');
+
+    // sparkles once it is healthy
+    if (level >= NORMAL) {
+      const sp = (x, y, r) => '<path d="M ' + x + ',' + (y - r) + ' L ' + (x + r * 0.28) + ',' + (y - r * 0.28) + ' L ' + (x + r) + ',' + y +
+        ' L ' + (x + r * 0.28) + ',' + (y + r * 0.28) + ' L ' + x + ',' + (y + r) + ' L ' + (x - r * 0.28) + ',' + (y + r * 0.28) +
+        ' L ' + (x - r) + ',' + y + ' L ' + (x - r * 0.28) + ',' + (y - r * 0.28) + ' Z"/>';
+      out.push('<g class="kq-spark" fill="#ffd23f">' + sp(-78, -70, 9) + sp(84, -88, 7) + (k >= 4 ? sp(90, 30, 8) + sp(-92, 20, 6) : '') + '</g>');
+    }
+
+    const size = opts.size ? ' width="' + opts.size + '" height="' + opts.size + '"' : '';
+    return '<svg class="kq-svg' + (k ? ' super' : '') + '" viewBox="-110 -128 220 240"' + size +
+           ' role="img" aria-label="' + label(level) + ' (level ' + level + ')" data-level="' + level + '">' + out.join('') + '</svg>';
+  }
+
+  return { svg: svg, label: label, NORMAL: NORMAL, MAX: MAX };
+})();
+
+// ---------------- LECTURE GAME: GROW YOUR KIDNEY ----------------
+// A GAMES entry with format: "lecture" plays here: a slide deck that runs
+// question block, teaching slides, question block, teaching slides. Teams type
+// answers on their phones through the same Firebase rooms as the Jeopardy
+// boards (BUZZ.net), the presenter judges each answer, and every right answer
+// grows that team's kidney (KIDNEY above). The strongest kidney wins.
+//
+// Data on the entry:
+//   categories[i].clues[]  the questions of round i: { value, clue, answer,
+//                          short (the key answer), accept (judging note), src }
+//   lecture.sections[i]    { key, round, title, blurb, colour, slides[] } —
+//                          slides are { kicker, title, blocks[], src }; block
+//                          types: stats, cols, bullets, steps, table, heatmap,
+//                          callout, placeholder, kfre. Strings are plain text
+//                          with **bold** as the only markup.
+//   lecture.refs[]         { label, cite, url } — each gets its own QR code
+//   lecture.also           one line of further sources
+//   wizard: false          keeps these questions out of Wizard's Escape
+//
+// The room carries the clue's text (never its answer), the round, each team's
+// typed answer and the kidney counts. Host state is kept in localStorage, so a
+// reload mid-lecture picks up where it was, room and all.
+const LEC = (function () {
+  const view = document.getElementById('lecView');
+  const canvas = document.getElementById('kqCanvas');
+  const stage = document.getElementById('kqStage');
+  const rail = document.getElementById('kqRail');
+  const brandEl = document.getElementById('kqBrand');
+  const secsEl = document.getElementById('kqSections');
+  const countEl = document.getElementById('kqCount');
+  const progEl = document.getElementById('kqProgress');
+  const roomBtn = document.getElementById('kqRoomBtn');
+  const ovEl = document.getElementById('kqOverview');
+  const setEl = document.getElementById('kqSettings');
+  const errEl = document.getElementById('kqErr');
+  const winEl = document.getElementById('kqWin');
+
+  const LATE_MS = 1500;
+  const SECS = [45, 60, 90, 120];
+  const W = 1600, H = 900;
+
+  let game = null, seq = [], total = 0, st = null;
+  let T = { key: null, endsAt: 0, tick: null, why: '', closedAt: 0 };
+  const host = { code: null, stream: null, room: {}, lastTeams: '', lastKid: '' };
+  let grew = {};          // tid -> true for one render, to animate the growth
+  let winShowing = false;
+  let errTimer = null;
+
+  const net = () => BUZZ.net;
+  const el = (tag, cls, text) => {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  };
+  // Plain text with **bold** as the only markup.
+  function rich(node, text) {
+    String(text || '').split('**').forEach((part, i) => {
+      if (!part) return;
+      if (i % 2) { const b = el('b'); b.textContent = part; node.appendChild(b); }
+      else node.appendChild(document.createTextNode(part));
+    });
+    return node;
+  }
+  function showErr(msg) {
+    errEl.textContent = msg; errEl.hidden = !msg;
+    clearTimeout(errTimer);
+    if (msg) errTimer = setTimeout(() => { errEl.hidden = true; }, 6000);
+  }
+
+  // ---------------- the deck ----------------
+  function buildSeq(g) {
+    const out = [{ kind: 'title' }, { kind: 'join' }];
+    let qn = 0;
+    const secs = (g.lecture && g.lecture.sections) || [];
+    secs.forEach((sec, si) => {
+      out.push({ kind: 'section', si: si });
+      ((g.categories[si] || {}).clues || []).forEach((cl, ri) => {
+        qn++;
+        out.push({ kind: 'q', si: si, ri: ri, qn: qn, key: si + '-' + ri });
+      });
+      (sec.slides || []).forEach((sl, li) => out.push({ kind: 'lecture', si: si, li: li }));
+    });
+    out.push({ kind: 'standings' }, { kind: 'refs' });
+    total = qn;
+    return out;
+  }
+  const secOf = s => (s && typeof s.si === 'number') ? game.lecture.sections[s.si] : null;
+  const clueOf = s => game.categories[s.si].clues[s.ri];
+  const validKeys = () => new Set(seq.filter(s => s.kind === 'q').map(s => s.key));
+  function slideTitle(s) {
+    if (s.kind === 'title') return game.title;
+    if (s.kind === 'join') return 'Join and pick a team';
+    if (s.kind === 'section') return secOf(s).round + ': ' + secOf(s).title;
+    if (s.kind === 'q') return 'Question ' + s.qn + ' of ' + total;
+    if (s.kind === 'lecture') return secOf(s).slides[s.li].title;
+    if (s.kind === 'standings') return 'Whose kidney is strongest?';
+    return 'References';
+  }
+
+  // ---------------- saved state ----------------
+  const KEY = () => 'bsg.lecture.' + game.id + '.v1';
+  const newId = () => 't' + Math.random().toString(36).slice(2, 9);
+  function fresh() {
+    return { teams: [1, 2, 3].map(n => ({ id: newId(), name: 'Team ' + n })),
+             v: {}, ans: {}, ph: {}, rounds: {}, round: 0, idx: 0, secs: 60, code: null, rail: true };
+  }
+  function load() {
+    let s = null;
+    try { s = JSON.parse(localStorage.getItem(KEY()) || 'null'); } catch (e) { s = null; }
+    if (!s || !Array.isArray(s.teams)) s = fresh();
+    const f = fresh();
+    Object.keys(f).forEach(k => { if (s[k] === undefined) s[k] = f[k]; });
+    // A question that was open when the page went away is simply closed now.
+    Object.keys(s.ph).forEach(k => { if (s.ph[k] === 'open') s.ph[k] = 'closed'; });
+    if (!SECS.includes(s.secs)) s.secs = 60;
+    return s;
+  }
+  function save() {
+    try { localStorage.setItem(KEY(), JSON.stringify(st)); } catch (e) { /* fine */ }
+  }
+
+  function score(tid) {
+    const ok = validKeys();
+    return Object.keys(st.v).filter(k => ok.has(k) && st.v[k] && st.v[k][tid] === true).length;
+  }
+  const phase = key => st.ph[key] || 'ready';
+
+  // ---------------- phone room ----------------
+  function teamsPayload() {
+    const out = {};
+    st.teams.forEach((t, i) => { out[t.id] = { name: t.name, n: i }; });
+    return out;
+  }
+  function kidneyPayload() {
+    const out = {};
+    st.teams.forEach(t => { out[t.id] = score(t.id); });
+    return out;
+  }
+  function slideInfo() {
+    const s = seq[st.idx];
+    return { kind: s.kind, title: slideTitle(s), n: st.idx };
+  }
+  function pushTeams() {
+    if (!host.code) return;
+    const p = teamsPayload(), j = JSON.stringify(p);
+    if (j === host.lastTeams) return;
+    host.lastTeams = j;
+    net().put('/rooms/' + host.code + '/teams', p).catch(() => { host.lastTeams = ''; });
+  }
+  function pushKidneys() {
+    if (!host.code) return;
+    const p = kidneyPayload(), j = JSON.stringify(p);
+    if (j === host.lastKid) return;
+    host.lastKid = j;
+    net().put('/rooms/' + host.code + '/kidneys', p).catch(() => { host.lastKid = ''; });
+  }
+  function pushVerdicts(key) {
+    if (!host.code || st.rounds[key] !== st.round) return;   // only the latest question's phones care
+    const v = {};
+    Object.keys(st.v[key] || {}).forEach(t => { v[t] = st.v[key][t]; });
+    net().put('/rooms/' + host.code + '/verdicts', { round: st.rounds[key], v: v, value: 1 }).catch(() => {});
+  }
+  function attach(code) {
+    host.code = code; host.room = {}; host.lastTeams = ''; host.lastKid = '';
+    if (host.stream) host.stream.close();
+    host.stream = net().listen('/rooms/' + code, room => { host.room = room || {}; onRoom(); },
+      () => showErr('Lost contact with the phone service. Reconnecting…'));
+    pushTeams(); pushKidneys();
+  }
+  function openRoom() {
+    const code = net().randomCode();
+    roomBtn.disabled = true;
+    net().put('/rooms/' + code, {
+      meta: { created: net().SERVER_TIME, game: game.title, kind: 'lecture' },
+      lecture: { id: game.id, title: game.title, total: total },
+      round: { id: 0, open: false }, mode: 'type', secs: st.secs,
+      teams: teamsPayload(), kidneys: kidneyPayload(), slide: slideInfo(),
+    }).then(() => {
+      st.code = code; save();
+      attach(code);
+      render();
+    }).catch(e => {
+      showErr('Could not open a phone room (' + e.message + '). Check the connection and try again.');
+    }).then(() => { roomBtn.disabled = false; });
+  }
+  function closeRoom() {
+    if (!host.code) return;
+    if (!confirm('Close the phone room? Phones will be disconnected. Scores stay on this computer.')) return;
+    const code = host.code;
+    if (host.stream) host.stream.close();
+    host.stream = null; host.code = null; host.room = {};
+    st.code = null; save();
+    net().del('/rooms/' + code);
+    JOIN.hide();
+    render();
+  }
+  // A reload (or leaving and coming back) finds the room it left open.
+  function reattach() {
+    if (!st.code || host.code === st.code) return;
+    const code = st.code;
+    fetch(net().url('/rooms/' + code + '/meta')).then(r => r.json()).then(meta => {
+      if (!meta || !game || st.code !== code) { if (st && st.code === code) { st.code = null; save(); render(); } return; }
+      attach(code);
+      net().patch('/rooms/' + code, { slide: slideInfo(), secs: st.secs }).catch(() => {});
+      render();
+    }).catch(() => {});
+  }
+  function joinUrl() { return host.code ? net().joinLink(host.code) : ''; }
+  function playersByTeam() {
+    const players = host.room.players || {}, by = {};
+    Object.keys(players).forEach(k => {
+      const p = players[k];
+      if (!p || !p.name) return;
+      (by[p.team || ''] = by[p.team || ''] || []).push(p.name);
+    });
+    return by;
+  }
+  function whoLine() {
+    const by = playersByTeam();
+    const n = Object.values(by).reduce((a, b) => a + b.length, 0);
+    if (!n) return 'Nobody has joined yet';
+    const parts = st.teams.filter(t => by[t.id]).map(t => t.name + ': ' + by[t.id].join(', '));
+    if (by['']) parts.push('choosing a team: ' + by[''].join(', '));
+    return n + (n === 1 ? ' player · ' : ' players · ') + parts.join(' · ');
+  }
+  function liveAnswers(key) {
+    const all = host.room.answers || {}, out = {}, rid = st.rounds[key];
+    Object.keys(all).forEach(t => { const a = all[t]; if (a && a.round === rid) out[t] = a; });
+    return out;
+  }
+  function playingTeams(answers) {
+    const by = playersByTeam();
+    return st.teams.filter(t => by[t.id] || answers[t.id]);
+  }
+
+  // Room changed: refresh the live bits without redrawing the slide.
+  function onRoom() {
+    roomLabel();
+    JOIN.setNote(whoLine());
+    const who = document.getElementById('kqWho');
+    if (who) who.textContent = whoLine();
+    const s = seq[st.idx];
+    if (s && s.kind === 'q') {
+      const ph = phase(s.key);
+      if (ph === 'open') {
+        const a = liveAnswers(s.key), teams = playingTeams(a);
+        if (teams.length && teams.every(t => a[t.id] && a[t.id].locked)) { closeQ('all'); return; }
+        liveChips(s);
+        renderRail();
+      } else if (ph === 'closed') {
+        liveChips(s);
+        renderRail();
+      } else if (ph === 'revealed' && T.key === s.key && Date.now() - T.closedAt < LATE_MS) {
+        snapshot(s.key);
+        renderStage();
+      }
+    }
+  }
+  function roomLabel() {
+    if (!host.code) { roomBtn.textContent = 'Phones: off'; roomBtn.classList.remove('room-live'); return; }
+    const n = Object.keys(host.room.players || {}).length;
+    roomBtn.textContent = 'Join: ' + host.code + ' · ' + n + (n === 1 ? ' phone' : ' phones');
+    roomBtn.classList.add('room-live');
+  }
+
+  // ---------------- a question's life ----------------
+  function openQ(s) {
+    const cl = clueOf(s);
+    st.round += 1;
+    const id = st.round;
+    st.rounds[s.key] = id;
+    st.ph[s.key] = 'open';
+    delete st.ans[s.key];
+    delete st.v[s.key];
+    T = { key: s.key, endsAt: Date.now() + st.secs * 1000, tick: null, why: '', closedAt: 0 };
+    clearInterval(T.tick);
+    T.tick = setInterval(tick, 200);
+    if (host.code) {
+      net().patch('/rooms/' + host.code, {
+        clue: { g: game.id, c: s.si, r: s.ri, t: cl.clue, k: secOf(s).round + ' · ' + secOf(s).title, v: 1,
+                q: 'Question ' + s.qn + ' of ' + total, n: id },
+        round: { id: id, open: true, mode: 'type', secs: st.secs, start: net().SERVER_TIME, revealed: false },
+        answers: null, verdicts: null, slide: slideInfo(), finale: null,
+      }).then(() => {
+        // Phones time the question from the server's clock, so the screen does too.
+        if (T.key === s.key && phase(s.key) === 'open') T.endsAt = Date.now() + st.secs * 1000;
+      }).catch(() => showErr('Could not send the question to the phones.'));
+    }
+    pushKidneys();
+    save();
+    render();
+  }
+  function tick() {
+    const s = seq[st.idx];
+    const clock = document.getElementById('kqClock');
+    if (!T.key) return;
+    if (phase(T.key) !== 'open') { clearInterval(T.tick); T.tick = null; return; }
+    const left = T.endsAt - Date.now();
+    if (clock && s && s.key === T.key) {
+      clock.textContent = clockText(left);
+      clock.classList.toggle('urgent', left <= 10000);
+    }
+    if (left <= 0) closeQ('time');
+  }
+  function clockText(ms) {
+    const t = Math.max(0, Math.ceil(ms / 1000));
+    return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0');
+  }
+  function closeQ(why) {
+    const key = T.key;
+    if (!key || phase(key) !== 'open') return;
+    st.ph[key] = 'closed';
+    T.why = why; T.closedAt = Date.now();
+    clearInterval(T.tick); T.tick = null;
+    if (host.code) net().patch('/rooms/' + host.code + '/round', { open: false, closed: why }).catch(() => {});
+    save();
+    const s = seq[st.idx];
+    if (s && s.key === key) render();
+  }
+  function snapshot(key) {
+    const a = liveAnswers(key), out = {};
+    Object.keys(a).forEach(t => {
+      if (a[t] && String(a[t].text || '').trim()) out[t] = { text: String(a[t].text).trim(), locked: !!a[t].locked, by: a[t].by || '' };
+    });
+    st.ans[key] = out;
+  }
+  function revealQ(s) {
+    if (phase(s.key) === 'open') { T.key = s.key; closeQ('closed'); }
+    if (T.key !== s.key) { T.key = s.key; T.closedAt = Date.now(); }
+    st.ph[s.key] = 'revealed';
+    if (host.code && st.rounds[s.key] === st.round) {
+      snapshot(s.key);
+      net().patch('/rooms/' + host.code + '/round', { revealed: true }).catch(() => {});
+    } else if (!st.ans[s.key]) {
+      st.ans[s.key] = {};
+    }
+    save();
+    render();
+  }
+  function resetQ(s) {
+    if (!confirm('Ask this question again? Its answers and its points are cleared.')) return;
+    if (T.key === s.key) { clearInterval(T.tick); T = { key: null, endsAt: 0, tick: null, why: '', closedAt: 0 }; }
+    delete st.ph[s.key]; delete st.ans[s.key]; delete st.v[s.key];
+    pushKidneys();
+    save();
+    render();
+  }
+  function setV(key, tid, val) {
+    st.v[key] = st.v[key] || {};
+    const prev = st.v[key][tid];
+    if (val === undefined) delete st.v[key][tid]; else st.v[key][tid] = val;
+    if (val === true && prev !== true) grew[tid] = true;
+    save();
+    pushKidneys();
+    pushVerdicts(key);
+    renderStage();
+    renderRail();
+    grew = {};
+  }
+
+  // ---------------- navigation ----------------
+  function go(i) {
+    i = Math.max(0, Math.min(seq.length - 1, i));
+    const from = seq[st.idx];
+    if (from && from.kind === 'q' && phase(from.key) === 'open') { T.key = from.key; closeQ('left'); }
+    if (winShowing) hideWinner();
+    const leavingQ = from && from.kind === 'q' && i !== st.idx;
+    st.idx = i;
+    save();
+    render();
+    pushKidneys();
+    if (host.code) {
+      const patch = { slide: slideInfo() };
+      if (leavingQ) {
+        patch.clue = null;
+        patch['round/open'] = false;
+      }
+      if (seq[i].kind !== 'standings' && seq[i].kind !== 'refs') patch.finale = null;
+      net().patch('/rooms/' + host.code, patch).catch(() => {});
+    }
+  }
+  function next() {
+    const s = seq[st.idx];
+    if (winShowing) { hideWinner(); go(st.idx + 1); return; }
+    if (s.kind === 'q') {
+      const ph = phase(s.key);
+      if (ph === 'ready') { openQ(s); return; }
+      if (ph === 'open') { T.key = s.key; closeQ('closed'); return; }
+      if (ph === 'closed') { revealQ(s); return; }
+    }
+    if (s.kind === 'standings') { showWinner(); return; }
+    go(st.idx + 1);
+  }
+  function prev() {
+    if (winShowing) { hideWinner(); return; }
+    go(st.idx - 1);
+  }
+
+  // ---------------- drawing ----------------
+  function render() {
+    if (!game) return;
+    const s = seq[st.idx];
+    const sec = secOf(s);
+    canvas.style.setProperty('--sec', sec ? sec.colour : '#b8433f');
+    renderTop();
+    renderRail();      // first: the rail's height decides how much room the slide gets
+    renderStage();
+    if (!ovEl.hidden) renderOverview();
+    if (!setEl.hidden) renderSettings();
+  }
+
+  function renderTop() {
+    brandEl.textContent = game.short || game.title;
+    const s = seq[st.idx];
+    secsEl.innerHTML = '';
+    const groups = [{ label: 'Intro', at: 0, si: null }]
+      .concat(game.lecture.sections.map((sec, si) => ({ label: sec.round, at: seq.findIndex(x => x.kind === 'section' && x.si === si), si: si, colour: sec.colour })))
+      .concat([{ label: 'Finale', at: seq.findIndex(x => x.kind === 'standings'), si: null }]);
+    groups.forEach((g, gi) => {
+      const b = el('button', 'kq-sec', g.label);
+      b.type = 'button';
+      const end = gi + 1 < groups.length ? groups[gi + 1].at : seq.length;
+      if (st.idx >= g.at && st.idx < end) b.classList.add('on');
+      if (g.colour) b.style.setProperty('--sec', g.colour);
+      b.onclick = () => go(g.at);
+      secsEl.appendChild(b);
+    });
+    countEl.textContent = (st.idx + 1) + ' / ' + seq.length;
+    progEl.innerHTML = '';
+    seq.forEach((x, i) => {
+      const bar = el('i', i < st.idx ? 'done' : i === st.idx ? 'now' : '');
+      const sec = secOf(x);
+      if (sec) bar.style.setProperty('--sec', sec.colour);
+      progEl.appendChild(bar);
+    });
+    roomLabel();
+  }
+
+  function renderStage() {
+    const s = seq[st.idx];
+    stage.innerHTML = '';
+    stage.style.setProperty('--fs', 1);
+    const slide = el('div', 'kq-slide kq-k-' + s.kind);
+    stage.appendChild(slide);
+    if (s.kind === 'title') drawTitle(slide);
+    else if (s.kind === 'join') drawJoin(slide);
+    else if (s.kind === 'section') drawSection(slide, s);
+    else if (s.kind === 'q') drawQuestion(slide, s);
+    else if (s.kind === 'lecture') drawLecture(slide, s);
+    else if (s.kind === 'standings') drawStandings(slide);
+    else drawRefs(slide);
+    if (s.kind === 'lecture') fit(slide);
+  }
+  // Shrink a dense slide until it fits the stage instead of spilling off it.
+  // A sparse one grows a little to use the room.
+  function fit(slide) {
+    const room = () => stage.clientHeight - 48 + 1;
+    let f = 1;
+    while (f < 1.2 && slide.scrollHeight <= room()) {
+      f += 0.04;
+      stage.style.setProperty('--fs', f.toFixed(2));
+    }
+    while (f > 0.72 && slide.scrollHeight > room()) {
+      f -= 0.02;
+      stage.style.setProperty('--fs', f.toFixed(2));
+    }
+  }
+
+  function drawTitle(slide) {
+    const hero = el('div', 'kq-hero');
+    hero.appendChild(el('h1', '', game.lecture.heading || game.title));
+    hero.appendChild(el('div', 'sub', game.subtitle || ''));
+    const ladder = el('div', 'kq-ladder');
+    [0, 3, 6, 10, 13, 18].forEach((lv, i) => {
+      if (i) ladder.appendChild(el('div', 'arrow', '→'));
+      const r = el('div', 'rung');
+      r.innerHTML = KIDNEY.svg(lv);
+      r.appendChild(el('div', '', lv === 0 ? 'Start' : lv === KIDNEY.NORMAL ? lv + ' right: healthy' : lv + ' right'));
+      ladder.appendChild(r);
+    });
+    hero.appendChild(ladder);
+    const hint = el('div', 'hint');
+    hint.innerHTML = 'Teams answer on their phones. Every right answer grows your kidney; ' + KIDNEY.NORMAL +
+      ' makes it healthy, and past that it gets <b>super</b>. &nbsp; <kbd>&rarr;</kbd> next &nbsp; <kbd>O</kbd> all slides &nbsp; <kbd>F</kbd> full screen';
+    hero.appendChild(hint);
+    slide.appendChild(hero);
+  }
+
+  function drawJoin(slide) {
+    slide.appendChild(el('div', 'kq-kicker', 'Before we start'));
+    slide.appendChild(el('div', 'kq-title', 'Grab a phone, join a team'));
+    const wrap = el('div', 'kq-join');
+    const card = el('div', 'kq-roomcard');
+    if (host.code) {
+      const q = el('div', 'qrwrap');
+      q.innerHTML = qrSVG(joinUrl(), 300, 'Scan to join room ' + host.code);
+      card.appendChild(q);
+      card.appendChild(el('div', 'code', host.code));
+      card.appendChild(el('div', 'url', joinUrl()));
+      const who = el('div', 'who', whoLine());
+      who.id = 'kqWho';
+      card.appendChild(who);
+      const acts = el('div', 'acts');
+      const big = el('button', 'kq-btn small', 'Big join screen (J)');
+      big.onclick = bigJoin;
+      const close = el('button', 'kq-btn small', 'Close room');
+      close.onclick = closeRoom;
+      acts.append(big, close);
+      card.appendChild(acts);
+    } else {
+      card.appendChild(el('div', 'kq-label', 'Phone room'));
+      card.appendChild(el('div', 'closed-note', 'Open a room and a QR code and 4-letter code appear here. Without one, teams can answer out loud or on paper and you judge them the same way.'));
+      const open = el('button', 'kq-btn primary', 'Open phone room');
+      open.onclick = openRoom;
+      card.appendChild(open);
+    }
+    wrap.appendChild(card);
+
+    const how = el('div', 'kq-howto');
+    how.appendChild(el('h3', '', 'How it works'));
+    const ol = el('ol');
+    ['Scan the code, type your name and pick your team.',
+     'A question appears on everyone’s phone. One answer per team; anyone can lock it in.',
+     'Right answers grow your team’s kidney: shriveled at the start, healthy at ' + KIDNEY.NORMAL + ', super after that.',
+     'Teaching slides follow each round. Strongest kidney at the end wins.']
+      .forEach(t => ol.appendChild(el('li', '', t)));
+    how.appendChild(ol);
+    how.appendChild(el('div', 'kq-label', 'Teams'));
+    how.appendChild(teamEditor());
+    how.appendChild(el('div', 'kq-label', 'Time to answer'));
+    how.appendChild(secsPicker());
+    wrap.appendChild(how);
+    slide.appendChild(wrap);
+  }
+  function teamEditor() {
+    const box = el('div', 'kq-teams-ed');
+    st.teams.forEach((t, i) => {
+      const row = el('div', 't');
+      const inp = el('input');
+      inp.value = t.name; inp.maxLength = 18;
+      inp.setAttribute('aria-label', 'Team ' + (i + 1) + ' name');
+      inp.onchange = () => { t.name = inp.value.trim() || 'Team ' + (i + 1); save(); pushTeams(); renderRail(); };
+      row.appendChild(inp);
+      if (st.teams.length > 1) {
+        const x = el('button', 'x', '×');
+        x.title = 'Remove ' + t.name;
+        x.onclick = () => {
+          if (score(t.id) && !confirm('Remove ' + t.name + '? Its kidney goes too.')) return;
+          st.teams.splice(i, 1); save(); pushTeams(); pushKidneys(); render();
+        };
+        row.appendChild(x);
+      }
+      box.appendChild(row);
+    });
+    const add = el('button', 'kq-btn small', '+ Add team');
+    add.onclick = () => { st.teams.push({ id: newId(), name: 'Team ' + (st.teams.length + 1) }); save(); pushTeams(); pushKidneys(); render(); };
+    box.appendChild(add);
+    return box;
+  }
+  function secsPicker() {
+    const seg = el('div', 'kq-seg');
+    SECS.forEach(n => {
+      const b = el('button', '', n < 60 ? n + ' sec' : n === 60 ? '1 min' : (n / 60) + ' min');
+      b.type = 'button';
+      b.setAttribute('aria-pressed', String(st.secs === n));
+      b.onclick = () => {
+        st.secs = n; save();
+        if (host.code) net().patch('/rooms/' + host.code, { secs: n }).catch(() => {});
+        render();
+      };
+      seg.appendChild(b);
+    });
+    return seg;
+  }
+
+  function drawSection(slide, s) {
+    const sec = secOf(s);
+    const d = el('div', 'kq-divider');
+    d.appendChild(el('div', 'rnd', sec.round));
+    d.appendChild(el('h2', '', sec.title));
+    d.appendChild(el('p', '', sec.blurb || ''));
+    const meta = el('div', 'meta');
+    const n = (game.categories[s.si].clues || []).length;
+    meta.appendChild(el('span', 'kq-chip', n + ' questions'));
+    meta.appendChild(el('span', 'kq-chip', (sec.slides || []).length + ' teaching slides'));
+    meta.appendChild(el('span', 'kq-chip', (st.secs < 60 ? st.secs + ' sec' : st.secs / 60 + ' min') + ' per question'));
+    d.appendChild(meta);
+    slide.appendChild(d);
+  }
+
+  function liveChips(s) {
+    const box = document.getElementById('kqChips');
+    if (!box) return;
+    const a = liveAnswers(s.key), teams = playingTeams(a), ph = phase(s.key);
+    box.innerHTML = '';
+    teams.forEach(t => {
+      const ans = a[t.id];
+      const state = ans && ans.locked ? 'locked' : ans && ans.text ? 'typing' : '';
+      const chip = el('span', 'kq-tchip' + (state ? ' ' + state : ''), t.name);
+      chip.appendChild(el('small', '', state === 'locked' ? 'Locked ✓' : state === 'typing' ? (ph === 'open' ? 'Typing…' : 'Not locked') : ph === 'open' ? 'Waiting' : 'No answer'));
+      box.appendChild(chip);
+    });
+    const note = document.getElementById('kqLiveNote');
+    if (note) {
+      const locked = teams.filter(t => a[t.id] && a[t.id].locked).length;
+      note.textContent = !host.code ? '' : !teams.length ? 'No phones on a team yet.'
+        : locked + ' of ' + teams.length + (teams.length === 1 ? ' team' : ' teams') + ' locked in';
+    }
+  }
+
+  function drawQuestion(slide, s) {
+    const cl = clueOf(s), sec = secOf(s), ph = phase(s.key);
+    if (ph === 'revealed') slide.classList.add('revealed');
+    const head = el('div', 'kq-qhead');
+    head.appendChild(el('span', 'kq-qnum', sec.round + ' · Question ' + s.qn + ' of ' + total));
+    const clock = el('span', 'kq-clock');
+    clock.id = 'kqClock';
+    if (ph === 'open') clock.textContent = clockText(T.endsAt - Date.now());
+    else if (ph === 'ready') clock.textContent = clockText(st.secs * 1000);
+    else {
+      clock.classList.add('over');
+      clock.textContent = ph === 'revealed' ? 'Answer' : T.key === s.key && T.why === 'all' ? 'All teams in' : T.key === s.key && T.why === 'time' ? 'Time’s up' : 'Closed';
+    }
+    head.appendChild(clock);
+    slide.appendChild(head);
+    slide.appendChild(el('div', 'kq-qtext', cl.clue));
+
+    const stateRow = el('div', 'kq-qstate');
+    if (ph === 'ready') {
+      const go_ = el('button', 'kq-btn go', 'Open answers (→)');
+      go_.onclick = () => openQ(s);
+      stateRow.appendChild(go_);
+      stateRow.appendChild(el('span', 'note', host.code
+        ? 'Phones get the question and a ' + clockText(st.secs * 1000) + ' clock.'
+        : 'No phone room open: start the clock and let teams answer out loud or on paper.'));
+      slide.appendChild(stateRow);
+      return;
+    }
+    if (ph === 'open' || ph === 'closed') {
+      const chips = el('div', 'kq-chips');
+      chips.id = 'kqChips';
+      stateRow.appendChild(chips);
+      const note = el('span', 'note');
+      note.id = 'kqLiveNote';
+      stateRow.appendChild(note);
+      slide.appendChild(stateRow);
+      const row2 = el('div', 'kq-qstate');
+      row2.style.marginTop = '16px';
+      if (ph === 'open') {
+        const c = el('button', 'kq-btn', 'Close answers now (→)');
+        c.onclick = () => { T.key = s.key; closeQ('closed'); };
+        row2.appendChild(c);
+      } else {
+        const r = el('button', 'kq-btn primary', 'Reveal the answer (→)');
+        r.onclick = () => revealQ(s);
+        row2.appendChild(r);
+      }
+      slide.appendChild(row2);
+      liveChips(s);
+      return;
+    }
+    // revealed: the answer on the left, the teams to judge on the right
+    const rv = el('div', 'kq-reveal');
+    const card = el('div', 'kq-anscard');
+    card.appendChild(el('div', 'k', 'Answer'));
+    card.appendChild(el('div', 'short', cl.short || ''));
+    card.appendChild(el('div', 'long', cl.answer || ''));
+    if (cl.accept) card.appendChild(el('div', 'acc', 'Judge: ' + cl.accept));
+    if (cl.src) card.appendChild(el('div', 'src', 'Source: ' + cl.src));
+    rv.appendChild(card);
+    const judge = el('div', 'kq-judge');
+    const ans = st.ans[s.key] || {};
+    const v = st.v[s.key] || {};
+    st.teams.forEach((t, i) => {
+      const row = el('div', 'kq-jrow' + (v[t.id] === true ? ' yes' : v[t.id] === false ? ' no' : ''));
+      const art = el('div');
+      art.innerHTML = KIDNEY.svg(score(t.id));
+      row.appendChild(art);
+      const mid = el('div');
+      const nm = el('div', 'nm');
+      if (i < 9) { const k = el('kbd', '', String(i + 1)); nm.appendChild(k); }
+      nm.append(t.name);
+      mid.appendChild(nm);
+      const a = ans[t.id];
+      const tx = el('div', 'tx' + (a ? '' : ' none'), a ? a.text : host.code ? 'No answer sent' : 'Answered out loud?');
+      if (a && !a.locked) tx.appendChild(el('small', '', '(not locked)'));
+      mid.appendChild(tx);
+      row.appendChild(mid);
+      const btns = el('div', 'kq-jbtns');
+      const y = el('button', 'y', '✓ Right');
+      y.setAttribute('aria-pressed', String(v[t.id] === true));
+      y.onclick = () => setV(s.key, t.id, v[t.id] === true ? undefined : true);
+      const n = el('button', 'n', '✗');
+      n.title = 'Not right';
+      n.setAttribute('aria-pressed', String(v[t.id] === false));
+      n.onclick = () => setV(s.key, t.id, v[t.id] === false ? undefined : false);
+      btns.append(y, n);
+      row.appendChild(btns);
+      judge.appendChild(row);
+    });
+    const hint = el('div', 'hint', 'Keys: 1–' + Math.min(9, st.teams.length) + ' mark a team right, Shift + number marks it wrong, → moves on.');
+    judge.appendChild(hint);
+    const again = el('button', 'kq-btn small', 'Ask this question again');
+    again.style.alignSelf = 'flex-start';
+    again.onclick = () => resetQ(s);
+    judge.appendChild(again);
+    rv.appendChild(judge);
+    slide.appendChild(rv);
+  }
+
+  // ---- lecture slides ----
+  function drawLecture(slide, s) {
+    const sec = secOf(s), sl = sec.slides[s.li];
+    slide.appendChild(el('div', 'kq-kicker', (sec.round + ' · ' + (sl.kicker || '')).trim()));
+    slide.appendChild(el('div', 'kq-title', sl.title));
+    const blocks = sl.blocks || [];
+    const visual = blocks.length > 1 && ['heatmap', 'kfre', 'clock'].includes(blocks[0].type);
+    const body = el('div', 'kq-body' + (visual ? ' split' : ''));
+    if (visual) {
+      const a = el('div', 'kq-col'), b = el('div', 'kq-col');
+      a.appendChild(block(blocks[0]));
+      blocks.slice(1).forEach(bl => b.appendChild(block(bl)));
+      body.append(a, b);
+    } else {
+      blocks.forEach(bl => body.appendChild(block(bl)));
+    }
+    slide.appendChild(body);
+    if (sl.src) {
+      const src = el('div', 'kq-src');
+      src.appendChild(el('b', '', 'Sources'));
+      src.append(sl.src);
+      slide.appendChild(src);
+    }
+  }
+  function list(items, cls) {
+    const ul = el(cls === 'kq-steps' ? 'ol' : 'ul', cls || 'kq-list');
+    (items || []).forEach(t => { const li = el('li'); li.appendChild(rich(el('span'), t)); ul.appendChild(li); });
+    return ul;
+  }
+  function block(b) {
+    if (b.type === 'stats') {
+      const g = el('div', 'kq-stats');
+      g.style.gridTemplateColumns = 'repeat(' + b.items.length + ', 1fr)';
+      b.items.forEach(it => {
+        const c = el('div', 'kq-stat');
+        c.appendChild(el('div', 'big', it.big));
+        c.appendChild(el('div', 'lab', it.label));
+        g.appendChild(c);
+      });
+      return g;
+    }
+    if (b.type === 'cols') {
+      const g = el('div', 'kq-cols');
+      g.style.setProperty('--n', b.items.length);
+      b.items.forEach(c => {
+        const card = el('div', 'kq-colcard');
+        card.appendChild(el('h4', '', c.head));
+        card.appendChild(list(c.items));
+        g.appendChild(card);
+      });
+      return g;
+    }
+    if (b.type === 'bullets') return list(b.items);
+    if (b.type === 'steps') return list(b.items, 'kq-steps');
+    if (b.type === 'callout') return rich(el('div', 'kq-callout ' + (b.tone || 'tip')), b.text);
+    if (b.type === 'placeholder') {
+      const p = el('div', 'kq-placeholder');
+      p.appendChild(el('b', '', 'Placeholder'));
+      p.append(b.text);
+      return p;
+    }
+    if (b.type === 'table') {
+      const t = el('table', 'kq-table');
+      const tr = el('tr');
+      b.head.forEach(h => tr.appendChild(el('th', '', h)));
+      const thead = el('thead'); thead.appendChild(tr); t.appendChild(thead);
+      const tb = el('tbody');
+      b.rows.forEach(r => {
+        const row = el('tr');
+        r.forEach(c => row.appendChild(rich(el('td'), c)));
+        tb.appendChild(row);
+      });
+      t.appendChild(tb);
+      return t;
+    }
+    if (b.type === 'heatmap') return heatmap(!!b.numbers);
+    if (b.type === 'kfre') return kfre(b);
+    if (b.type === 'clock') return gfrClock();
+    return el('div');
+  }
+
+  // KDIGO's GFR x albuminuria grid. Colours are the four risk bands of the
+  // KDIGO prognosis heat map; with numbers on, each cell shows how many times a
+  // year to check eGFR and ACR, from KDIGO 2024 Figure 13 (after the 2022
+  // ADA/KDIGO consensus, which puts G1-G2 A3 at 3 a year, not 2012's 2).
+  const HEAT = [
+    ['G1', 'Normal or high', '≥ 90', ['lo', 'mo', 'hi'], ['1*', '1', '3']],
+    ['G2', 'Mildly decreased', '60–89', ['lo', 'mo', 'hi'], ['1*', '1', '3']],
+    ['G3a', 'Mild to moderate', '45–59', ['mo', 'hi', 'vh'], ['1', '2', '3']],
+    ['G3b', 'Moderate to severe', '30–44', ['hi', 'vh', 'vh'], ['2', '3', '3']],
+    ['G4', 'Severely decreased', '15–29', ['vh', 'vh', 'vh'], ['3', '3', '4+']],
+    ['G5', 'Kidney failure', '< 15', ['vh', 'vh', 'vh'], ['4+', '4+', '4+']],
+  ];
+  function heatmap(numbers) {
+    const wrap = el('div');
+    const g = el('div', 'kq-heat');
+    const corner = el('div', 'hd');
+    corner.innerHTML = numbers ? 'Checks per year<small>eGFR + ACR</small>' : 'GFR ↓ &nbsp; ACR →<small>mL/min/1.73 m² · mg/g</small>';
+    g.appendChild(corner);
+    [['A1', '< 30'], ['A2', '30–300'], ['A3', '> 300']].forEach(([a, r]) => {
+      const h = el('div', 'hd', a);
+      h.appendChild(el('small', '', r));
+      g.appendChild(h);
+    });
+    HEAT.forEach(([gc, word, range, cols, nums]) => {
+      const rh = el('div', 'rh', gc + '  ' + range);
+      rh.appendChild(el('small', '', word));
+      g.appendChild(rh);
+      cols.forEach((c, i) => {
+        const cell = el('div', 'c ' + c);
+        if (numbers) {
+          cell.textContent = nums[i].replace('*', '');
+          if (nums[i].indexOf('*') >= 0) cell.appendChild(el('small', '', 'if CKD'));
+        }
+        g.appendChild(cell);
+      });
+    });
+    wrap.appendChild(g);
+    const key = el('div', 'kq-heat-key');
+    [['#7cc98a', 'Low risk (if no other marker, not CKD)'], ['#f4dc5c', 'Moderately increased'], ['#f3a456', 'High'], ['#e0645b', 'Very high']]
+      .forEach(([c, t]) => { const s = el('span'); const i = el('i'); i.style.background = c; s.append(i, t); key.appendChild(s); });
+    wrap.appendChild(key);
+    return wrap;
+  }
+
+  // The GFR clock: eGFR read clockwise round a clock face where each hour is
+  // worth 10 (3 is 30, 6 is 60, 9 is 90, 12 is 120), so 15 and 45 fall halfway
+  // along the first two quarters. Drawn here in the deck's own colours.
+  const CLOCK = [
+    [0, 15, 'G5', '< 15', '#c9463f', '#fff'], [15, 30, 'G4', '15–29', '#e0645b', '#fff'],
+    [30, 45, 'G3b', '30–44', '#f3a456', '#2b1d1c'], [45, 60, 'G3a', '45–59', '#f4dc5c', '#2b1d1c'],
+    [60, 90, 'G2', '60–89', '#b6dd9c', '#2b1d1c'], [90, 120, 'G1', '≥ 90', '#7cc98a', '#2b1d1c'],
+  ];
+  function gfrClock() {
+    const C = 210, R = 160;
+    const pt = (v, r) => {
+      const a = (v / 120) * 2 * Math.PI;
+      return [C + r * Math.sin(a), C - r * Math.cos(a)];
+    };
+    const f = n => n.toFixed(1);
+    let svg = '<svg class="kq-clock" viewBox="0 0 420 420" role="img" aria-label="The GFR clock: CKD stages around a clock face">';
+    svg += '<circle cx="' + C + '" cy="' + C + '" r="' + (R + 8) + '" fill="#fffdf9" stroke="#2b1d1c" stroke-width="4"/>';
+    CLOCK.forEach(([a, b, stg, rng, fill, ink]) => {
+      const p1 = pt(a, R), p2 = pt(b, R), large = (b - a) > 60 ? 1 : 0;
+      svg += '<path d="M ' + C + ',' + C + ' L ' + f(p1[0]) + ',' + f(p1[1]) + ' A ' + R + ' ' + R + ' 0 ' + large + ' 1 ' +
+             f(p2[0]) + ',' + f(p2[1]) + ' Z" fill="' + fill + '" stroke="#fffdf9" stroke-width="3"/>';
+      const mid = pt((a + b) / 2, R * ((b - a) > 15 ? 0.6 : 0.66));
+      svg += '<text x="' + f(mid[0]) + '" y="' + f(mid[1] - 2) + '" text-anchor="middle" font-family="Georgia, serif" font-weight="900" font-size="' +
+             ((b - a) > 15 ? 30 : 24) + '" fill="' + ink + '">' + stg + '</text>';
+      svg += '<text x="' + f(mid[0]) + '" y="' + f(mid[1] + 20) + '" text-anchor="middle" font-size="15" font-weight="700" fill="' + ink + '">' + rng + '</text>';
+    });
+    // hour ticks
+    for (let h = 0; h < 12; h++) {
+      const o = pt(h * 10, R + 8), i = pt(h * 10, R - (h % 3 ? 4 : 12));
+      svg += '<line x1="' + f(o[0]) + '" y1="' + f(o[1]) + '" x2="' + f(i[0]) + '" y2="' + f(i[1]) + '" stroke="#2b1d1c" stroke-width="' + (h % 3 ? 2 : 4) + '"/>';
+    }
+    // the four hours with their added zero, and the two half-quarter marks
+    [[0, '12'], [30, '3'], [60, '6'], [90, '9']].forEach(([v, h]) => {
+      const p = pt(v, R + 34);
+      svg += '<text x="' + f(p[0]) + '" y="' + f(p[1] + 11) + '" text-anchor="middle" font-family="Georgia, serif" font-weight="900" font-size="32">' +
+             '<tspan fill="#2b1d1c">' + h + '</tspan><tspan fill="#b8433f">0</tspan></text>';
+    });
+    [15, 45].forEach(v => {
+      const p = pt(v, R + 30);
+      svg += '<text x="' + f(p[0]) + '" y="' + f(p[1] + 9) + '" text-anchor="middle" font-family="Georgia, serif" font-weight="900" font-size="26" fill="#b8433f">' + v + '</text>';
+    });
+    svg += '<circle cx="' + C + '" cy="' + C + '" r="9" fill="#2b1d1c"/></svg>';
+    const wrap = el('div', 'kq-clockwrap');
+    wrap.innerHTML = svg;
+    wrap.appendChild(el('div', 'kq-clockcap', 'eGFR, mL/min/1.73 m², read clockwise from 12'));
+    return wrap;
+  }
+
+  // The 4-variable Kidney Failure Risk Equation (Tangri, JAMA 2011; regional
+  // baselines from the CKD Prognosis Consortium validation, JAMA 2016).
+  function kfreRisk(age, male, egfr, acr, northAmerica) {
+    const lp = -0.2201 * (age / 10 - 7.036) + 0.2467 * ((male ? 1 : 0) - 0.5642) -
+               0.5567 * (egfr / 5 - 7.222) + 0.4510 * (Math.log(Math.max(acr, 0.1)) - 5.137);
+    const s2 = northAmerica ? 0.9750 : 0.9832, s5 = northAmerica ? 0.9240 : 0.9365;
+    return { two: 1 - Math.pow(s2, Math.exp(lp)), five: 1 - Math.pow(s5, Math.exp(lp)) };
+  }
+  const kfreInput = { age: 64, male: '1', egfr: 38, acr: 450, region: 'na' };
+  function kfre(b) {
+    b = b || {};
+    // Each visit to the slide opens on its case, so the room sees the example first.
+    if (b.case) ['age', 'male', 'egfr', 'acr'].forEach(k => { if (b[k] !== undefined) kfreInput[k] = b[k]; });
+    if (b.case) kfreInput.region = 'na';
+    const box = el('div', 'kq-kfre');
+    box.appendChild(el('h4', '', 'Kidney Failure Risk Equation (4-variable)'));
+    if (b.case) {
+      const c = el('div', 'kq-kfre-case');
+      c.appendChild(el('b', '', 'Case: '));
+      c.append(b.case);
+      box.appendChild(c);
+    }
+    const grid = el('div', 'kq-kfre-grid');
+    const field = (label, node) => { const l = el('label', '', label); l.appendChild(node); grid.appendChild(l); return node; };
+    const num = (k, min, max, step) => {
+      const i = el('input'); i.type = 'number'; i.min = min; i.max = max; i.step = step; i.value = kfreInput[k];
+      i.oninput = () => { kfreInput[k] = Number(i.value); calc(); };
+      return i;
+    };
+    const sel = (k, opts) => {
+      const s = el('select');
+      opts.forEach(([v, t]) => { const o = el('option', '', t); o.value = v; s.appendChild(o); });
+      s.value = kfreInput[k];
+      s.onchange = () => { kfreInput[k] = s.value; calc(); };
+      return s;
+    };
+    field('Age (years)', num('age', 18, 100, 1));
+    field('Sex', sel('male', [['1', 'Male'], ['0', 'Female']]));
+    field('eGFR (mL/min/1.73 m²)', num('egfr', 1, 89, 1));
+    field('Urine ACR (mg/g)', num('acr', 1, 10000, 1));
+    field('Region', sel('region', [['na', 'North America'], ['other', 'Outside North America']]));
+    box.appendChild(grid);
+    const out = el('div', 'kq-kfre-out');
+    const r2 = el('div', 'kq-risk'), r5 = el('div', 'kq-risk');
+    out.append(r5, r2);
+    box.appendChild(out);
+    const note = el('div', 'kq-kfre-note');
+    const q = el('span', 'qr-mini');
+    q.innerHTML = qrSVG('https://kidneyfailurerisk.com/', 74, 'Scan for the KFRE calculator');
+    const ntx = el('span');
+    note.append(q, ntx);
+    box.appendChild(note);
+    function paint(node, label, p, cuts) {
+      node.innerHTML = '';
+      const pct = p * 100;
+      node.className = 'kq-risk ' + (pct >= cuts[1] ? 'vh' : pct >= cuts[0] ? 'hi' : 'lo');
+      node.appendChild(el('div', 'k', label));
+      node.appendChild(el('div', 'v', (pct < 1 ? pct.toFixed(1) : pct < 10 ? pct.toFixed(1) : Math.round(pct)) + '%'));
+      return node;
+    }
+    function calc() {
+      const a = Number(kfreInput.age), e = Number(kfreInput.egfr), c = Number(kfreInput.acr);
+      if (!(a > 0 && e > 0 && c > 0)) { r2.textContent = ''; r5.textContent = ''; ntx.textContent = 'Fill in all four values.'; return; }
+      const r = kfreRisk(a, kfreInput.male === '1', e, c, kfreInput.region === 'na');
+      paint(r5, '5-year risk', r.five, [3, 5]).appendChild(el('div', 'w',
+        r.five * 100 > 5 ? 'Above 5%: refer' : r.five * 100 >= 3 ? 'In the 3–5% zone: consider referral' : 'Below 3%'));
+      paint(r2, '2-year risk', r.two, [10, 40]).appendChild(el('div', 'w',
+        r.two * 100 > 40 ? 'Over 40%: plan dialysis or transplant' : r.two * 100 > 10 ? 'Over 10%: multidisciplinary care' : 'Under 10%'));
+      ntx.textContent = (e >= 60 ? 'KFRE is validated for eGFR under 60 (G3–G5). ' : '') +
+        'Teaching version; for patients use kidneyfailurerisk.com (scan).';
+    }
+    calc();
+    return box;
+  }
+
+  function ranked() {
+    return st.teams.map((t, i) => ({ t: t, i: i, n: score(t.id) })).sort((a, b) => (b.n - a.n) || (a.i - b.i));
+  }
+  function drawStandings(slide) {
+    slide.appendChild(el('div', 'kq-kicker', 'Finale'));
+    slide.appendChild(el('div', 'kq-title', 'Whose kidney is strongest?'));
+    const pod = el('div', 'kq-podium');
+    const r = ranked(), top = r.length ? r[0].n : 0;
+    // biggest in the middle
+    const order = [];
+    r.forEach((x, i) => { if (i % 2) order.push(x); else order.unshift(x); });
+    order.forEach(x => {
+      const p = el('div', 'p' + (x.n === top && top > 0 ? ' lead' : ''));
+      p.innerHTML = KIDNEY.svg(x.n);
+      p.appendChild(el('div', 'nm', x.t.name));
+      p.appendChild(el('div', 'sc', x.n + ' of ' + total + ' right · ' + KIDNEY.label(x.n)));
+      pod.appendChild(p);
+    });
+    slide.appendChild(pod);
+    const row = el('div', 'kq-qstate');
+    row.style.justifyContent = 'center';
+    const crown = el('button', 'kq-btn primary', 'Crown the strongest kidney (→)');
+    crown.onclick = showWinner;
+    row.appendChild(crown);
+    slide.appendChild(row);
+  }
+
+  function drawRefs(slide) {
+    slide.appendChild(el('div', 'kq-kicker', 'References'));
+    slide.appendChild(el('div', 'kq-title', 'Scan to read more'));
+    const g = el('div', 'kq-refs');
+    (game.lecture.refs || []).forEach(r => {
+      const c = el('div', 'kq-ref');
+      const q = el('div', 'qrwrap');
+      q.innerHTML = qrSVG(r.url, 170, 'Scan for ' + r.label);
+      c.appendChild(q);
+      c.appendChild(el('div', 'lab', r.label));
+      c.appendChild(el('div', 'cite', r.cite));
+      const a = el('a', '', r.url.replace(/^https?:\/\//, ''));
+      a.href = r.url; a.target = '_blank'; a.rel = 'noopener';
+      c.appendChild(a);
+      g.appendChild(c);
+    });
+    slide.appendChild(g);
+    if (game.lecture.also) slide.appendChild(el('div', 'kq-also', game.lecture.also));
+    const acts = el('div', 'kq-refacts');
+    const anki = el('button', 'kq-btn small', 'Download the questions as an Anki deck (.apkg)');
+    anki.onclick = () => downloadAnki(game, anki);
+    acts.appendChild(anki);
+    acts.appendChild(el('span', 'kq-label', 'Educational use only — not clinical guidance'));
+    slide.appendChild(acts);
+  }
+
+  // ---- the kidney rail ----
+  function teamStatus(s, t) {
+    if (!s || s.kind !== 'q') return null;
+    const ph = phase(s.key);
+    if (ph === 'revealed') {
+      const v = (st.v[s.key] || {})[t.id];
+      return v === true ? ['yes', '✓ Right'] : v === false ? ['no', '✗'] : null;
+    }
+    if (ph === 'open' || ph === 'closed') {
+      if (!host.code) return null;
+      const all = liveAnswers(s.key);
+      if (!playingTeams(all).some(x => x.id === t.id)) return null;   // no phone on this team
+      const a = all[t.id];
+      return a && a.locked ? ['locked', 'Locked ✓'] : a && a.text ? ['typing', ph === 'open' ? 'Typing' : 'Not locked'] : [ '', ph === 'open' ? 'Waiting' : 'No answer'];
+    }
+    return null;
+  }
+  function renderRail() {
+    const s = seq[st.idx];
+    const kind = s.kind;
+    const hide = !st.rail || kind === 'title' || kind === 'standings' || kind === 'refs';
+    rail.hidden = hide;
+    if (hide) { rail.innerHTML = ''; return; }
+    rail.classList.toggle('mini', kind === 'lecture');
+    rail.innerHTML = '';
+    st.teams.forEach(t => {
+      const n = score(t.id);
+      const card = el('div', 'kq-team' + (grew[t.id] ? ' grew' : ''));
+      const art = el('div');
+      art.innerHTML = KIDNEY.svg(n);
+      card.appendChild(art.firstChild);
+      const info = el('div', 'info');
+      info.appendChild(el('div', 'nm', t.name));
+      info.appendChild(el('div', 'sc', n + ' / ' + total + ' right'));
+      info.appendChild(el('div', 'lv', KIDNEY.label(n)));
+      card.appendChild(info);
+      const stt = teamStatus(s, t);
+      if (stt) card.appendChild(el('span', 'st ' + stt[0], stt[1]));
+      rail.appendChild(card);
+    });
+  }
+
+  // ---- overview and settings ----
+  function renderOverview() {
+    ovEl.innerHTML = '';
+    const h = el('h3', '', 'All slides');
+    const close = el('button', 'kq-btn small', 'Close (O)');
+    close.onclick = () => { ovEl.hidden = true; };
+    h.appendChild(close);
+    ovEl.appendChild(h);
+    const groups = [];
+    seq.forEach((s, i) => {
+      const gkey = typeof s.si === 'number' ? 's' + s.si : (s.kind === 'title' || s.kind === 'join') ? 'intro' : 'end';
+      let g = groups.find(x => x.key === gkey);
+      if (!g) { g = { key: gkey, si: s.si, items: [] }; groups.push(g); }
+      g.items.push([s, i]);
+    });
+    groups.forEach(g => {
+      const sec = typeof g.si === 'number' ? game.lecture.sections[g.si] : null;
+      const box = el('div', 'kq-ov-sec');
+      if (sec) box.style.setProperty('--sec', sec.colour);
+      box.appendChild(el('div', 'h', sec ? sec.round + ' · ' + sec.title : g.key === 'intro' ? 'Opening' : 'Finale'));
+      const grid = el('div', 'kq-ov-grid');
+      g.items.forEach(([s, i]) => {
+        const b = el('button', 'kq-ov-item' + (s.kind === 'q' ? ' q' : '') + (s.kind === 'q' && phase(s.key) === 'revealed' ? ' done' : '') + (i === st.idx ? ' now' : ''));
+        b.type = 'button';
+        b.appendChild(el('small', '', s.kind === 'q' ? 'Q' + s.qn : s.kind === 'lecture' ? 'Teaching' : s.kind === 'section' ? 'Round' : s.kind));
+        b.append(s.kind === 'q' ? clueOf(s).clue.slice(0, 70) + (clueOf(s).clue.length > 70 ? '…' : '') : slideTitle(s));
+        b.onclick = () => { ovEl.hidden = true; go(i); };
+        grid.appendChild(b);
+      });
+      box.appendChild(grid);
+      ovEl.appendChild(box);
+    });
+  }
+  function renderSettings() {
+    setEl.innerHTML = '';
+    const h = el('h3', '', 'Teams & settings');
+    const close = el('button', 'kq-btn small', 'Close');
+    close.onclick = () => { setEl.hidden = true; };
+    h.appendChild(close);
+    setEl.appendChild(h);
+    const grid = el('div', 'kq-settings');
+    const a = el('div', 'box');
+    a.appendChild(el('div', 'kq-label', 'Teams'));
+    a.appendChild(teamEditor());
+    a.appendChild(el('div', 'kq-label', 'Time to answer'));
+    a.appendChild(secsPicker());
+    a.appendChild(el('div', 'kq-label', 'Phone room'));
+    const rr = el('div', 'kq-qstate');
+    if (host.code) {
+      rr.appendChild(el('span', 'note', 'Room ' + host.code + ' · ' + whoLine()));
+      const big = el('button', 'kq-btn small', 'Big join screen'); big.onclick = bigJoin;
+      const cl = el('button', 'kq-btn small', 'Close room'); cl.onclick = closeRoom;
+      rr.append(big, cl);
+    } else {
+      const op = el('button', 'kq-btn small primary', 'Open phone room'); op.onclick = openRoom;
+      rr.appendChild(op);
+    }
+    a.appendChild(rr);
+    const railT = el('button', 'kq-btn small', st.rail ? 'Hide the kidney rail (K)' : 'Show the kidney rail (K)');
+    railT.onclick = () => { st.rail = !st.rail; save(); render(); };
+    a.appendChild(railT);
+    const reset = el('button', 'kq-btn small', 'Start over: clear every answer and kidney');
+    reset.onclick = () => {
+      if (!confirm('Clear every answer and shrink every kidney back to the start? Team names stay.')) return;
+      st.v = {}; st.ans = {}; st.ph = {}; st.rounds = {};
+      clearInterval(T.tick); T = { key: null, endsAt: 0, tick: null, why: '', closedAt: 0 };
+      save(); pushKidneys(); render();
+    };
+    a.appendChild(reset);
+    grid.appendChild(a);
+    const b = el('div', 'box');
+    b.appendChild(el('div', 'kq-label', 'Keys'));
+    const keys = el('div', 'kq-keys');
+    keys.innerHTML = '<kbd>&rarr;</kbd> <kbd>Space</kbd> <kbd>PgDn</kbd> next step: open answers, close them, reveal, next slide<br>' +
+      '<kbd>&larr;</kbd> <kbd>PgUp</kbd> back a slide<br><kbd>1</kbd>&ndash;<kbd>9</kbd> mark that team right &nbsp; <kbd>Shift</kbd>+number: wrong<br>' +
+      '<kbd>O</kbd> all slides &nbsp; <kbd>J</kbd> big join screen &nbsp; <kbd>K</kbd> kidney rail &nbsp; <kbd>F</kbd> full screen<br>' +
+      '<kbd>W</kbd> winner scene &nbsp; <kbd>Esc</kbd> close whatever is open<br><br>' +
+      'A presentation clicker works: its forward and back buttons send the same keys. Judging needs the keyboard or mouse. ' +
+      'Your place, teams and kidneys are saved on this computer, so a reload carries on where you were.';
+    b.appendChild(keys);
+    grid.appendChild(b);
+    setEl.appendChild(grid);
+  }
+  function bigJoin() {
+    if (!host.code) { openRoom(); return; }
+    JOIN.show('Join ' + (game.short || game.title), host.code, joinUrl(), whoLine());
+  }
+
+  // ---- the winner ----
+  function showWinner() {
+    const r = ranked();
+    if (!r.length) return;
+    const top = r[0].n;
+    const champs = r.filter(x => x.n === top);
+    const title = top === 0 ? 'Every kidney is still shriveled!'
+      : champs.length === r.length && r.length > 1 ? 'A tie: every kidney is equally strong!'
+      : champs.length > 1 ? champs.map(x => x.t.name).join(' and ') + ' tie for the strongest kidney!'
+      : champs[0].t.name + ' has the strongest kidney!';
+    document.getElementById('kqWinTitle').textContent = title;
+    document.getElementById('kqWinSub').textContent = top + ' of ' + total + ' right · ' + KIDNEY.label(top);
+    // confetti: all yellow
+    const cf = document.getElementById('kqConfetti');
+    cf.innerHTML = '';
+    const yel = ['#ffd400', '#ffe066', '#f2c230', '#fff1a8', '#e0a800', '#ffcf3d'];
+    for (let i = 0; i < 150; i++) {
+      const p = el('i', 'cf');
+      p.style.left = (Math.random() * 100) + 'vw';
+      p.style.setProperty('--w', (6 + Math.random() * 9).toFixed(1) + 'px');
+      p.style.setProperty('--h', (8 + Math.random() * 14).toFixed(1) + 'px');
+      p.style.setProperty('--r', Math.random() < 0.3 ? '50%' : '2px');
+      p.style.setProperty('--c', yel[i % yel.length]);
+      p.style.setProperty('--dur', (3.2 + Math.random() * 3.4).toFixed(2) + 's');
+      p.style.setProperty('--delay', (-Math.random() * 6).toFixed(2) + 's');
+      p.style.setProperty('--drift', (Math.random() * 200 - 100).toFixed(0) + 'px');
+      p.style.setProperty('--spin', (Math.random() * 1440 - 720).toFixed(0) + 'deg');
+      cf.appendChild(p);
+    }
+    // dancers: the champion in the middle, everyone else either side
+    const stageW = document.getElementById('kqWinStage');
+    stageW.innerHTML = '';
+    const others = r.filter(x => !champs.includes(x));
+    const line = [];
+    others.forEach((x, i) => { if (i % 2) line.push(x); else line.unshift(x); });
+    const mid = Math.floor(line.length / 2);
+    line.splice(mid, 0, ...champs);
+    line.forEach(x => {
+      const champ = champs.includes(x) && top > 0;
+      const d = el('div', 'dancer' + (champ ? ' champ' : ''));
+      d.style.setProperty('--sz', champ ? 'clamp(180px, 22vw, 360px)' : 'clamp(100px, 12vw, 200px)');
+      d.style.setProperty('--beat', (0.5 + Math.random() * 0.3).toFixed(2) + 's');
+      d.style.setProperty('--off', (-Math.random() * 0.6).toFixed(2) + 's');
+      const art = el('div');
+      art.innerHTML = KIDNEY.svg(Math.max(x.n, 0), { crown: champ });
+      d.appendChild(art.firstChild);
+      d.appendChild(el('div', 'kq-wtag', x.t.name));
+      stageW.appendChild(d);
+    });
+    winEl.hidden = false;
+    winShowing = true;
+    if (host.code) {
+      net().patch('/rooms/' + host.code, { finale: { winners: top > 0 ? champs.map(x => x.t.id) : [], top: top, at: net().SERVER_TIME } }).catch(() => {});
+    }
+  }
+  function hideWinner() {
+    winEl.hidden = true;
+    winShowing = false;
+    document.getElementById('kqConfetti').innerHTML = '';
+    document.getElementById('kqWinStage').innerHTML = '';
+  }
+  winEl.addEventListener('click', () => { hideWinner(); });
+
+  // ---- scaling the 1600 x 900 canvas to the window ----
+  function fitCanvas() {
+    if (view.hidden) return;
+    const k = Math.min(window.innerWidth / W, window.innerHeight / H);
+    canvas.style.transform = 'translate(-50%, -50%) scale(' + k.toFixed(4) + ')';
+  }
+  window.addEventListener('resize', fitCanvas);
+
+  // ---- buttons and keys ----
+  // A clicked button gives the keyboard back, so the next Space or arrow moves
+  // the deck instead of pressing that button again.
+  canvas.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (b) setTimeout(() => b.blur(), 0);
+  });
+  document.getElementById('kqPrevBtn').addEventListener('click', prev);
+  document.getElementById('kqNextBtn').addEventListener('click', next);
+  document.getElementById('kqOverviewBtn').addEventListener('click', () => {
+    setEl.hidden = true; ovEl.hidden = !ovEl.hidden; if (!ovEl.hidden) renderOverview();
+  });
+  document.getElementById('kqSettingsBtn').addEventListener('click', () => {
+    ovEl.hidden = true; setEl.hidden = !setEl.hidden; if (!setEl.hidden) renderSettings();
+  });
+  document.getElementById('kqFullBtn').addEventListener('click', toggleFull);
+  roomBtn.addEventListener('click', () => { if (host.code) bigJoin(); else openRoom(); });
+  function toggleFull() {
+    const d = document;
+    if (d.fullscreenElement) { if (d.exitFullscreen) d.exitFullscreen(); }
+    else if (d.documentElement.requestFullscreen) d.documentElement.requestFullscreen().catch(() => {});
+  }
+  document.addEventListener('keydown', e => {
+    if (!game || view.hidden || JOIN.isOpen()) return;
+    const tgt = e.target;
+    if (tgt && (tgt.tagName === 'INPUT' || tgt.tagName === 'TEXTAREA' || tgt.tagName === 'SELECT' || tgt.isContentEditable)) {
+      if (e.key === 'Escape') tgt.blur();
+      return;
+    }
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = e.key;
+    if (k === 'Escape') {
+      if (winShowing) hideWinner();
+      else if (!ovEl.hidden) ovEl.hidden = true;
+      else if (!setEl.hidden) setEl.hidden = true;
+      e.preventDefault();
+      return;
+    }
+    if (k === 'ArrowRight' || k === 'PageDown' || k === ' ' || k === 'Enter') { e.preventDefault(); next(); return; }
+    if (k === 'ArrowLeft' || k === 'PageUp' || k === 'Backspace') { e.preventDefault(); prev(); return; }
+    if (k === 'Home') { e.preventDefault(); go(0); return; }
+    if (k === 'End') { e.preventDefault(); go(seq.length - 1); return; }
+    const lower = k.toLowerCase();
+    if (lower === 'o') { setEl.hidden = true; ovEl.hidden = !ovEl.hidden; if (!ovEl.hidden) renderOverview(); return; }
+    if (lower === 'f') { toggleFull(); return; }
+    if (lower === 'j') { bigJoin(); return; }
+    if (lower === 'k') { st.rail = !st.rail; save(); render(); return; }
+    if (lower === 'w') { if (winShowing) hideWinner(); else showWinner(); return; }
+    // 1-9 judge (Shift+digit arrives as a symbol on most layouts, so read e.code)
+    const m = /^Digit([1-9])$/.exec(e.code || '') || /^Numpad([1-9])$/.exec(e.code || '');
+    if (m) {
+      const s = seq[st.idx];
+      if (s.kind !== 'q' || phase(s.key) !== 'revealed') return;
+      const t = st.teams[Number(m[1]) - 1];
+      if (!t) return;
+      e.preventDefault();
+      const cur = (st.v[s.key] || {})[t.id];
+      if (e.shiftKey) setV(s.key, t.id, cur === false ? undefined : false);
+      else setV(s.key, t.id, cur === true ? undefined : true);
+    }
+  });
+
+  // ---------------- the phone side ----------------
+  // Called by BUZZ's player view on every room change. In a lecture room the
+  // phone shows its team's kidney above the answer box, and the finale.
+  const phoneEl = () => document.getElementById('kqPhone');
+  function phone(room, tid) {
+    const box = phoneEl();
+    if (!box) return false;
+    const lec = !!(room && room.lecture);
+    if (!lec || !tid || !(room.teams || {})[tid]) { box.hidden = true; box.dataset.sig = ''; return lec; }
+    box.hidden = false;
+    const kid = room.kidneys || {}, teams = room.teams || {};
+    const n = Number(kid[tid]) || 0;
+    const tot = Number(room.lecture.total) || 0;
+    const ids = Object.keys(teams);
+    const rank = 1 + ids.filter(x => (Number(kid[x]) || 0) > n).length;
+    const tied = ids.filter(x => x !== tid && (Number(kid[x]) || 0) === n).length > 0;
+    const fin = room.finale || null;
+    const sig = [n, rank, ids.length, fin ? JSON.stringify(fin.winners || []) + fin.top : ''].join('|');
+    if (box.dataset.sig === sig) return true;
+    const before = box.dataset.n === undefined || box.dataset.n === '' ? n : Number(box.dataset.n);
+    box.dataset.sig = sig; box.dataset.n = String(n);
+    box.innerHTML = '';
+    const pk = el('div', 'kq-pk' + (n > before ? ' grew' : ''));
+    const art = el('div');
+    art.innerHTML = KIDNEY.svg(n);
+    pk.appendChild(art.firstChild);
+    const info = el('div');
+    info.style.flex = '1';
+    info.appendChild(el('div', 'lv', KIDNEY.label(n)));
+    info.appendChild(el('div', 'sc', n + (tot ? ' of ' + tot : '') + ' right' + (n < KIDNEY.NORMAL ? ' · ' + (KIDNEY.NORMAL - n) + ' more to healthy' : '')));
+    const bar = el('div', 'bar');
+    const fill = el('i', n > KIDNEY.NORMAL ? 'super' : '');
+    fill.style.width = Math.min(100, (n / Math.max(KIDNEY.MAX, tot || KIDNEY.MAX)) * 100).toFixed(1) + '%';
+    bar.appendChild(fill);
+    info.appendChild(bar);
+    if (ids.length > 1) {
+      info.appendChild(el('div', 'rank', rank === 1 ? (tied ? 'Tied for the lead' : 'In the lead')
+        : (tied ? 'Tied for ' : '') + rank + ordinal(rank) + ' of ' + ids.length + ' teams'));
+    }
+    pk.appendChild(info);
+    box.appendChild(pk);
+    if (fin) {
+      const won = (fin.winners || []).includes(tid);
+      const w = el('div', 'kq-pwin', won ? 'Your kidney is the strongest! 🏆' : 'Final: ' + KIDNEY.label(n));
+      w.appendChild(el('small', '', won ? 'Look up: the kidneys are dancing.' : 'Look up for the winner’s dance.'));
+      box.appendChild(w);
+    }
+    return true;
+  }
+  function ordinal(n) { return n === 2 ? 'nd' : n === 3 ? 'rd' : 'th'; }
+  // What a phone shows when no question is live in a lecture room.
+  function phoneIdle(room) {
+    const sl = room && room.slide;
+    if (!sl) return ['Waiting for the next question'];
+    if (sl.kind === 'q') return ['Get ready: ', { b: sl.title }, ' is up on the screen'];
+    if (sl.kind === 'lecture') return ['Eyes up front: ', { b: sl.title }];
+    if (sl.kind === 'section') return ['Coming up: ', { b: sl.title }];
+    if (sl.kind === 'standings' || sl.kind === 'refs') return ['That’s the game. Thanks for playing!'];
+    return ['You’re in. The first question will appear here.'];
+  }
+
+  // ---------------- open / close ----------------
+  function open(g) {
+    game = g;
+    seq = buildSeq(g);
+    st = load();
+    if (st.idx >= seq.length) st.idx = 0;
+    view.hidden = false;
+    document.documentElement.classList.add('lec-active');
+    ovEl.hidden = true; setEl.hidden = true;
+    fitCanvas();
+    render();
+    reattach();
+  }
+  function close() {
+    if (view.hidden) return;
+    view.hidden = true;
+    document.documentElement.classList.remove('lec-active');
+    if (winShowing) hideWinner();
+    if (T.key && phase(T.key) === 'open') closeQ('left');
+  }
+
+  return {
+    open: open, close: close, phone: phone, phoneIdle: phoneIdle,
+    _test: { st: () => st, seq: () => seq, kfreRisk: kfreRisk, next: next, go: go, host: host },
+  };
+})();
 
 function route() {
   const id = decodeURIComponent(location.hash.replace(/^#/, ''));
@@ -21105,6 +23801,7 @@ function route() {
   SLAB.close(); // and the Signal Lab
   ARENA.close(); // and the Wizard Arena
   CASE.close(); // and Case Rounds
+  LEC.close();  // and the lecture game
 
   // A phone joining the wizard game: #play-ABCD
   if (/^play(-|$)/i.test(id)) {
@@ -21241,6 +23938,16 @@ function route() {
     gameView.hidden = true;
     document.title = game.title + ' — Feud';
     FEUD.open(game);
+    window.scrollTo(0, 0);
+    return;
+  }
+
+  if (game.format === 'lecture') {
+    current = null;
+    hubView.hidden = true;
+    gameView.hidden = true;
+    document.title = game.title;
+    LEC.open(game);
     window.scrollTo(0, 0);
     return;
   }

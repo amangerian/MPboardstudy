@@ -39,6 +39,7 @@ Receptor Lab, Wizard Arena, Signal Lab and Case Rounds. The games list has its o
 | Trauma, Stress & Dissociation | Jeopardy, 6 × 5 + Final | PTSD criteria and specifiers, trauma-focused therapy and the medication evidence (VA/DoD 2023), acute stress and adjustment disorders, PTSD in young children and the attachment disorders, dissociative identity disorder, dissociative amnesia and depersonalization/derealization — none of it repeating the Sexuality, Gender & Dissociation board |
 | Psychosis Feud | Feud survey board, 8 rounds | Psychotic-disorder time cut-offs, prognosis in schizophrenia, catatonia signs and treatment, neurobiology, secondary causes, risk factors, brain findings. By Christine B. Kwak, MD. Its 32 single-ask clues on the same material play in Wizard's Escape (4 categories × 8) |
 | OCD Jeopardy | Jeopardy, 6 × 5 + Final | OCD only, plus one category on trichotillomania and skin picking, with no overlap with Anxiety & OCD Jeopardy: symptom themes and the beliefs behind them, DSM-5-TR diagnosis and look-alikes, course and brain circuits, the medication evidence, ERP, family accommodation and DBS, hair pulling and skin picking, and a Final on the POTS trial |
+| Grow Your Kidney: CKD in Primary Care | Lecture game, 19 questions in 3 rounds, each followed by teaching slides | Defining, staging (with the GFR clock) and screening for CKD; the workup, reversible causes and cystatin C; BP goals, SGLT2 inhibitors, finerenone, monitoring labs and referral with the kidney failure risk equation. Teams answer on phones and grow a kidney. Not in Wizard's Escape (yet) |
 | Receptor Lab | Click & drop, solo | Two shelves. 19 antipsychotics: which receptors each binds, what it does there, and how tightly. 25 antidepressants plus 2 "hidden" MAOIs: which receptors, transporters and MAO isoforms each acts on and what it does there — for an MAOI, reversible or irreversible. Guided brewing walks you through any of them one effect at a time |
 | Signal Lab | Cell map, solo | Second messengers: 18 antidepressant/serotonin cards and 8 mood-stabilizer cards — pick the pathway a receptor couples to and what the drug does to its messenger, or pin every site on a cell map where a mood stabilizer acts |
 | Wizard Arena | Battle, solo or two-wizard duel | Drug interactions: 32 psychiatric medications whose level is too weak or too strong — throw the CYP1A2/2C19/2D6/3A4 inhibitor or inducer that restores it, plus lithium's renal, valproate's and lamotrigine's glucuronidation twists |
@@ -437,6 +438,66 @@ the survey answers are too list-like for a speed-round room, so its
 `categories` hold separate single-ask clues on the same material, which feed
 Wizard's Escape and the Anki export (the Anki deck also gets one card per round).
 
+## Lecture games
+
+**Grow Your Kidney: CKD in Primary Care** (December 2026) is the first entry with
+`format: "lecture"`: a talk and a game in one deck. It runs title, join screen,
+then for each of three rounds a divider, six or seven questions and three to five
+teaching slides, then a standings slide, the winner's scene and a references slide with a
+QR code for each source. It sits on the `#games` list with the Jeopardy boards
+(its card is the cream-and-kidney-red one) and opens at `#ckd-grow-your-kidney`.
+
+**The presenter's screen** is one 1600 x 900 canvas scaled to the window, so
+every slide looks the same on a laptop or a projector. Keys: `→`, `Space` or
+`PgDn` take the next step (open answers, close them, reveal, next slide), `←` or
+`PgUp` go back, `1`–`9` mark that team right and `Shift` + number marks it wrong,
+`O` lists every slide to jump to, `J` puts the big join QR up, `K` hides the
+kidney rail, `F` is full screen and `W` the winner's scene. A presentation
+clicker's forward and back buttons work; judging needs the keyboard or mouse.
+The top bar jumps between rounds and shows a room button, the slide list and a
+*Teams & settings* panel (rename, add or remove teams, answer time of 45 s,
+1, 1.5 or 2 min, close the room, start over). Dense slides shrink to fit and
+sparse ones grow a little. Round 1 ends on the GFR clock (after Parmar, BMJ
+2002): the stage cut-offs read round a clock face, drawn in the deck's colours.
+The referral slide carries a working 4-variable kidney failure risk equation
+(Tangri 2011, with the 2016 regional baselines) that opens on a one-line case
+(62-year-old woman, eGFR 41, ACR 380 mg/g: a 5-year risk of about 7%, so refer
+even though her eGFR is above 30), next to the KDIGO 2024 referral criteria.
+
+**Phones** join through the same rooms as the Jeopardy boards (`#buzz-CODE`),
+pick a team and type one answer per team, up to 300 characters, in a box that
+grows as they type. In a lecture room Enter puts the keyboard away instead of
+locking, so a long answer is never locked in half-typed. Each phone shows its
+team's kidney, how many right, how far to healthy and its place; between
+questions it shows the slide that is up ("Eyes up front: Cystatin C"), and at
+the end the winning team's phones say so. The host console (`#host-CODE`) works
+as it does for a board. Without a room the game still runs: start the clock,
+take answers out loud and judge them the same way.
+
+**The kidneys.** Every right answer is one level. Level 0 is shriveled, lumpy
+and about a third of full size; it grows and smooths every level until 10 right
+(`KIDNEY.NORMAL`), a full-size healthy kidney. Past that it becomes a super
+kidney: arms at 11, then biceps that grow with every answer, a headband, a
+determined brow, a cape, an aura and a crown at 18 (`KIDNEY.MAX`). It is one
+parametric SVG drawing (`KIDNEY.svg(level)`), so the phones draw exactly what
+the big screen draws. Wrong answers never cost a level. The team with the most
+right answers has the strongest kidney; the winner's scene has every team's
+kidney dancing under yellow confetti, the winner crowned in the middle.
+
+**Saved as you go.** The presenter's place, teams, judgments and the open room
+are kept in this browser's `localStorage` (`bsg.lecture.<id>.v1`), so a reload
+mid-talk carries on where it was and reconnects to the same room.
+
+The entry's data: `categories[i].clues[]` are round *i*'s questions, each with
+`clue`, `short` (the key answer, shown big), `answer` (the teaching answer),
+`accept` (a note for the judge) and `src`; `lecture.sections[i]` holds the
+round's title, colour and teaching `slides`, built from blocks (`stats`, `cols`,
+`bullets`, `steps`, `table`, `heatmap`, `callout`, `placeholder`, `kfre`, `clock`) whose
+strings are plain text with `**bold**` as the only markup; `lecture.refs` are
+the references. `wizard: false` keeps its questions out of Wizard's Escape until
+they get `short` labels and decoys written for the speed round. The Anki button
+on the references slide exports its 19 questions like any board.
+
 ## One file
 
 The entire site — landing page, styling, game engine and every question — is
@@ -536,7 +597,8 @@ seconds). Phones time the clue from the moment the server opened it, so the
 screen and phones agree to within about a second, and someone joining mid-clue
 gets the time that is left, not a fresh clock.
 
-- **One answer per team.** Every phone on a team edits the same answer; what one
+- **One answer per team.** The box is a text area that grows as you type (80
+  characters on a board, 300 in a lecture game). Every phone on a team edits the same answer; what one
   person types appears on their teammates' phones (with "Ana is typing for your
   team"), and if two people type at once the team settles on whichever reached
   the server last. Anyone on the team can press **Lock in for the team** (or
