@@ -446,6 +446,8 @@ then for each of three rounds a divider, six or seven questions and three to fiv
 teaching slides, then a standings slide, the winner's scene and a references slide with a
 QR code for each source. It sits on the `#games` list with the Jeopardy boards
 (its card is the cream-and-kidney-red one) and opens at `#ckd-grow-your-kidney`.
+The title slide shows only the starting kidney, zoomed in, so what it grows into
+stays a surprise, and a *Let's get started* button moves on to the join screen.
 
 **The presenter's screen** is one 1600 x 900 canvas scaled to the window, so
 every slide looks the same on a laptop or a projector. Keys: `→`, `Space` or
@@ -457,7 +459,9 @@ clicker's forward and back buttons work; judging needs the keyboard or mouse.
 The top bar jumps between rounds and shows a room button, the slide list and a
 *Teams & settings* panel (rename, add or remove teams, answer time of 45 s,
 1, 1.5 or 2 min, close the room, start over). Dense slides shrink to fit and
-sparse ones grow a little. Round 1 ends on the GFR clock (after Parmar, BMJ
+sparse ones grow a little. On a revealed answer the first sentence, written
+as the summary, is set large above the detail, and the card sizes itself so a
+short answer reads from the back of the room and a long one never scrolls. Round 1 ends on the GFR clock (after Parmar, BMJ
 2002): the stage cut-offs read round a clock face, drawn in the deck's colours.
 The referral slide carries a working 4-variable kidney failure risk equation
 (Tangri 2011, with the 2016 regional baselines) that opens on a one-line case

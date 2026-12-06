@@ -3934,10 +3934,10 @@
   .kq-hero { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
   .kq-hero h1 { margin: 0; font: italic 900 108px/1 Georgia, serif; color: var(--kq-red); letter-spacing: -1px; text-shadow: 0 4px 0 rgba(143,47,44,.12); }
   .kq-hero .sub { font-size: 30px; color: var(--kq-ink-soft); margin-top: 12px; }
-  .kq-ladder { display: flex; align-items: flex-end; gap: 8px; margin-top: 34px; }
-  .kq-ladder .rung { width: 120px; text-align: center; font-size: 14px; font-weight: 700; color: var(--kq-ink-soft); }
-  .kq-ladder .rung svg { width: 120px; height: 131px; display: block; }
-  .kq-ladder .arrow { font-size: 30px; color: var(--kq-line-strong); align-self: center; margin-bottom: 30px; }
+  .kq-start { margin-top: 26px; text-align: center; }
+  .kq-start svg { width: 330px; height: auto; display: block; margin: 0 auto; }
+  .kq-start .cap { font-size: 24px; font-weight: 700; color: var(--kq-ink-soft); margin-top: 2px; }
+  .kq-begin { margin-top: 26px; font-size: 30px; padding: 16px 44px; border-radius: 16px; }
   .kq-hero .hint { margin-top: 28px; font-size: 18px; color: var(--kq-ink-soft); }
   .kq-hero .hint kbd { font: 700 15px var(--kq-sans); border: 1px solid var(--kq-line-strong); border-bottom-width: 3px; border-radius: 6px; padding: 1px 7px; background: #fff; }
 
@@ -3998,13 +3998,14 @@
   .kq-tchip.typing small { color: #8a6500; }
   .kq-tchip.locked { border-color: var(--kq-ok); }
   .kq-tchip.locked small { color: var(--kq-ok); }
-  .kq-reveal { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 26px; flex: 1; min-height: 0; }
+  .kq-reveal { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 26px; flex: 1; min-height: 0; }
   .kq-anscard { background: var(--kq-card); border: 2px solid var(--sec); border-radius: 18px; padding: 16px 22px; overflow: auto; }
   .kq-anscard .k { font-size: 14px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--sec); }
-  .kq-anscard .short { font: 900 34px/1.2 Georgia, serif; margin: 4px 0 10px; }
-  .kq-anscard .long { font-size: 19px; line-height: 1.5; color: var(--kq-ink); }
-  .kq-anscard .acc { font-size: 15px; color: var(--kq-ink-soft); margin-top: 10px; border-top: 1px dashed var(--kq-line-strong); padding-top: 8px; }
-  .kq-anscard .src { font-size: 14px; color: var(--kq-ink-soft); margin-top: 8px; }
+  .kq-anscard .short { font: 900 calc(34px * var(--af, 1))/1.2 Georgia, serif; margin: 4px 0 calc(10px * var(--af, 1)); }
+  .kq-anscard .lead { font-size: calc(26px * var(--af, 1)); font-weight: 650; line-height: 1.35; color: var(--kq-ink); margin-bottom: calc(8px * var(--af, 1)); }
+  .kq-anscard .long { font-size: calc(19px * var(--af, 1)); line-height: 1.5; color: var(--kq-ink); }
+  .kq-anscard .acc { font-size: calc(15px * min(1, var(--af, 1))); color: var(--kq-ink-soft); margin-top: 10px; border-top: 1px dashed var(--kq-line-strong); padding-top: 8px; }
+  .kq-anscard .src { font-size: calc(14px * min(1, var(--af, 1))); color: var(--kq-ink-soft); margin-top: 8px; }
   .kq-judge { display: flex; flex-direction: column; gap: 10px; overflow: auto; }
   .kq-judge .hint { font-size: 14px; color: var(--kq-ink-soft); }
   .kq-jrow { display: grid; grid-template-columns: 58px minmax(0, 1fr) auto; gap: 12px; align-items: center; background: var(--kq-card); border: 2px solid var(--kq-line); border-radius: 14px; padding: 8px 12px; }
@@ -7306,7 +7307,7 @@ const GAMES = [
                 {
                   type: "bullets",
                   items: [
-                    "**C**ause: is there a systemic disease, and where is the lesion: glomerular, tubulointerstitial, vascular, cystic or congenital?",
+                    "**C**ause: name it as specifically as you can; it shapes prognosis and treatment",
                     "GFR and albuminuria carry risk independently: a G1–G2 patient with A3 albuminuria is already **high risk**",
                     "Stage albuminuria with the **ACR**, not a dipstick, whenever you can"
                   ]
@@ -7352,7 +7353,7 @@ const GAMES = [
                   text: "Cardiology agrees: the **2026 ESC/ERA** guideline tests everyone with cardiovascular disease with eGFR and urine ACR, and the **2025 ACC/AHA** BP guideline adds a urine ACR for every adult with hypertension."
                 }
               ],
-              src: "KDIGO 2024, PP 1.1.1.1, Table 5, PP 1.3.1.1–1.3.1.2; Chen et al, JAMA 2019; ADA Standards of Care 2026; ACC/AHA 2025; ESC/ERA 2026; USPSTF"
+              src: "KDIGO 2024, chapter 1, Table 5; Chen et al, JAMA 2019; ADA Standards of Care 2026; ACC/AHA 2025; ESC/ERA 2026; USPSTF"
             },
             {
               kicker: "Diagnose",
@@ -7364,13 +7365,13 @@ const GAMES = [
                     "**History**: how long the diabetes or hypertension, retinopathy, every medication and supplement, family history, systemic symptoms",
                     "**Exam**: volume status, bruits, rash, edema, palpable kidneys",
                     "**Urinalysis with microscopy**: dysmorphic red cells and red cell casts mean glomerular disease",
-                    "**Quantify**: ACR; add a PCR or urine protein electrophoresis if tubular or overflow proteinuria is suspected",
+                    "**Quantify**: ACR; if myeloma is possible, measure **urine protein** (PCR, urine electrophoresis with immunofixation), since ACR misses light chains",
                     "**Kidney ultrasound**: size, symmetry, cysts, obstruction",
                     "**Targeted**: serologies, SPEP with free light chains, genetic testing, biopsy (2D) when it would change treatment"
                   ]
                 }
               ],
-              src: "KDIGO 2024, PP 1.1.4.1–1.1.4.2, Table 6, Rec 1.1.4.1; Chen et al, JAMA 2019"
+              src: "KDIGO 2024, section 1.3.1, Table 6, Rec 1.1.4.1; Chen et al, JAMA 2019"
             },
             {
               kicker: "Remember the cut-offs",
@@ -7398,7 +7399,7 @@ const GAMES = [
           key: "s2",
           round: "Round 2",
           title: "Workup and reversible causes",
-          blurb: "Rule out the impostors before you label it, and know when creatinine lies.",
+          blurb: "",
           colour: "#b8433f",
           slides: [
             {
@@ -7434,7 +7435,7 @@ const GAMES = [
                   text: "Look back, fix what you can, repeat. An eGFR change of more than **20%** between tests, or a **doubling** of ACR, is beyond expected variability."
                 }
               ],
-              src: "KDIGO 2024, PP 1.1.3.1–1.1.3.2, PP 2.1.3–2.1.5, Table 16; ADA Standards of Care 2026; Lapi et al, BMJ 2013"
+              src: "KDIGO 2024, chapters 1 and 2, Table 16; ADA Standards of Care 2026; Lapi et al, BMJ 2013"
             },
             {
               kicker: "Structure and vessels",
@@ -7466,10 +7467,10 @@ const GAMES = [
                 {
                   type: "callout",
                   tone: "tip",
-                  text: "**Sick-day rules (SADMANS):** hold sulfonylureas, ACE inhibitors, diuretics, metformin, ARBs, NSAIDs and SGLT2 inhibitors during a dehydrating illness, and restart once eating and drinking."
+                  text: "**Sick-day rules (SADMANS):** during a dehydrating illness hold ACE inhibitors, ARBs, diuretics, metformin, NSAIDs and SGLT2 inhibitors; hold **sulfonylureas only if glucose runs low**. Give a written plan for restarting. This is consensus advice; the trial evidence is thin."
                 }
               ],
-              src: "KDIGO 2024, PP 3.6.4, Figure 21, chapter 4; Chen et al, JAMA 2019"
+              src: "KDIGO 2024, chapters 3 and 4, Figure 21; Watson et al, AJKD 2023; Chen et al, JAMA 2019"
             },
             {
               kicker: "Cystatin C",
@@ -7498,7 +7499,7 @@ const GAMES = [
                   ]
                 }
               ],
-              src: "KDIGO 2024, Rec 1.2.2.1, PP 1.2.2.2, Table 8"
+              src: "KDIGO 2024, Rec 1.2.2.1, Table 8"
             }
           ]
         },
@@ -7517,7 +7518,7 @@ const GAMES = [
                   type: "table",
                   head: ["Guideline", "Target in CKD"],
                   rows: [
-                    ["**KDIGO 2021, kept in 2024** (2B)", "Systolic **< 120** if tolerated, standardized office BP"],
+                    ["**KDIGO 2024** (2B)", "Systolic **< 120** if tolerated, standardized office BP"],
                     ["ACC/AHA 2025", "Systolic < 130 (< 130/80 overall)"],
                     ["ESC/ERA 2026 (I, A)", "Systolic 120–129 if tolerated (eGFR ≥ 30); individualized below 30"]
                   ]
@@ -7526,12 +7527,12 @@ const GAMES = [
                   type: "cols",
                   items: [
                     {
-                      head: "Kidney-protective drugs",
+                      head: "The four pillars, plus a statin",
                       items: [
                         "**ACEi or ARB** at the highest tolerated dose for A2–A3",
                         "**SGLT2 inhibitor** (1A)",
                         "**Finerenone** for type 2 diabetes with albuminuria (2A)",
-                        "**GLP-1 RA** for type 2 diabetes not at goal (1B)",
+                        "**GLP-1 RA** (semaglutide) for type 2 diabetes with albuminuric CKD, whatever the A1c",
                         "**Statin** from age 50 (1A if eGFR < 60)"
                       ]
                     },
@@ -7547,7 +7548,7 @@ const GAMES = [
                   ]
                 }
               ],
-              src: "KDIGO 2024, Recs 3.4.1, 3.6.1–3.6.4, 3.7.1, 3.8.1, 3.9.1, 3.15.1.1, PP 3.6.1–3.6.7; ACC/AHA 2025; ESC/ERA 2026"
+              src: "KDIGO 2024, Recs 3.4.1, 3.6.1–3.6.4, 3.7.1, 3.8.1, 3.15.1.1; FLOW (NEJM 2024); ACC/AHA 2025; ESC/ERA 2026"
             },
             {
               kicker: "SGLT2 inhibitors",
@@ -7587,7 +7588,7 @@ const GAMES = [
                   ]
                 }
               ],
-              src: "KDIGO 2024, Recs 3.7.1–3.7.3, PP 3.7.1–3.7.3; DAPA-CKD, EMPA-KIDNEY, CREDENCE; FDA labels"
+              src: "KDIGO 2024, Recs 3.7.1–3.7.3; DAPA-CKD, EMPA-KIDNEY, CREDENCE; FDA labels"
             },
             {
               kicker: "MRA",
@@ -7624,7 +7625,7 @@ const GAMES = [
                   text: "**CONFIDENCE** (NEJM 2025): in type 2 diabetes with CKD, starting finerenone and empagliflozin together cut albuminuria about 30% more than either alone. **FIND-CKD** (NEJM 2026): finerenone slowed eGFR decline in CKD without diabetes; FDA review pending as of December 2026."
                 }
               ],
-              src: "KDIGO 2024, Rec 3.8.1, PP 3.8.1–3.8.5, Figure 26; finerenone label; CONFIDENCE; FIND-CKD"
+              src: "KDIGO 2024, Rec 3.8.1, Figure 26; finerenone label; CONFIDENCE; FIND-CKD"
             },
             {
               kicker: "Monitoring",
@@ -7639,7 +7640,7 @@ const GAMES = [
                   head: ["Lab", "When"],
                   rows: [
                     ["eGFR + ACR", "Per the map: 1 to 4+ times a year"],
-                    ["Hemoglobin", "G3 yearly; G4–G5 twice yearly; every 3 months if anemic"],
+                    ["Hemoglobin", "G3 yearly; G4 twice yearly; G5 every 3 months"],
                     [
                       "Calcium, phosphate, PTH, alk phos",
                       "Start at **G3a**: Ca/Phos every 6–12 mo in G3, 3–6 mo in G4"
@@ -7651,7 +7652,7 @@ const GAMES = [
                   ]
                 }
               ],
-              src: "Numbers: KDIGO 2024 Figure 13; colours: KDIGO prognosis heat map; PP 3.10.1; KDIGO 2017 CKD-MBD; KDIGO 2012 anemia"
+              src: "Numbers: KDIGO 2024 Figure 13; colours: KDIGO prognosis heat map; KDIGO 2024 chapter 3; KDIGO 2017 CKD-MBD; KDIGO 2026 anemia"
             },
             {
               kicker: "Referral",
@@ -7677,7 +7678,7 @@ const GAMES = [
                   ]
                 }
               ],
-              src: "KDIGO 2024, Rec 2.2.1, PP 2.2.1–2.2.4, PP 5.1.1, Figure 48; Tangri et al, JAMA 2011 and 2016"
+              src: "KDIGO 2024, Rec 2.2.1, chapters 2 and 5, Figure 48; Tangri et al, JAMA 2011 and 2016"
             }
           ]
         }
@@ -7709,7 +7710,7 @@ const GAMES = [
           url: "https://doi.org/10.1001/jama.2019.14745"
         }
       ],
-      also: "Also cited on the slides: KDIGO 2021 blood pressure guideline; KDIGO 2017 CKD-MBD update; KDIGO 2012 anemia guideline; 2025 ACC/AHA high blood pressure guideline; DAPA-CKD (NEJM 2020); EMPA-KIDNEY (NEJM 2023); CREDENCE (NEJM 2019); CONFIDENCE (NEJM 2025); FIND-CKD (NEJM 2026); Tangri et al, JAMA 2011 and 2016 (KFRE); Lapi et al, BMJ 2013; ADA Standards of Care 2026. KDIGO has a 2027 focused update on CKD medications in progress: recheck before presenting."
+      also: "Also cited on the slides: KDIGO 2017 CKD-MBD update (the current KDIGO CKD-MBD guideline); KDIGO 2026 anemia guideline; 2025 ACC/AHA high blood pressure guideline; DAPA-CKD (NEJM 2020); EMPA-KIDNEY (NEJM 2023); CREDENCE (NEJM 2019); FLOW (NEJM 2024); CONFIDENCE (NEJM 2025); FIND-CKD (NEJM 2026); Tangri et al, JAMA 2011 and 2016 (KFRE); Lapi et al, BMJ 2013; Watson et al, AJKD 2023 (sick-day consensus); ADA Standards of Care 2026. KDIGO's 2026 CKD Update (SGLT2 inhibitors, GLP-1–based drugs and nonsteroidal MRAs in CKD without diabetes) is in progress: recheck before presenting."
     },
     categories: [
       {
@@ -7726,15 +7727,15 @@ const GAMES = [
           {
             value: 1,
             clue: "KDIGO stages CKD by “CGA.” What does each of the three letters stand for?",
-            answer: "Cause of CKD, GFR category (G1–G5) and albuminuria category (A1–A3). Cause is described by whether a systemic disease is present and where in the kidney the problem sits: glomerular, tubulointerstitial, vascular, or cystic and congenital. Both letters are staged because each carries risk on its own.",
+            answer: "Cause of CKD, GFR category (G1–G5) and albuminuria category (A1–A3). Name the cause as specifically as you can, using the history, medications, family history, exam, labs, imaging and, where needed, genetic testing or a biopsy, because the cause shapes prognosis and treatment. G and A are both staged because each carries risk on its own.",
             short: "Cause, GFR category, Albuminuria category",
             accept: "All three letters: cause, GFR (G1–G5) and albuminuria (A1–A3).",
-            src: "KDIGO 2024, Tables 2–3; cause classification from KDIGO 2012"
+            src: "KDIGO 2024, chapter 1 and Tables 2–3"
           },
           {
             value: 1,
             clue: "Persistent eGFR 38 and urine ACR 450 mg/g. Give the G and A category.",
-            answer: "G3b A3. An eGFR of 38 sits in the lower half of G3, and an ACR above 300 mg/g is A3. That puts the patient in the red, very-high-risk zone of the KDIGO heat map: monitor eGFR and ACR about 3 times a year, start every kidney-protective drug that applies, and run the kidney failure risk equation, which for most patients like this lands above the 5-year referral threshold.",
+            answer: "G3b A3: an eGFR of 38 falls in the 30–44 band, and an ACR above 300 mg/g is A3. That puts the patient in the red, very-high-risk zone of the KDIGO heat map: monitor eGFR and ACR about 3 times a year, start every kidney-protective drug that applies, and run the kidney failure risk equation, which for most patients like this lands above the 5-year referral threshold.",
             short: "G3b A3",
             accept: "Both letters right: G3b and A3.",
             src: "KDIGO 2024, prognosis heat map and Figure 13 (monitoring frequency)"
@@ -7753,20 +7754,20 @@ const GAMES = [
             answer: "A creatinine-based eGFR and a urine albumin-to-creatinine ratio, ideally on a first-morning midstream sample. An eGFR alone misses the patient with normal filtration and heavy albuminuria (G1–G2, A2–A3). Confirm an ACR of 30 mg/g or more on a repeat first-morning sample, confirm a positive dipstick with a quantitative test, and repeat after 3 months to show chronicity.",
             short: "eGFR plus urine ACR",
             accept: "Both: a creatinine-based eGFR AND a urine albumin-to-creatinine ratio.",
-            src: "KDIGO 2024, PP 1.1.1.1, PP 1.3.1.1–1.3.1.2"
+            src: "KDIGO 2024, chapter 1"
           },
           {
             value: 1,
             clue: "CKD is confirmed but the cause isn't obvious. Name three first-line tests to look for it.",
-            answer: "Urinalysis with microscopy (dysmorphic red cells and red cell casts point to the glomerulus), a quantified urine ACR (adding a protein-to-creatinine ratio or urine protein electrophoresis if tubular or overflow proteinuria is suspected, since the ACR can miss it), and a kidney ultrasound for size, symmetry, cysts and obstruction, all built on a careful history of medications, supplements, family history and systemic disease. Targeted tests follow the clues: serologies (ANA, complement, ANCA, anti-PLA2R, hepatitis B and C, HIV), serum protein electrophoresis with free light chains, genetic testing, and kidney biopsy when the answer would change treatment.",
+            answer: "Urinalysis with microscopy, a quantified urine ACR and a kidney ultrasound. Build them on a careful history of medications, supplements, family history and systemic disease. Dysmorphic red cells and red cell casts point to the glomerulus. If myeloma or another paraprotein is possible, measure urine protein, not just albumin: a protein-to-creatinine ratio and urine protein electrophoresis with immunofixation, because the ACR detects only albumin and misses light chains. The ultrasound shows size, symmetry, cysts and obstruction. Targeted tests follow the clues: serologies (ANA, complement, ANCA, anti-PLA2R, hepatitis B and C, HIV), serum protein electrophoresis with free light chains, genetic testing, and kidney biopsy when the answer would change treatment.",
             short: "UA with microscopy, urine ACR, kidney ultrasound",
             accept: "Any three of: urinalysis with microscopy, quantified ACR or PCR, kidney ultrasound, targeted serologies, SPEP with free light chains.",
-            src: "KDIGO 2024, PP 1.1.4.1–1.1.4.2, Table 6, Rec 1.1.4.1; Chen et al, JAMA 2019"
+            src: "KDIGO 2024, section 1.3.1, Table 6, Rec 1.1.4.1; Chen et al, JAMA 2019"
           },
           {
             value: 1,
             clue: "Name the five eGFR cut-offs, in mL/min/1.73 m², that divide CKD stages G1 through G5.",
-            answer: "90, 60, 45, 30 and 15. G1 is 90 or more, G2 60–89, G3a 45–59, G3b 30–44, G4 15–29 and G5 below 15. The GFR clock makes them stick: add a zero to the 3, 6, 9 and 12 on a clock face (30, 60, 90, 120) and mark 15 and 45 halfway along the first two quarters. Albuminuria has its own three: A1 below 30 mg/g, A2 30–300, A3 above 300.",
+            answer: "G1 is 90 or more, G2 60–89, G3a 45–59, G3b 30–44, G4 15–29 and G5 below 15. The GFR clock makes them stick: add a zero to the 3, 6, 9 and 12 on a clock face (30, 60, 90, 120) and mark 15 and 45 halfway along the first two quarters. Albuminuria has its own three: A1 below 30 mg/g, A2 30–300, A3 above 300.",
             short: "90, 60, 45, 30, 15",
             accept: "All five, any order: 90, 60, 45, 30 and 15.",
             src: "KDIGO 2024, Table 2; GFR clock after Parmar, BMJ 2002, as shown by the Renal Fellow Network"
@@ -7782,12 +7783,12 @@ const GAMES = [
             answer: "Look for earlier creatinine values or imaging that prove chronicity, and repeat the eGFR with a urine ACR. CKD needs the abnormality for more than 3 months, and a single low value can be AKI or acute kidney disease. A change of more than 20% between tests is beyond normal variability and deserves a look; a doubling of ACR is beyond laboratory variability.",
             short: "Look for old values; repeat eGFR with ACR",
             accept: "Look back (prior creatinine, imaging) AND repeat the eGFR with a urine ACR to prove more than 3 months.",
-            src: "KDIGO 2024, PP 1.1.3.1–1.1.3.2, PP 2.1.3, PP 2.1.5"
+            src: "KDIGO 2024, chapters 1 and 2"
           },
           {
             value: 1,
             clue: "Name three things in the days before a blood draw that can raise creatinine without real CKD.",
-            answer: "Volume depletion from diarrhea, vomiting or poor intake; new or higher-dose diuretics; NSAIDs; a newly started ACE inhibitor or ARB; strenuous exercise; a large cooked-meat meal or creatine supplements; and drugs that block tubular creatinine secretion, such as trimethoprim, cimetidine and dolutegravir, which raise creatinine without lowering GFR. Fix what you can, then repeat.",
+            answer: "Volume depletion, NSAIDs, a newly started ACE inhibitor or ARB, hard exercise, a big cooked-meat meal or creatine, and drugs that block creatinine secretion. Volume loss can come from diarrhea, vomiting, poor intake, or new or higher-dose diuretics. Trimethoprim, cimetidine and dolutegravir block tubular creatinine secretion, raising creatinine without lowering GFR. Fix what you can, then repeat.",
             short: "Volume loss, NSAIDs, exercise or creatine",
             accept: "Any three: dehydration or diarrhea, diuretics, NSAIDs, new ACEi or ARB, hard exercise, a big cooked-meat meal or creatine, trimethoprim or cimetidine.",
             src: "KDIGO 2024, Table 8 and chapter 1; Chen et al, JAMA 2019"
@@ -7795,10 +7796,10 @@ const GAMES = [
           {
             value: 1,
             clue: "What three-drug combination is the classic “triple whammy” for acute kidney injury?",
-            answer: "An ACE inhibitor or ARB, plus a diuretic, plus an NSAID. Efferent dilation, volume loss and afferent constriction together drop glomerular pressure; in a large case-control study the risk was highest in the first 30 days of the combination. Stop the NSAID, and teach sick-day rules: hold ACE inhibitors, ARBs, diuretics, metformin, SGLT2 inhibitors and sulfonylureas during a dehydrating illness.",
+            answer: "An ACE inhibitor or ARB, plus a diuretic, plus an NSAID. Efferent dilation, volume loss and afferent constriction together drop glomerular pressure; in a large case-control study the risk was highest in the first 30 days of the combination. Stop the NSAID. For sick days, consensus advice (the trial evidence is thin) is to hold ACE inhibitors, ARBs, diuretics, metformin, SGLT2 inhibitors and NSAIDs during a dehydrating illness, to hold sulfonylureas or insulin only if glucose runs low, and to give a clear plan for restarting.",
             short: "ACEi or ARB + diuretic + NSAID",
             accept: "All three: an ACE inhibitor or ARB, a diuretic and an NSAID.",
-            src: "Lapi et al, BMJ 2013; KDIGO 2024, chapter 4 (sick-day rules)"
+            src: "Lapi et al, BMJ 2013; KDIGO 2024, chapter 4; Watson et al, AJKD 2023 (sick-day consensus)"
           },
           {
             value: 1,
@@ -7806,7 +7807,7 @@ const GAMES = [
             answer: "Renovascular disease: bilateral renal artery stenosis, or stenosis of the artery to a single functioning kidney. Other clues are an abdominal bruit, resistant or newly severe hypertension, and kidneys of unequal size. KDIGO says to continue an ACE inhibitor or ARB unless creatinine rises more than 30% within 4 weeks; a bigger rise should prompt a search for volume depletion, interacting drugs such as NSAIDs and diuretics, and renal artery stenosis.",
             short: "Bilateral renal artery stenosis",
             accept: "Renovascular disease: bilateral renal artery stenosis, or stenosis to a solitary kidney.",
-            src: "KDIGO 2024, PP 3.6.4 and Figure 21; Chen et al, JAMA 2019"
+            src: "KDIGO 2024, chapter 3 and Figure 21; Chen et al, JAMA 2019"
           },
           {
             value: 1,
@@ -7822,7 +7823,7 @@ const GAMES = [
             answer: "Cystatin C, reported as the combined creatinine–cystatin C eGFR. High muscle mass and creatine make creatinine overstate the problem. KDIGO recommends eGFRcr-cys whenever eGFRcr is likely to be inaccurate and the GFR will change a decision (1C), and a measured GFR when even more precision matters. Cystatin C has confounders of its own: thyroid disease, high-dose glucocorticoids, smoking, obesity and inflammation.",
             short: "Cystatin C (eGFRcr-cys)",
             accept: "Cystatin C, ideally as the combined creatinine–cystatin C eGFR. Measured GFR is also defensible.",
-            src: "KDIGO 2024, Rec 1.2.2.1, Table 8, PP 1.2.2.2"
+            src: "KDIGO 2024, Rec 1.2.2.1, Table 8"
           }
         ]
       },
@@ -7832,7 +7833,7 @@ const GAMES = [
           {
             value: 1,
             clue: "What is KDIGO's systolic BP target for most adults with CKD, and how should BP be measured?",
-            answer: "A systolic BP below 120 mm Hg when tolerated, using standardized office measurement (KDIGO Rec 3.4.1, grade 2B, carried over from the KDIGO 2021 BP guideline). Other societies set it differently: the 2025 ACC/AHA guideline a systolic below 130 in CKD (below 130/80 overall), the 2026 ESC/ERA guideline 120–129 if tolerated when eGFR is 30 or more, and individualized below 30. The SPRINT-based number assumes careful, seated, rested readings, not a rushed clinic check.",
+            answer: "A systolic BP below 120 mm Hg when tolerated, using standardized office measurement. KDIGO 2024 grades this 2B (Rec 3.4.1). Other societies set it differently: the 2025 ACC/AHA guideline a systolic below 130 in CKD (below 130/80 overall), the 2026 ESC/ERA guideline 120–129 if tolerated when eGFR is 30 or more, and individualized below 30. The SPRINT-based number assumes careful, seated, rested readings, not a rushed clinic check.",
             short: "SBP <120, standardized office BP",
             accept: "Both parts: systolic under 120 when tolerated, AND standardized office measurement.",
             src: "KDIGO 2024, Rec 3.4.1; ACC/AHA 2025; ESC/ERA 2026"
@@ -7843,7 +7844,7 @@ const GAMES = [
             answer: "An eGFR of 20 mL/min/1.73 m². Once started, keep it going even if eGFR falls below 20, until dialysis or transplant. It is recommended (1A) for type 2 diabetes with CKD, for CKD with an ACR of 200 mg/g or more, and for heart failure whatever the albuminuria, and suggested (2B) for an eGFR of 20–45 with an ACR below 200.",
             short: "eGFR 20",
             accept: "20 mL/min/1.73 m².",
-            src: "KDIGO 2024, Recs 3.7.1–3.7.3, PP 3.7.1"
+            src: "KDIGO 2024, Recs 3.7.1–3.7.3"
           },
           {
             value: 1,
@@ -7859,23 +7860,23 @@ const GAMES = [
             answer: "Type 2 diabetes, an eGFR above 25, a normal potassium, and albuminuria above 30 mg/g despite a maximally tolerated ACE inhibitor or ARB (2A). KDIGO writes “above 25”; the trials and the label use 25 or more. KDIGO's algorithm starts at a potassium of 4.8 or less (the label allows up to 5.0): 10 mg if eGFR is 25–59, 20 mg if 60 or more. Recheck potassium at 1 month and hold if it climbs above 5.5. It can sit on top of an SGLT2 inhibitor. Steroidal MRAs such as spironolactone are for heart failure, hyperaldosteronism and resistant hypertension.",
             short: "T2D, eGFR >25, normal K, ACR >30 on max RASi",
             accept: "Most of: type 2 diabetes, eGFR above 25 (25 or more is fine), normal potassium, albuminuria above 30 mg/g despite a maximally tolerated ACE inhibitor or ARB.",
-            src: "KDIGO 2024, Rec 3.8.1, PP 3.8.2–3.8.5, Figure 26; finerenone label"
+            src: "KDIGO 2024, Rec 3.8.1, Figure 26; finerenone label"
           },
           {
             value: 1,
             clue: "At which GFR category does KDIGO start monitoring calcium, phosphate, PTH and alkaline phosphatase?",
-            answer: "From G3a, once eGFR is below 60 (KDIGO CKD-MBD, 1C). Calcium and phosphate every 6–12 months in G3 and every 3–6 months in G4; PTH at baseline in G3 and then by its level and trend, every 6–12 months in G4; alkaline phosphatase yearly from G4; 25-hydroxyvitamin D may be measured (2C) and repeated depending on the result. Check hemoglobin at least yearly in G3 and twice yearly in G4–G5, plus potassium and bicarbonate.",
+            answer: "From G3a, once eGFR is below 60 (KDIGO CKD-MBD, 1C). Calcium and phosphate every 6–12 months in G3 and every 3–6 months in G4; PTH at baseline in G3 and then by its level and trend, every 6–12 months in G4; alkaline phosphatase yearly from G4; 25-hydroxyvitamin D may be measured (2C) and repeated depending on the result. Check hemoglobin at least yearly in G3, twice a year in G4 and every 3 months in G5 (KDIGO 2026 anemia guideline), plus potassium and bicarbonate.",
             short: "G3a (eGFR under 60)",
             accept: "G3a, i.e. once eGFR is below 60.",
-            src: "KDIGO 2017 CKD-MBD update, Recs 3.1.1–3.1.3; KDIGO 2012 anemia guideline"
+            src: "KDIGO 2017 CKD-MBD update, Recs 3.1.1–3.1.3; KDIGO 2026 anemia guideline"
           },
           {
             value: 1,
             clue: "Using the Kidney Failure Risk Equation, what 5-year risk of kidney failure should prompt a nephrology referral?",
-            answer: "A 5-year risk above 3–5% (KDIGO 2024, PP 2.2.1 and Figure 48). The 4-variable KFRE uses age, sex, eGFR and urine ACR and is validated for G3–G5. A 2-year risk above 10% points to multidisciplinary care, and above 40% to dialysis and transplant planning. Other reasons to refer: eGFR below 30, ACR consistently above 700 mg/g (or 300 or more with hematuria), unexplained red cell casts or more than 20 red cells per high-power field, hypertension despite 4 or more drugs, persistent potassium problems, hereditary kidney disease, recurrent stones, and a sustained eGFR fall of more than 20% (more than 30% after starting a hemodynamically active drug).",
+            answer: "A 5-year risk above 3–5% (KDIGO 2024, Figure 48). The 4-variable KFRE uses age, sex, eGFR and urine ACR and is validated for G3–G5. A 2-year risk above 10% points to multidisciplinary care, and above 40% to dialysis and transplant planning. Other reasons to refer: eGFR below 30, ACR consistently above 700 mg/g (or 300 or more with hematuria), unexplained red cell casts or more than 20 red cells per high-power field, hypertension despite 4 or more drugs, persistent potassium problems, hereditary kidney disease, recurrent stones, and a sustained eGFR fall of more than 20% (more than 30% after starting a hemodynamically active drug).",
             short: "More than 3–5%",
             accept: "Anything in the 3–5% range.",
-            src: "KDIGO 2024, PP 2.2.1–2.2.3, PP 5.1.1, Figure 48; Tangri et al, JAMA 2016"
+            src: "KDIGO 2024, chapters 2 and 5, Figure 48; Tangri et al, JAMA 2016"
           }
         ]
       }
@@ -22275,6 +22276,7 @@ const KIDNEY = (function () {
   ];
 
   // opts.uid keeps the clip path ids unique when several kidneys share a page.
+  // opts.viewBox crops the drawing (the title slide zooms in on level 0).
   let seq = 0;
   function svg(levelIn, opts) {
     opts = opts || {};
@@ -22423,7 +22425,7 @@ const KIDNEY = (function () {
     }
 
     const size = opts.size ? ' width="' + opts.size + '" height="' + opts.size + '"' : '';
-    return '<svg class="kq-svg' + (k ? ' super' : '') + '" viewBox="-110 -128 220 240"' + size +
+    return '<svg class="kq-svg' + (k ? ' super' : '') + '" viewBox="' + (opts.viewBox || '-110 -128 220 240') + '"' + size +
            ' role="img" aria-label="' + label(level) + ' (level ' + level + ')" data-level="' + level + '">' + out.join('') + '</svg>';
   }
 
@@ -22883,6 +22885,7 @@ const LEC = (function () {
     else if (s.kind === 'standings') drawStandings(slide);
     else drawRefs(slide);
     if (s.kind === 'lecture') fit(slide);
+    else if (s.kind === 'q') fitAnswer(slide);
   }
   // Shrink a dense slide until it fits the stage instead of spilling off it.
   // A sparse one grows a little to use the room.
@@ -22899,22 +22902,40 @@ const LEC = (function () {
     }
   }
 
+  // A revealed answer card starts large and steps down until it fits, so a
+  // short answer reads from the back of the room and a long one never scrolls.
+  function fitAnswer(slide) {
+    const card = slide.querySelector('.kq-anscard');
+    if (!card) return;
+    let f = 1.25;
+    card.style.setProperty('--af', f.toFixed(2));
+    while (f > 0.7 && card.scrollHeight > card.clientHeight + 1) {
+      f -= 0.05;
+      card.style.setProperty('--af', f.toFixed(2));
+    }
+  }
+  // Split off the first sentence: up to the first . ? or ! that is followed by
+  // a space and a capital, digit or opening bracket (so 1.73 stays whole).
+  function leadSplit(t) {
+    const m = /^(.+?[.?!])\s+(?=[A-Z0-9“"(])/.exec(t);
+    return m ? [m[1], t.slice(m[0].length)] : [t, ''];
+  }
+
   function drawTitle(slide) {
     const hero = el('div', 'kq-hero');
     hero.appendChild(el('h1', '', game.lecture.heading || game.title));
     hero.appendChild(el('div', 'sub', game.subtitle || ''));
-    const ladder = el('div', 'kq-ladder');
-    [0, 3, 6, 10, 13, 18].forEach((lv, i) => {
-      if (i) ladder.appendChild(el('div', 'arrow', '→'));
-      const r = el('div', 'rung');
-      r.innerHTML = KIDNEY.svg(lv);
-      r.appendChild(el('div', '', lv === 0 ? 'Start' : lv === KIDNEY.NORMAL ? lv + ' right: healthy' : lv + ' right'));
-      ladder.appendChild(r);
-    });
-    hero.appendChild(ladder);
+    // Only the starting kidney is shown, zoomed in, so what it grows into
+    // stays a surprise until a team gets there.
+    const start = el('div', 'kq-start');
+    start.innerHTML = KIDNEY.svg(0, { viewBox: '-50 36 100 78' });
+    start.appendChild(el('div', 'cap', 'Your kidney starts here'));
+    hero.appendChild(start);
+    const begin = el('button', 'kq-btn primary kq-begin', 'Let’s get started →');
+    begin.onclick = next;
+    hero.appendChild(begin);
     const hint = el('div', 'hint');
-    hint.innerHTML = 'Teams answer on their phones. Every right answer grows your kidney; ' + KIDNEY.NORMAL +
-      ' makes it healthy, and past that it gets <b>super</b>. &nbsp; <kbd>&rarr;</kbd> next &nbsp; <kbd>O</kbd> all slides &nbsp; <kbd>F</kbd> full screen';
+    hint.innerHTML = 'Every right answer grows your kidney. &nbsp; <kbd>&rarr;</kbd> next &nbsp; <kbd>O</kbd> all slides &nbsp; <kbd>F</kbd> full screen';
     hero.appendChild(hint);
     slide.appendChild(hero);
   }
@@ -23011,11 +23032,8 @@ const LEC = (function () {
     const d = el('div', 'kq-divider');
     d.appendChild(el('div', 'rnd', sec.round));
     d.appendChild(el('h2', '', sec.title));
-    d.appendChild(el('p', '', sec.blurb || ''));
+    if (sec.blurb) d.appendChild(el('p', '', sec.blurb));
     const meta = el('div', 'meta');
-    const n = (game.categories[s.si].clues || []).length;
-    meta.appendChild(el('span', 'kq-chip', n + ' questions'));
-    meta.appendChild(el('span', 'kq-chip', (sec.slides || []).length + ' teaching slides'));
     meta.appendChild(el('span', 'kq-chip', (st.secs < 60 ? st.secs + ' sec' : st.secs / 60 + ' min') + ' per question'));
     d.appendChild(meta);
     slide.appendChild(d);
@@ -23097,7 +23115,11 @@ const LEC = (function () {
     const card = el('div', 'kq-anscard');
     card.appendChild(el('div', 'k', 'Answer'));
     card.appendChild(el('div', 'short', cl.short || ''));
-    card.appendChild(el('div', 'long', cl.answer || ''));
+    // The first sentence of every answer is its summary, so it goes up large
+    // and the detail follows at reading size; fitAnswer() then sizes the card.
+    const parts = leadSplit(cl.answer || '');
+    if (parts[0]) card.appendChild(el('div', 'lead', parts[0]));
+    if (parts[1]) card.appendChild(el('div', 'long', parts[1]));
     if (cl.accept) card.appendChild(el('div', 'acc', 'Judge: ' + cl.accept));
     if (cl.src) card.appendChild(el('div', 'src', 'Source: ' + cl.src));
     rv.appendChild(card);
@@ -23225,7 +23247,7 @@ const LEC = (function () {
   // KDIGO's GFR x albuminuria grid. Colours are the four risk bands of the
   // KDIGO prognosis heat map; with numbers on, each cell shows how many times a
   // year to check eGFR and ACR, from KDIGO 2024 Figure 13 (after the 2022
-  // ADA/KDIGO consensus, which puts G1-G2 A3 at 3 a year, not 2012's 2).
+  // ADA/KDIGO consensus, reproduced there, which puts G1-G2 A3 at 3 a year).
   const HEAT = [
     ['G1', 'Normal or high', '≥ 90', ['lo', 'mo', 'hi'], ['1*', '1', '3']],
     ['G2', 'Mildly decreased', '60–89', ['lo', 'mo', 'hi'], ['1*', '1', '3']],
