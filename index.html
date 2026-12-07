@@ -802,6 +802,7 @@
     text-transform: uppercase; color: var(--muted-dim);
   }
   .host-answer {
+    white-space: pre-line;
     margin-top: 4px; padding: 12px 14px;
     background: rgba(255,204,77,.14); border: 1px solid var(--gold);
     border-radius: 10px;
@@ -4004,6 +4005,10 @@
   .kq-anscard .short { font: 900 calc(34px * var(--af, 1))/1.2 Georgia, serif; margin: 4px 0 calc(10px * var(--af, 1)); }
   .kq-anscard .lead { font-size: calc(26px * var(--af, 1)); font-weight: 650; line-height: 1.35; color: var(--kq-ink); margin-bottom: calc(8px * var(--af, 1)); }
   .kq-anscard .long { font-size: calc(19px * var(--af, 1)); line-height: 1.5; color: var(--kq-ink); }
+  .kq-anscard .long p { margin: 0 0 calc(6px * var(--af, 1)); }
+  .kq-anscard .long ul { margin: 0; padding-left: 1.2em; }
+  .kq-anscard .long li { margin: calc(2px * var(--af, 1)) 0; break-inside: avoid; }
+  .kq-anscard .long ul.two { columns: 2; column-gap: 30px; }
   .kq-anscard .acc { font-size: calc(15px * min(1, var(--af, 1))); color: var(--kq-ink-soft); margin-top: 10px; border-top: 1px dashed var(--kq-line-strong); padding-top: 8px; }
   .kq-anscard .src { font-size: calc(14px * min(1, var(--af, 1))); color: var(--kq-ink-soft); margin-top: 8px; }
   .kq-judge { display: flex; flex-direction: column; gap: 10px; overflow: auto; }
@@ -4163,7 +4168,7 @@
   <div class="section-label soon-label" id="soonLabel" hidden>Coming soon</div>
   <div class="game-grid" id="soonGrid" hidden></div>
 
-  <footer class="hint">Built for teaching and board review &nbsp;&bull;&nbsp; educational use only, not clinical guidance &nbsp;&bull;&nbsp; last updated 5 December 2026</footer>
+  <footer class="hint">Built for teaching and board review &nbsp;&bull;&nbsp; educational use only, not clinical guidance &nbsp;&bull;&nbsp; last updated 7 December 2026</footer>
 </div>
 
 <!-- ===================== GAME VIEW ===================== -->
@@ -7237,7 +7242,7 @@ const GAMES = [
     kidney: true,
     wizard: false,
     blurb: "A lecture you play. Three rounds of questions, each followed by teaching slides: defining, staging and screening for CKD; the workup and reversible causes; and management in primary care. Teams answer on their phones, and every right answer grows their kidney from shriveled to healthy to super. Strongest kidney wins.",
-    tags: ["Nephrology", "19 questions", "3 rounds + teaching slides", "Teams on phones", "KDIGO 2024"],
+    tags: ["Nephrology", "18 questions", "3 rounds + teaching slides", "Teams on phones", "KDIGO 2024"],
     subtitle: "Chronic kidney disease in primary care · a lecture you play",
     lecture: {
       heading: "Grow Your Kidney",
@@ -7533,7 +7538,7 @@ const GAMES = [
                         "**SGLT2 inhibitor** (1A)",
                         "**Finerenone** for type 2 diabetes with albuminuria (2A)",
                         "**GLP-1 RA** (semaglutide) for type 2 diabetes with albuminuric CKD, whatever the A1c",
-                        "**Statin** from age 50 (1A if eGFR < 60)"
+                        "**Statin** for everyone 50+ with CKD (1A if eGFR < 60, 1B if ≥ 60)"
                       ]
                     },
                     {
@@ -7548,7 +7553,7 @@ const GAMES = [
                   ]
                 }
               ],
-              src: "KDIGO 2024, Recs 3.4.1, 3.6.1–3.6.4, 3.7.1, 3.8.1, 3.15.1.1; FLOW (NEJM 2024); ACC/AHA 2025; ESC/ERA 2026"
+              src: "KDIGO 2024, Recs 3.4.1, 3.6.1–3.6.4, 3.7.1, 3.8.1, 3.15.1.1–3.15.1.2; FLOW (NEJM 2024); ACC/AHA 2025; ESC/ERA 2026"
             },
             {
               kicker: "SGLT2 inhibitors",
@@ -7592,29 +7597,47 @@ const GAMES = [
             },
             {
               kicker: "MRA",
-              title: "Mineralocorticoid receptor antagonists",
+              title: "Finerenone: KDIGO's four criteria",
               blocks: [
+                {
+                  type: "stats",
+                  items: [
+                    {
+                      big: "Type 2 diabetes",
+                      label: "with CKD"
+                    },
+                    {
+                      big: "eGFR > 25",
+                      label: "mL/min/1.73 m²"
+                    },
+                    {
+                      big: "Normal K",
+                      label: "start if ≤ 4.8"
+                    },
+                    {
+                      big: "ACR > 30",
+                      label: "mg/g despite max-dose ACEi or ARB"
+                    }
+                  ]
+                },
                 {
                   type: "cols",
                   items: [
                     {
-                      head: "Finerenone (nonsteroidal)",
+                      head: "Start and monitor (KDIGO)",
                       items: [
-                        "Type 2 diabetes, eGFR > 25, ACR > 30 on max RASi, normal K (2A)",
-                        "Start if K ≤ 4.8 (KDIGO), ≤ 5.0 on the label",
-                        "10 mg if eGFR 25–59; 20 mg if 60 or more",
-                        "Potassium at 1 month, then every 4 months (KDIGO)",
-                        "Hold if K > 5.5; restart once ≤ 5.0",
-                        "Stacks with a RASi and an SGLT2 inhibitor"
+                        "**10 mg** if eGFR 25–59; **20 mg** if 60 or more",
+                        "Potassium at 1 month, then every 4 months",
+                        "K 4.9–5.5: continue and keep checking",
+                        "K > 5.5: hold; restart once ≤ 5.0"
                       ]
                     },
                     {
-                      head: "Steroidal (spironolactone, eplerenone)",
+                      head: "Where it fits",
                       items: [
-                        "Heart failure with reduced ejection fraction",
-                        "Primary hyperaldosteronism",
-                        "Resistant hypertension (KDIGO: if eGFR ≥ 45)",
-                        "More BP lowering, more hyperkalemia"
+                        "Suggested (2A) when albuminuria persists despite standard care",
+                        "Add it to a max-dose ACEi or ARB and an SGLT2 inhibitor",
+                        "The label allows a starting K up to 5.0; KDIGO is more conservative"
                       ]
                     }
                   ]
@@ -7648,11 +7671,14 @@ const GAMES = [
                     ["PTH", "G3 baseline, then by level and trend; G4 every 6–12 mo"],
                     ["25-OH vitamin D", "May be measured (2C); repeat by result"],
                     ["Potassium, bicarbonate", "Baseline and as needed; consider treating bicarbonate < 18"],
-                    ["Lipids", "Baseline; statin from age 50"]
+                    [
+                      "Lipids",
+                      "Baseline; statin for **everyone 50+ with CKD** not on dialysis; at 18–49 only with CAD, diabetes, prior stroke or 10-yr risk > 10%"
+                    ]
                   ]
                 }
               ],
-              src: "Numbers: KDIGO 2024 Figure 13; colours: KDIGO prognosis heat map; KDIGO 2024 chapter 3; KDIGO 2017 CKD-MBD; KDIGO 2026 anemia"
+              src: "Numbers: KDIGO 2024 Figure 13; colours: KDIGO prognosis heat map; KDIGO 2024 chapter 3, Recs 3.15.1.1–3.15.1.3; KDIGO 2017 CKD-MBD; KDIGO 2026 anemia"
             },
             {
               kicker: "Referral",
@@ -7669,7 +7695,7 @@ const GAMES = [
                 {
                   type: "bullets",
                   items: [
-                    "5-year KFRE risk **> 3–5%**: refer",
+                    "5-year KFRE risk **> 5%**: refer; **3–5%**: consider referring",
                     "eGFR **< 30**, or a sustained fall > 20% (> 30% after a new RASi or SGLT2i)",
                     "ACR consistently **> 700 mg/g**, or ≥ 300 with hematuria, or a doubling",
                     "Red cell casts or > 20 RBC/hpf, unexplained",
@@ -7678,7 +7704,7 @@ const GAMES = [
                   ]
                 }
               ],
-              src: "KDIGO 2024, Rec 2.2.1, chapters 2 and 5, Figure 48; Tangri et al, JAMA 2011 and 2016"
+              src: "KDIGO 2024, Rec 2.2.1, chapters 2 and 5, Figure 48; Tangri et al, JAMA 2011 and 2016; NICE NG203"
             }
           ]
         }
@@ -7710,7 +7736,7 @@ const GAMES = [
           url: "https://doi.org/10.1001/jama.2019.14745"
         }
       ],
-      also: "Also cited on the slides: KDIGO 2017 CKD-MBD update (the current KDIGO CKD-MBD guideline); KDIGO 2026 anemia guideline; 2025 ACC/AHA high blood pressure guideline; DAPA-CKD (NEJM 2020); EMPA-KIDNEY (NEJM 2023); CREDENCE (NEJM 2019); FLOW (NEJM 2024); CONFIDENCE (NEJM 2025); FIND-CKD (NEJM 2026); Tangri et al, JAMA 2011 and 2016 (KFRE); Lapi et al, BMJ 2013; Watson et al, AJKD 2023 (sick-day consensus); ADA Standards of Care 2026. KDIGO's 2026 CKD Update (SGLT2 inhibitors, GLP-1–based drugs and nonsteroidal MRAs in CKD without diabetes) is in progress: recheck before presenting."
+      also: "Also cited on the slides: KDIGO 2017 CKD-MBD update (the current KDIGO CKD-MBD guideline); KDIGO 2026 anemia guideline; 2025 ACC/AHA high blood pressure guideline; DAPA-CKD (NEJM 2020); EMPA-KIDNEY (NEJM 2023); CREDENCE (NEJM 2019); FLOW (NEJM 2024); CONFIDENCE (NEJM 2025); FIND-CKD (NEJM 2026); Tangri et al, JAMA 2011 and 2016 (KFRE); Lapi et al, BMJ 2013; Watson et al, AJKD 2023 (sick-day consensus); NICE NG203 (2021); ADA Standards of Care 2026. KDIGO's 2026 CKD Update (SGLT2 inhibitors, GLP-1–based drugs and nonsteroidal MRAs in CKD without diabetes) is in progress: recheck before presenting."
     },
     categories: [
       {
@@ -7833,7 +7859,7 @@ const GAMES = [
           {
             value: 1,
             clue: "What is KDIGO's systolic BP target for most adults with CKD, and how should BP be measured?",
-            answer: "A systolic BP below 120 mm Hg when tolerated, using standardized office measurement. KDIGO 2024 grades this 2B (Rec 3.4.1). Other societies set it differently: the 2025 ACC/AHA guideline a systolic below 130 in CKD (below 130/80 overall), the 2026 ESC/ERA guideline 120–129 if tolerated when eGFR is 30 or more, and individualized below 30. The SPRINT-based number assumes careful, seated, rested readings, not a rushed clinic check.",
+            answer: "A systolic BP below 120 mm Hg when tolerated, using standardized office measurement. KDIGO 2024 grades this 2B (Rec 3.4.1). Other societies set it differently: the 2025 ACC/AHA guideline sets a systolic below 130 in CKD (below 130/80 overall), the 2026 ESC/ERA guideline 120–129 if tolerated when eGFR is 30 or more, and individualized below 30.",
             short: "SBP <120, standardized office BP",
             accept: "Both parts: systolic under 120 when tolerated, AND standardized office measurement.",
             src: "KDIGO 2024, Rec 3.4.1; ACC/AHA 2025; ESC/ERA 2026"
@@ -7841,23 +7867,15 @@ const GAMES = [
           {
             value: 1,
             clue: "What is the lowest eGFR at which KDIGO says you can start an SGLT2 inhibitor?",
-            answer: "An eGFR of 20 mL/min/1.73 m². Once started, keep it going even if eGFR falls below 20, until dialysis or transplant. It is recommended (1A) for type 2 diabetes with CKD, for CKD with an ACR of 200 mg/g or more, and for heart failure whatever the albuminuria, and suggested (2B) for an eGFR of 20–45 with an ACR below 200.",
-            short: "eGFR 20",
-            accept: "20 mL/min/1.73 m².",
-            src: "KDIGO 2024, Recs 3.7.1–3.7.3"
-          },
-          {
-            value: 1,
-            clue: "Name an SGLT2 inhibitor shown in a kidney-outcome trial to protect people with CKD who don't have diabetes.",
-            answer: "Dapagliflozin (DAPA-CKD, 2020) or empagliflozin (EMPA-KIDNEY, 2023), each 10 mg daily, both FDA-approved for CKD with or without diabetes. Canagliflozin's kidney trial (CREDENCE, 2019) enrolled only people with type 2 diabetes and heavy albuminuria. Use an agent proven in a kidney-outcome trial.",
-            short: "Dapagliflozin or empagliflozin",
-            accept: "Dapagliflozin or empagliflozin. Canagliflozin does not count (its trial enrolled only type 2 diabetes).",
-            src: "Heerspink et al, NEJM 2020; EMPA-KIDNEY, NEJM 2023; Perkovic et al, NEJM 2019; FDA labels"
+            answer: "An eGFR of 20 mL/min/1.73 m², using dapagliflozin or empagliflozin 10 mg daily. Those two were proven in kidney-outcome trials that included people without diabetes (DAPA-CKD, EMPA-KIDNEY); canagliflozin's trial (CREDENCE) enrolled only type 2 diabetes. Empagliflozin's label allows starting at an eGFR of 20 or more, dapagliflozin's at 25 or more. Once started, keep it going even if eGFR falls below 20, until dialysis or transplant. It is recommended (1A) for type 2 diabetes with CKD, for CKD with an ACR of 200 mg/g or more, and for heart failure whatever the albuminuria, and suggested (2B) for an eGFR of 20–45 with an ACR below 200.",
+            short: "eGFR 20 (dapagliflozin or empagliflozin)",
+            accept: "20 mL/min/1.73 m². Naming dapagliflozin or empagliflozin is a bonus, not required.",
+            src: "KDIGO 2024, Recs 3.7.1–3.7.3; DAPA-CKD (NEJM 2020); EMPA-KIDNEY (NEJM 2023); CREDENCE (NEJM 2019); FDA labels"
           },
           {
             value: 1,
             clue: "Finerenone: what entry criteria does KDIGO set for starting it?",
-            answer: "Type 2 diabetes, an eGFR above 25, a normal potassium, and albuminuria above 30 mg/g despite a maximally tolerated ACE inhibitor or ARB (2A). KDIGO writes “above 25”; the trials and the label use 25 or more. KDIGO's algorithm starts at a potassium of 4.8 or less (the label allows up to 5.0): 10 mg if eGFR is 25–59, 20 mg if 60 or more. Recheck potassium at 1 month and hold if it climbs above 5.5. It can sit on top of an SGLT2 inhibitor. Steroidal MRAs such as spironolactone are for heart failure, hyperaldosteronism and resistant hypertension.",
+            answer: "Type 2 diabetes, an eGFR above 25, a normal potassium, and albuminuria above 30 mg/g despite a maximally tolerated ACE inhibitor or ARB (2A). KDIGO's algorithm starts at a potassium of 4.8 or less (the label allows up to 5.0): 10 mg if eGFR is 25–59, 20 mg if 60 or more. Recheck potassium at 1 month and hold if it climbs above 5.5. It can sit on top of an SGLT2 inhibitor. Steroidal MRAs such as spironolactone are for heart failure, hyperaldosteronism and resistant hypertension.",
             short: "T2D, eGFR >25, normal K, ACR >30 on max RASi",
             accept: "Most of: type 2 diabetes, eGFR above 25 (25 or more is fine), normal potassium, albuminuria above 30 mg/g despite a maximally tolerated ACE inhibitor or ARB.",
             src: "KDIGO 2024, Rec 3.8.1, Figure 26; finerenone label"
@@ -7873,10 +7891,10 @@ const GAMES = [
           {
             value: 1,
             clue: "Using the Kidney Failure Risk Equation, what 5-year risk of kidney failure should prompt a nephrology referral?",
-            answer: "A 5-year risk above 3–5% (KDIGO 2024, Figure 48). The 4-variable KFRE uses age, sex, eGFR and urine ACR and is validated for G3–G5. A 2-year risk above 10% points to multidisciplinary care, and above 40% to dialysis and transplant planning. Other reasons to refer: eGFR below 30, ACR consistently above 700 mg/g (or 300 or more with hematuria), unexplained red cell casts or more than 20 red cells per high-power field, hypertension despite 4 or more drugs, persistent potassium problems, hereditary kidney disease, recurrent stones, and a sustained eGFR fall of more than 20% (more than 30% after starting a hemodynamically active drug).",
-            short: "More than 3–5%",
-            accept: "Anything in the 3–5% range.",
-            src: "KDIGO 2024, chapters 2 and 5, Figure 48; Tangri et al, JAMA 2016"
+            answer: "Above 5%, refer; between 3% and 5%, referral is reasonable. KDIGO sets the threshold as a range, 3–5%, and the UK's NICE uses above 5%. The 4-variable KFRE uses age, sex, eGFR and urine ACR and is validated for G3–G5. A 2-year risk above 10% points to multidisciplinary care, and above 40% to dialysis and transplant planning.\nOther reasons to refer:\n- eGFR below 30\n- Sustained eGFR fall over 20% (over 30% after starting an ACEi, ARB or SGLT2i)\n- ACR consistently over 700 mg/g, 300+ with hematuria, or doubling on follow-up\n- Unexplained red cell casts or over 20 RBC per high-power field\n- Hypertension on 4 or more drugs\n- Persistent potassium, acidosis, anemia, bone or nutrition problems\n- Hereditary disease, recurrent or extensive stones, or unknown cause",
+            short: "Over 5%: refer; 3–5%: consider",
+            accept: "Anything from 3% to 5% (KDIGO's range), or above 5%.",
+            src: "KDIGO 2024, chapters 2 and 5, Figure 48; Tangri et al, JAMA 2016; NICE NG203 (2021)"
           }
         ]
       }
@@ -10534,7 +10552,7 @@ const APKG = (function () {
         mediaFiles.push({ name: String(mediaFiles.length), bytes: b64ToBytes(clue.image) });
         front += '<br><img src="' + name + '">';
       }
-      const back = htmlEscape(clue.answer);
+      const back = htmlEscape(clue.answer).replace(/\n/g, '<br>');
       const tags = ' board-study-games bsg::' + tagSlug(game.id) +
                    ' bsg::' + tagSlug(game.id) + '::' + tagSlug(cat.name) + ' ';
       const nid = nidBase + i * 2;
@@ -22910,12 +22928,32 @@ const LEC = (function () {
     let f = 1.25;
     card.style.setProperty('--af', f.toFixed(2));
     while (f > 0.7 && card.scrollHeight > card.clientHeight + 1) {
-      f -= 0.05;
+      f -= 0.025;
       card.style.setProperty('--af', f.toFixed(2));
     }
   }
   // Split off the first sentence: up to the first . ? or ! that is followed by
   // a space and a capital, digit or opening bracket (so 1.73 stays whole).
+  // The rest of an answer: sentences as paragraphs, and lines that start
+  // with "- " as a bullet list.
+  function answerBody(text) {
+    const box = el('div', 'long');
+    let list = null;
+    text.split('\n').forEach(line => {
+      const t = line.trim();
+      if (!t) return;
+      if (t.indexOf('- ') === 0) {
+        if (!list) list = box.appendChild(el('ul', ''));
+        list.appendChild(el('li', '', t.slice(2)));
+        // six or more bullets go in two columns so the card can stay large
+        if (list.children.length >= 6) list.className = 'two';
+      } else {
+        list = null;
+        box.appendChild(el('p', '', t));
+      }
+    });
+    return box;
+  }
   function leadSplit(t) {
     const m = /^(.+?[.?!])\s+(?=[A-Z0-9“"(])/.exec(t);
     return m ? [m[1], t.slice(m[0].length)] : [t, ''];
@@ -23119,7 +23157,7 @@ const LEC = (function () {
     // and the detail follows at reading size; fitAnswer() then sizes the card.
     const parts = leadSplit(cl.answer || '');
     if (parts[0]) card.appendChild(el('div', 'lead', parts[0]));
-    if (parts[1]) card.appendChild(el('div', 'long', parts[1]));
+    if (parts[1]) card.appendChild(answerBody(parts[1]));
     if (cl.accept) card.appendChild(el('div', 'acc', 'Judge: ' + cl.accept));
     if (cl.src) card.appendChild(el('div', 'src', 'Source: ' + cl.src));
     rv.appendChild(card);

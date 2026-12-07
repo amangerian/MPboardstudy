@@ -39,7 +39,7 @@ Receptor Lab, Wizard Arena, Signal Lab and Case Rounds. The games list has its o
 | Trauma, Stress & Dissociation | Jeopardy, 6 × 5 + Final | PTSD criteria and specifiers, trauma-focused therapy and the medication evidence (VA/DoD 2023), acute stress and adjustment disorders, PTSD in young children and the attachment disorders, dissociative identity disorder, dissociative amnesia and depersonalization/derealization — none of it repeating the Sexuality, Gender & Dissociation board |
 | Psychosis Feud | Feud survey board, 8 rounds | Psychotic-disorder time cut-offs, prognosis in schizophrenia, catatonia signs and treatment, neurobiology, secondary causes, risk factors, brain findings. By Christine B. Kwak, MD. Its 32 single-ask clues on the same material play in Wizard's Escape (4 categories × 8) |
 | OCD Jeopardy | Jeopardy, 6 × 5 + Final | OCD only, plus one category on trichotillomania and skin picking, with no overlap with Anxiety & OCD Jeopardy: symptom themes and the beliefs behind them, DSM-5-TR diagnosis and look-alikes, course and brain circuits, the medication evidence, ERP, family accommodation and DBS, hair pulling and skin picking, and a Final on the POTS trial |
-| Grow Your Kidney: CKD in Primary Care | Lecture game, 19 questions in 3 rounds, each followed by teaching slides | Defining, staging (with the GFR clock) and screening for CKD; the workup, reversible causes and cystatin C; BP goals, SGLT2 inhibitors, finerenone, monitoring labs and referral with the kidney failure risk equation. Teams answer on phones and grow a kidney. Not in Wizard's Escape (yet) |
+| Grow Your Kidney: CKD in Primary Care | Lecture game, 18 questions in 3 rounds, each followed by teaching slides | Defining, staging (with the GFR clock) and screening for CKD; the workup, reversible causes and cystatin C; BP goals, SGLT2 inhibitors, finerenone, monitoring labs and referral with the kidney failure risk equation. Teams answer on phones and grow a kidney. Not in Wizard's Escape (yet) |
 | Receptor Lab | Click & drop, solo | Two shelves. 19 antipsychotics: which receptors each binds, what it does there, and how tightly. 25 antidepressants plus 2 "hidden" MAOIs: which receptors, transporters and MAO isoforms each acts on and what it does there — for an MAOI, reversible or irreversible. Guided brewing walks you through any of them one effect at a time |
 | Signal Lab | Cell map, solo | Second messengers: 18 antidepressant/serotonin cards and 8 mood-stabilizer cards — pick the pathway a receptor couples to and what the drug does to its messenger, or pin every site on a cell map where a mood stabilizer acts |
 | Wizard Arena | Battle, solo or two-wizard duel | Drug interactions: 32 psychiatric medications whose level is too weak or too strong — throw the CYP1A2/2C19/2D6/3A4 inhibitor or inducer that restores it, plus lithium's renal, valproate's and lamotrigine's glucuronidation twists |
@@ -442,7 +442,7 @@ Wizard's Escape and the Anki export (the Anki deck also gets one card per round)
 
 **Grow Your Kidney: CKD in Primary Care** (December 2026) is the first entry with
 `format: "lecture"`: a talk and a game in one deck. It runs title, join screen,
-then for each of three rounds a divider, six or seven questions and three to five
+then for each of three rounds a divider, five to seven questions and three to five
 teaching slides, then a standings slide, the winner's scene and a references slide with a
 QR code for each source. It sits on the `#games` list with the Jeopardy boards
 (its card is the cream-and-kidney-red one) and opens at `#ckd-grow-your-kidney`.
@@ -493,14 +493,15 @@ are kept in this browser's `localStorage` (`bsg.lecture.<id>.v1`), so a reload
 mid-talk carries on where it was and reconnects to the same room.
 
 The entry's data: `categories[i].clues[]` are round *i*'s questions, each with
-`clue`, `short` (the key answer, shown big), `answer` (the teaching answer),
+`clue`, `short` (the key answer, shown big), `answer` (the teaching answer; a line
+starting with `- ` shows as a bullet),
 `accept` (a note for the judge) and `src`; `lecture.sections[i]` holds the
 round's title, colour and teaching `slides`, built from blocks (`stats`, `cols`,
 `bullets`, `steps`, `table`, `heatmap`, `callout`, `placeholder`, `kfre`, `clock`) whose
 strings are plain text with `**bold**` as the only markup; `lecture.refs` are
 the references. `wizard: false` keeps its questions out of Wizard's Escape until
 they get `short` labels and decoys written for the speed round. The Anki button
-on the references slide exports its 19 questions like any board.
+on the references slide exports its 18 questions like any board.
 
 ## One file
 
