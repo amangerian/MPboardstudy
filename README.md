@@ -1,13 +1,19 @@
 # Board Study Games
 
 A small collection of browser-based review games for psychiatry / internal
-medicine residents and med students. The landing page has six tiles: **Jeopardy
+medicine residents and med students. The landing page has seven tiles: **Jeopardy
 & Learning Games** (which opens a list of every Jeopardy board, the Connect Four
 game and the Feud survey board, playable ones first and *coming soon* ones below), plus Wizard's Escape,
-Receptor Lab, Wizard Arena, Signal Lab and Case Rounds. The games list has its own link,
+Receptor Lab, Wizard Arena, Signal Lab, Case Rounds and Dino Clinic. The games list has its own link,
 `…/MPboardstudy/#games`.
 
 **▶️ Play: https://amangerian.github.io/MPboardstudy/**
+
+A small **MedBoard Prep ↗** button sits in the bottom-right corner of every page
+and opens the MedBoard Prep app (https://amangerian.github.io/med-board/) in a new
+tab. It stays out of the phone screens, the lecture deck and a Wizard's Escape run,
+and sits under any open clue or dialog. It is the `mb-link` element just above the
+`<script>` tag, with its CSS at the end of the stylesheet.
 
 ## Games
 
@@ -44,6 +50,7 @@ Receptor Lab, Wizard Arena, Signal Lab and Case Rounds. The games list has its o
 | Signal Lab | Cell map, solo | Second messengers: 18 antidepressant/serotonin cards and 8 mood-stabilizer cards — pick the pathway a receptor couples to and what the drug does to its messenger, or pin every site on a cell map where a mood stabilizer acts |
 | Wizard Arena | Battle, solo or two-wizard duel | Drug interactions: 32 psychiatric medications whose level is too weak or too strong — throw the CYP1A2/2C19/2D6/3A4 inhibitor or inducer that restores it, plus lithium's renal, valproate's and lamotrigine's glucuronidation twists |
 | Case Rounds *(beta)* | Case simulation, solo | One patient across visits in five chapters: interview on a clock, examine, order from the full formulary, set follow-up, live with the consequences; a review with teaching points after each chapter and an evidence-cited debrief. Case 1: a 28-year-old brought in by her sister |
+| Dino Clinic *(beta)* | Case game, solo; one case or a five-patient clinic day | Choosing depression treatment for the patient in front of you: 15 dinosaur patients (pregnancy, breastfeeding, older age, adolescence, obesity, long QTc, post-MI, cirrhosis, dialysis, epilepsy, chronic pain, psychosis, suicide risk, treatment resistance), a fixed menu of 38 treatments, then the next line from each new PHQ-9. Graded against the VA/DoD 2022 guideline and FDA labels. Not in Wizard's Escape |
 
 The eight *coming soon* boards are finished and wizard-ready — every clue carries
 its `short` label and two hand-written `decoys` — but each is parked with
@@ -307,6 +314,87 @@ engine. The case was playtested by simulated learners at several skill levels �
 from deliberately all-wrong to attending — and its scoring was revised from their
 actual decision logs; the content was fact-checked before release. Nothing is
 saved; a run lasts as long as the page is open.
+
+**Dino Clinic** *(beta, December 2026)* is a depression-treatment case game in its own
+jungle palette (scoped to `#dinoView` and the `.dino` hub card). A dinosaur
+comes to the wizard for help — the wizard is the same drawing as Wizard's
+Escape, borrowed through `WIZ.art` — and the player treats it. Each patient
+wears its traits as badges around the drawing: age, sex, pregnancy or
+postpartum and breastfeeding, BMI, QTc, kidneys, liver, heart, sleep
+(oversleeping or insomnia), seizures, chronic pain, psychotic features, suicide
+risk and other medicines. Some also show on the animal itself: a wider belly,
+an egg bump, a nest of hatchlings, yellow sclerae, drooping eyelids and floating
+Zs, a moon, reading glasses, a cap on the teenager. Hovering a badge explains
+it; clicking it, or a row of the chart beside the stage, adds it to a
+*Considerations* list. That list is not scored. After each pick the game shows
+which traits drove the answer and how many of them were on the player's list.
+
+**The menu never changes.** Medications or Interventions, then the class
+(SSRIs, SNRIs, bupropion, mirtazapine, serotonin modulators, tricyclics, MAOIs,
+antipsychotic add-ons, lithium, ketamine and esketamine, neurosteroid;
+psychotherapy, brain stimulation, light and exercise, supplements and other),
+then the agent: 38 in all, traps included (psilocybin, omega-3, vagus nerve
+stimulation, St John's wort). A first visit takes one treatment, or two to
+combine. A follow-up picks an action — stay the course, raise or lower a dose
+(of a named medicine in the plan), switch, add, taper off — and, for switch or
+add, an agent from the same menu. Then the case goes through a time portal
+(click it to skip; with reduced motion there is none) and comes back weeks
+later with a new PHQ-9, shown with its percent change from baseline. The
+dinosaur's face and posture follow the score.
+
+**Scoring:** best pick 100, acceptable 50, not recommended 0, and every pick
+gets its reasons: why not, or what is fair but not the best fit, plus the
+wizard's best pick and why. *Start a case* deals one random patient; *Start a
+clinic day* deals five in a row and ends on stars (85%, 65%, 40%); any patient
+can also be picked from the roster. The best clinic day and each patient's best
+percentage are kept in `localStorage` (`bsg.dino.v1`); nothing is shared.
+
+**The 15 patients, 41 decisions:** obesity with hypersomnia (bupropion); a
+pregnancy (psychotherapy first, then an SSRI, then breastfeeding); psychotic
+depression in the third trimester (ECT, then continuation treatment); severe
+postpartum depression while breastfeeding (sertraline plus psychotherapy;
+zuranolone acceptable); an older adult with insomnia and weight loss
+(mirtazapine); Child-Pugh B cirrhosis with back pain (escitalopram; duloxetine
+and sertraline are both traps); hemodialysis with diabetic neuropathy
+(sertraline; the duloxetine and lithium traps); six weeks after an MI
+(sertraline, after SADHART); epilepsy with smoking and hypersomnia (the
+bupropion trap); congenital long QT with insomnia (vortioxetine); a severe first
+episode (medication plus psychotherapy, then antipsychotic augmentation, then
+akathisia); two failed trials (rTMS, then ECT); active suicidal ideation with a
+plan (ECT, then lithium or continuation ECT); an adolescent (fluoxetine, CBT or
+IPT, and too early to judge at two weeks); and winter depression on the pill
+(light therapy; the St John's wort trap).
+
+**Answer key.** The VA/DoD MDD guideline (2022) sets the sequence: one treatment
+by preference for uncomplicated MDD and both for severe, persistent or
+recurrent MDD; an adequate trial of 6 to 12 weeks with 4 to 6 at a maximized
+dose; switch or augment after a partial or no response; rTMS after two failed
+trials; ketamine or esketamine as add-ons after several; ECT for severe MDD with
+psychosis, severe suicidality, a need for rapid response or several failures;
+at least 6 months after remission. The comorbidity calls come from FDA labels,
+ACOG CPG No. 5 (2023) and its zuranolone update, AACAP (2023), AGS Beers (2023)
+and the trials named in each explanation (SADHART, MIND-IT, CAST, ASCEND,
+Sackeim 2001, CORE, STOP-PD II, Emslie 2008, MIR).
+
+**Where the content lives.** `DC_CLASSES` and `DC_ITEMS` are the menu.
+`DC_RULES` holds each drug's trait rules: `contra` and `poor` make a pick not
+recommended, `caution` adds a note, `plus` says what fits. `DC_CASES` holds the
+patients and their decisions, each with explicit `keys` for the best and
+acceptable answers, the `why` text, and the plan carried into the next visit
+(`plan`, `carry`). A pick the keys do not name falls to the stage rules in the
+engine (`stageStart` and `stageNext` in `DINO`), which encode what VA/DoD allows
+at that point: what to avoid first, when a dose is already maximized, what may
+be switched or added, and what follows a finished ECT course. Every single pick
+(and the common combinations) at every decision, about 2,900 in all, was graded
+by script and reviewed, and the content
+was fact-checked by a separate pass before release (that pass changed the
+cirrhosis case, the ACOG wording, several renal and lactation rules and the
+PHQ-9 cut-offs for light therapy and St John's wort). The patients are
+fictional, doses are only sketched, and nothing is saved beyond the scores.
+It carries a beta badge on its card and title, and a disclaimer at the bottom of
+every Dino Clinic screen: not clinical guidance, not for decisions about real
+patients, no substitute for clinical judgment or current prescribing
+information, and no VA/DoD endorsement implied.
 
 **Wizard's Escape** is a haunted-castle escape: each room's exit is blocked by
 three identical pieces of furniture, each labelled with a candidate answer, and
