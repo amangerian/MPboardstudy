@@ -4226,8 +4226,8 @@
   .dc-h-who b { color: var(--dc-amber); }
   .dc-h-mid { color: #b9d4b0; font-size: 13px; flex: 1; }
   .dc-h-score { font: 700 20px/1 Georgia, serif; color: var(--dc-gold); background: rgba(14,36,25,.6); border: 1px solid #4f8a5c; border-radius: 20px; padding: 6px 14px; }
-  .dc-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 14px; align-items: start; }
-  .dc-stage { position: relative; display: grid; grid-template-columns: 28% 72%; min-height: 400px; border-radius: 16px; overflow: hidden; border: 2px solid #3f7d4f; background: #9fd3c7; }
+  .dc-grid { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 14px; align-items: start; }
+  .dc-stage { position: relative; display: grid; grid-template-columns: 27% 73%; min-height: 380px; border-radius: 16px; overflow: hidden; border: 2px solid #3f7d4f; background: #9fd3c7; }
   .dc-bg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
   .dc-left { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: space-between; padding: 12px 0 10px 12px; }
   .dc-bubble { position: relative; background: var(--dc-paper); color: var(--dc-ink); border-radius: 14px; padding: 11px 13px; font-size: 13.5px; line-height: 1.5; box-shadow: 0 4px 0 rgba(0,0,0,.18); border: 2px solid #2b3a2e; }
@@ -4236,16 +4236,8 @@
   .dc-bubble.note::before { content: 'Wizard\2019s notes'; display: block; font: 700 10.5px/1 Arial, sans-serif; letter-spacing: 1.5px; text-transform: uppercase; color: #3a4d6a; margin-bottom: 6px; font-style: normal; }
   .dc-wizard { width: 64%; max-width: 120px; align-self: flex-start; margin-left: 6px; }
   .dc-wizard svg { width: 100%; height: auto; display: block; }
-  .dc-dino { position: relative; z-index: 1; display: flex; align-items: flex-end; }
+  .dc-dino { position: relative; z-index: 1; display: flex; align-items: flex-end; padding: 10px 6px 0 0; }
   .dc-dino svg.dc-svg { width: 100%; height: auto; display: block; overflow: visible; }
-  .dc-mk { cursor: pointer; }
-  .dc-mk > circle:first-child { transition: stroke-width .12s; }
-  .dc-mk:hover > circle:first-child { stroke-width: 4.5; }
-  .dc-mk:focus { outline: none; }
-  .dc-mk:focus-visible > circle:first-child { stroke: var(--dc-gold); stroke-width: 5; }
-  .dc-mk .dc-check { display: none; }
-  .dc-mk.on .dc-check { display: inline; }
-  .dc-mk.on > circle:first-child { fill: #e8f6e2; }
   .dc-zzz { animation: dcFloat 2.6s ease-in-out infinite; }
   @keyframes dcFloat { 0%,100% { transform: translateY(0); opacity: 1; } 50% { transform: translateY(-6px); opacity: .6; } }
   .dc-dino.dc-in .dc-body { animation: dcWalkIn .9s ease-out; }
@@ -4274,21 +4266,9 @@
   .dc-phq span { font-size: 12px; color: var(--dc-ink-2); }
   .dc-phq b { font: 700 26px/1 Georgia, serif; color: var(--dc-ink); }
   .dc-phq em { font-size: 12.5px; color: #3f5a46; font-style: normal; font-weight: 700; }
-  .dc-rows { list-style: none; margin: 0; padding: 0; }
-  .dc-rows li { border-top: 1px solid #e4d9bd; }
-  .dc-row { display: grid; grid-template-columns: 1fr 22px; gap: 0 6px; width: 100%; text-align: left; background: none; border: 0; padding: 5px 2px; cursor: pointer; font-family: inherit; color: inherit; }
-  .dc-row:hover { background: #f6eed8; }
-  .dc-row-t { font-size: 12.5px; font-weight: 700; color: #6a7a6e; }
-  .dc-rows li.abn .dc-row-t { color: #8a2f1f; }
-  .dc-row-d { grid-column: 1; font-size: 12px; color: var(--dc-ink-2); line-height: 1.35; }
-  .dc-row-add { grid-column: 2; grid-row: 1 / span 2; align-self: center; text-align: center; font-weight: 700; color: #3f7d4f; border: 1px solid #b9cdb0; border-radius: 50%; width: 20px; height: 20px; line-height: 18px; font-size: 13px; }
-  .dc-row.on .dc-row-add { background: var(--dc-best); color: #fff; border-color: var(--dc-best); }
   .dc-hx { margin: 0; padding-left: 18px; font-size: 12.5px; line-height: 1.45; color: var(--dc-ink-2); }
   .dc-plan { margin: 0; font-size: 13px; font-weight: 700; color: #2f5874; }
   .dc-empty { margin: 0; font-size: 12.5px; color: #6a7a6e; line-height: 1.45; }
-  .dc-cons { list-style: none; margin: 0; padding: 0; }
-  .dc-cons li { display: flex; gap: 8px; align-items: flex-start; justify-content: space-between; font-size: 12.5px; line-height: 1.4; padding: 5px 0; border-top: 1px solid #e4d9bd; }
-  .dc-cons button { flex: none; background: none; border: 1px solid #c9b88f; border-radius: 50%; width: 20px; height: 20px; line-height: 16px; cursor: pointer; color: #8a2f1f; padding: 0; }
 
   /* decision panel */
   .dc-panel { margin-top: 14px; background: var(--dc-paper); color: var(--dc-ink); border-radius: 16px; padding: 16px 18px 18px; border: 2px solid #2b3a2e; box-shadow: 0 6px 0 rgba(0,0,0,.25); }
@@ -4342,7 +4322,6 @@
   .dc-best-box p { margin: 0; font-size: 13.5px; line-height: 1.55; }
   .dc-keyt { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 12px; font-size: 12.5px; color: var(--dc-ink-2); }
   .dc-keyt em { font-style: normal; border: 1px solid #c9b88f; background: #fff; border-radius: 12px; padding: 3px 9px; }
-  .dc-keyt em.got { border-color: var(--dc-best); background: #e6f3df; color: #1f5a30; font-weight: 700; }
   .dc-keyt small { color: #8a9a8e; }
   .dc-next { margin-top: 16px; display: flex; justify-content: flex-end; }
 
@@ -4376,14 +4355,27 @@
   .dc-disclaimer b { color: var(--dc-amber); }
   .dc-disclaimer span { display: block; margin-top: 6px; color: #9fbf98; font-size: 11.5px; }
 
-  /* tooltip */
-  .dc-tip { position: absolute; z-index: 20; max-width: 260px; background: #1f2a22; color: #eef5e8; border: 1px solid var(--dc-amber); border-radius: 10px; padding: 9px 12px; font-size: 13px; line-height: 1.45; pointer-events: none; box-shadow: 0 6px 16px rgba(0,0,0,.35); }
-  .dc-tip b { display: block; color: var(--dc-amber); }
-  .dc-tip span { display: block; }
-  .dc-tip em { display: block; margin-top: 4px; font-size: 11.5px; color: #b9d4b0; }
+  /* patient card */
+  .dc-pc-head { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: flex-end; justify-content: space-between; margin-bottom: 4px; }
+  .dc-pc-name b { display: block; font: 700 22px/1.1 Georgia, serif; color: #2a4a32; }
+  .dc-pc-name span { font-size: 12.5px; color: var(--dc-ink-2); }
+  .dc-pcard .dc-phq { margin: 0; flex-direction: column; align-items: flex-end; gap: 0; padding: 6px 10px; }
+  .dc-pcard .dc-phq em { font-size: 11.5px; }
+  .dc-conds { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .dc-conds li { display: flex; gap: 10px; align-items: center; background: #fff; border: 1px solid #e4d9bd; border-left: 4px solid var(--dc-lava); border-radius: 8px; padding: 6px 8px; }
+  .dc-ic { flex: none; width: 30px; height: 30px; border-radius: 50%; background: #fffaf0; border: 2px solid var(--ic); display: grid; place-items: center; }
+  .dc-ic svg { width: 24px; height: 24px; }
+  .dc-ct b { display: block; font-size: 13.5px; color: #8a2f1f; line-height: 1.25; }
+  .dc-ct small { display: block; font-size: 12px; color: var(--dc-ink-2); line-height: 1.35; }
+  .dc-normal { margin: 0; font-size: 12.5px; line-height: 1.55; color: #3f5a46; }
+
 
   @media (max-width: 900px) {
-    .dc-grid { grid-template-columns: 1fr; }
+    .dc-grid { display: flex; flex-direction: column; gap: 12px; }
+    .dc-col { display: contents; }
+    .dc-stage { order: 1; }
+    .dc-side { order: 2; }
+    .dc-panel { order: 3; margin-top: 0; }
     .dc-stage { grid-template-columns: 1fr; min-height: 0; }
     .dc-left { flex-direction: row; align-items: flex-start; gap: 10px; padding: 10px 10px 0; }
     .dc-bubble { flex: 1; }
@@ -4408,6 +4400,8 @@
   /* stay out of phone screens, the lecture deck and a Wizard's Escape run */
   #padView:not([hidden]) ~ .mb-link, #hostView:not([hidden]) ~ .mb-link, #buzzerView:not([hidden]) ~ .mb-link,
   #lecView:not([hidden]) ~ .mb-link, #wizardView.playing ~ .mb-link { display: none; }
+  /* on a phone it would sit on top of buttons, so it moves to the very end of the page */
+  @media (max-width: 600px) { .mb-link { position: static; display: flex; width: fit-content; margin: 4px 12px 16px auto; } }
   @media print { .mb-link { display: none; } }
 </style>
 </head>
@@ -5476,6 +5470,7 @@
      baggage. Flag what matters, prescribe from a fixed menu, send them
      through time and pick the next line from the new PHQ-9. -->
 <div class="wrap" id="dinoView" hidden>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="dcInk" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="dilate" radius="2.3" result="d"/><feFlood flood-color="#2a2320"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
   <div class="dc-topbar">
     <a class="back-link" href="#">&larr; All games</a>
     <button type="button" class="back-link" id="dcMenuLink" hidden>&larr; Clinic menu</button>
@@ -5487,7 +5482,7 @@
       <p>The wizard&rsquo;s depression clinic &middot; treat the patient, not just the PHQ-9</p>
     </div>
     <div class="dc-how">
-      <div><b>1. Read the patient</b><span>Every dinosaur wears its age, pregnancy, weight, QTc, kidneys, liver, heart, sleep and more. Hover a badge and add what matters to your considerations.</span></div>
+      <div><b>1. Read the patient</b><span>Each dinosaur comes with a patient card: age, pregnancy, weight, QTc, kidneys, liver, heart, sleep, other medicines and more. The obvious ones show on the dinosaur too.</span></div>
       <div><b>2. Prescribe</b><span>The same menu every time: medications or interventions, then the class, then the exact agent. One treatment, or two to combine.</span></div>
       <div><b>3. Through time</b><span>The case jumps weeks ahead and comes back with a new PHQ-9. Better, partly better or not at all, you pick the next line.</span></div>
       <div><b>4. Learn from the misses</b><span>Every pick is graded against the VA/DoD guideline and drug labels: best, acceptable or not recommended, with the reason why.</span></div>
@@ -5505,7 +5500,7 @@
   <div id="dcPlay" hidden>
     <header class="dc-head" id="dcHead"></header>
     <div class="dc-grid">
-      <div>
+      <div class="dc-col">
         <section class="dc-stage" id="dcStage" aria-label="The patient">
           <svg class="dc-bg" viewBox="0 0 800 420" preserveAspectRatio="none" aria-hidden="true">
             <defs>
@@ -5539,14 +5534,12 @@
         <section class="dc-panel" id="dcPanel" aria-live="polite"></section>
       </div>
       <aside class="dc-side">
-        <div class="dc-card" id="dcChart"></div>
-        <div class="dc-card" id="dcConsider"></div>
+        <div class="dc-card dc-pcard" id="dcCard" aria-label="Patient card"></div>
       </aside>
     </div>
   </div>
 
   <div id="dcEnd" hidden></div>
-  <div class="dc-tip" id="dcTip" hidden role="tooltip"></div>
 
   <aside class="dc-disclaimer" aria-label="Disclaimer">
     <b>Not clinical guidance.</b> Dino Clinic is an educational game in beta. Its patients are fictional and simplified, and its answers reflect one reading of published guidelines, drug labels and trials at the time of writing, which may be incomplete, out of date or wrong. Nothing here is medical advice. It must not be used to diagnose, treat or make decisions about any real patient, and it does not replace clinical judgment, current prescribing information, local protocols or consultation with a qualified clinician. Doses are not modelled. Check everything against current primary sources before applying it to care.
@@ -25214,6 +25207,300 @@ const DC_CASES = [
   }
 ];
 
+/* ---------------- DINO CLINIC — the patients' portraits ----------------
+ * Each animal is drawn facing left (toward the wizard) in a 440 x 320 box with
+ * the ground at y = 292. Silhouette parts are flat fills grouped under the
+ * #dcInk filter, which traces one outline around the whole group, so the parts
+ * read as a single animal with no seams. Shading, markings and the face sit on
+ * top, unfiltered. Returns { svg, eye, belly, head }.
+ * --------------------------------------------------------------------- */
+const DC_ART = (function () {
+  const SHADE = (hex, k) => {
+    const n = parseInt(hex.slice(1), 16);
+    const f = v => Math.max(0, Math.min(255, Math.round(v * k)));
+    return '#' + [f(n >> 16 & 255), f(n >> 8 & 255), f(n & 255)].map(v => v.toString(16).padStart(2, '0')).join('');
+  };
+  const MIX = (a, b, k) => {
+    const pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16);
+    const ch = s => [(s >> 16) & 255, (s >> 8) & 255, s & 255];
+    const A = ch(pa), B = ch(pb);
+    return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * k).toString(16).padStart(2, '0')).join('');
+  };
+  const INK = '#2a2320', CREAM = '#f4ecd6', CLAW = '#efe4c8';
+  const G = (inner, extra) => `<g filter="url(#dcInk)"${extra || ''}>${inner}</g>`;
+  const E = (cx, cy, rx, ry, fill, rot) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}"${rot ? ` transform="rotate(${rot} ${cx} ${cy})"` : ''}/>`;
+  const P = (d, fill, extra) => `<path d="${d}" fill="${fill}"${extra || ''}/>`;
+  const L = (d, col, w, op) => `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${op != null ? ` opacity="${op}"` : ''}/>`;
+
+  // a column leg for the four-legged ones, foot flat on the ground
+  function qLeg(x, top, w, fill) {
+    const g = 292, h = w / 2;
+    return P(`M${x - h},${top} L${x - h - 2},${g - 8} Q${x - h - 3},${g} ${x - h + 6},${g} L${x + h + 2},${g} Q${x + h + 6},${g} ${x + h + 3},${g - 9} L${x + h},${top} Z`, fill);
+  }
+  function toes(x, w) {
+    const g = 292, h = w / 2;
+    return [0, 1, 2].map(i => `<path d="M${x - h + 4 + i * (w - 8) / 3},${g} a${(w - 8) / 6},5 0 0 1 ${(w - 8) / 3},0" fill="${CLAW}" stroke="${INK}" stroke-width="1.4"/>`).join('');
+  }
+  // a two-legged hind leg: thigh, shin, foot pointing left
+  function bLeg(hx, hy, len, fill, thigh) {
+    const g = 292, kx = hx - 6, ky = hy + len * 0.5, ax = hx + 14, ay = g - 24;
+    return E(hx, hy + thigh * 0.3, thigh * 0.8, thigh * 1.08, fill, -14) +
+      P(`M${kx - 16},${ky - 10} Q${kx - 14},${ky + 16} ${ax - 9},${ay} L${hx - 32},${g - 5} Q${hx - 40},${g} ${hx - 30},${g} L${ax + 10},${g} Q${ax + 16},${g - 4} ${ax + 11},${ay - 4} Q${kx + 22},${ky + 6} ${kx + 16},${ky - 14} Z`, fill);
+  }
+  function bToes(hx) {
+    const g = 292;
+    return [0, 1, 2].map(i => `<path d="M${hx - 36 + i * 13},${g} q3,-7 9,-2" fill="${CLAW}" stroke="${INK}" stroke-width="1.3"/>`).join('');
+  }
+  function tail(x0, ytop, ybot, x1, y1, w1, fill) {
+    return P(`M${x0},${ytop} Q${(x0 + x1) / 2},${ytop - 6} ${x1},${y1 - w1} Q${x1 + 10},${y1} ${x1},${y1 + w1} Q${(x0 + x1) / 2},${ybot + 4} ${x0},${ybot} Z`, fill);
+  }
+
+  function eye(x, y, r, t, mood, lid) {
+    const jaund = !!t.liver;
+    let s = `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * 1.1}" fill="${jaund ? '#f0d75e' : '#fffdf6'}" stroke="${INK}" stroke-width="2"/>`;
+    s += `<circle cx="${x - r * 0.2}" cy="${y + r * 0.12}" r="${r * 0.56}" fill="${INK}"/><circle cx="${x - r * 0.42}" cy="${y - r * 0.18}" r="${r * 0.22}" fill="#fff"/><circle cx="${x - r * 0.02}" cy="${y + r * 0.36}" r="${r * 0.1}" fill="#fff"/>`;
+    if (t.sleep === 'hyper') s += `<path d="M${x - r - 1.5},${y + 1} A${r + 1.5},${r * 1.1 + 1.5} 0 0 1 ${x + r + 1.5},${y + 1} Z" fill="${lid}" stroke="${INK}" stroke-width="2"/>` + L(`M${x - r},${y + 1} Q${x},${y + 4} ${x + r},${y + 1}`, INK, 1.6);
+    if (t.sleep === 'insom') s += L(`M${x - r * 0.9},${y + r * 1.35} Q${x},${y + r * 1.75} ${x + r * 0.9},${y + r * 1.35}`, '#6b4f7a', 2.4, 0.8) + L(`M${x - r * 0.6},${y + r * 1.75} Q${x},${y + r * 2.05} ${x + r * 0.6},${y + r * 1.75}`, '#6b4f7a', 1.6, 0.5);
+    if (mood <= -1) s += L(`M${x - r - 3},${y - r * 1.5 - 2} L${x + r * 0.7},${y - r * 1.25}`, INK, 2.6);
+    else if (mood >= 1) s += L(`M${x - r},${y - r * 1.35} Q${x},${y - r * 1.85} ${x + r * 0.9},${y - r * 1.35}`, INK, 2.2);
+    if (mood <= -2) s += `<path d="M${x - r * 0.4},${y + r * 1.25} q-3,6 0,9 q3,-3 0,-9 Z" fill="#7cc3ee" stroke="#3f7fae" stroke-width="1"/>`;
+    if (t.age >= 65) s += `<circle cx="${x}" cy="${y}" r="${r + 4.5}" fill="rgba(255,255,255,.18)" stroke="#3a2e22" stroke-width="2.6"/>` + L(`M${x + r + 4.5},${y - 1} l16,-4`, '#3a2e22', 2.6);
+    return s;
+  }
+  function mouth(fx, fy, bx, by, mood) {
+    const k = mood * 3.2;
+    return L(`M${fx},${fy} Q${(fx + bx) / 2},${(fy + by) / 2 + 2} ${bx},${by - k}`, INK, 2.4) +
+      `<ellipse cx="${bx - 4}" cy="${by - k - 7}" rx="7" ry="4" fill="#ff8a8a" opacity="${mood >= 0 ? 0.42 : 0.18}"/>`;
+  }
+  function nostril(x, y) { return `<ellipse cx="${x}" cy="${y}" rx="2.2" ry="1.4" fill="${INK}" opacity=".75"/>`; }
+
+  function art(c, t, mood) {
+    const col = c.color, bel = c.belly, acc = c.accent;
+    const far = SHADE(col, 0.8), dark = SHADE(col, 0.72), lite = MIX(col, '#ffffff', 0.28);
+    const accDark = SHADE(acc, 0.8);
+    const w = t.bmi >= 30 ? Math.min(1.28, 1.08 + (t.bmi - 30) * 0.028) : t.bmi < 18.5 ? 0.9 : 1;
+    const droop = -mood * 3.5;
+    let back = '', farG = '', main = '', head = '', headBack = '', det = '', headDet = '', front = '';
+    let pivot, eyeAt, eyeR = 10, bellyAt, headTop, mouthArgs, nose;
+    const b = c.body;
+    const quad = { trike: 1, stego: 1, anky: 1, bronto: 1 }[b];
+
+    if (quad) {
+      const rx = (b === 'anky' ? 106 : b === 'bronto' ? 98 : 94) * w, ry = b === 'anky' ? 44 : b === 'bronto' ? 60 : 56;
+      const cx = (b === 'bronto' ? 262 : 252) - Math.max(0, rx - 98) * 0.55, cy = b === 'anky' ? 214 : 196;
+      const lw = b === 'bronto' ? 40 : b === 'anky' ? 32 : 36;
+      const legTop = cy + ry * 0.2;
+      const fx = cx - rx * 0.62, hx = cx + rx * 0.5;
+      farG += qLeg(fx + 26, legTop, lw - 4, far) + qLeg(hx + 26, legTop, lw - 2, far);
+      // tail
+      if (b === 'anky') main += tail(cx + rx - 12, cy - 18, cy + 16, cx + rx + 58, cy + 16, 7, col) + E(cx + rx + 70, cy + 16, 20, 15, acc);
+      else if (b === 'bronto') main += tail(cx + rx - 16, cy - 30, cy + 20, cx + rx + 84, cy + 64, 4, col);
+      else main += tail(cx + rx - 14, cy - 26, cy + 22, cx + rx + 86, cy + 34, 5, col);
+      main += E(cx, cy, rx, ry, col);
+      if (b === 'stego') main += E(cx + 22, cy - 14, rx * 0.72, ry * 0.9, col);
+      main += qLeg(fx, legTop, lw, col) + qLeg(hx, legTop - 10, lw + 4, col) + E(hx, legTop - 6, lw * 0.85, lw * 1.05, col);
+      front += toes(fx, lw) + toes(hx, lw + 4);
+      // belly, shading, markings
+      det += E(cx - 6, cy + ry * 0.5, rx * 0.72, ry * 0.36, bel) + E(cx + 6, cy - ry * 0.45, rx * 0.6, ry * 0.28, lite, 0) ;
+      det = `<g opacity=".95">${det}</g>`;
+      det += L(`M${hx - lw * 0.55},${legTop + 8} Q${hx - lw * 0.75},${legTop + 34} ${hx - lw * 0.5},${legTop + 60}`, dark, 2.2, 0.6);
+      bellyAt = [cx - 10, cy + ry * 0.35];
+      if (b === 'stego') {
+        let plates = '', far2 = '';
+        for (let i = 0; i < 8; i++) {
+          const px = cx - rx * 0.78 + i * (rx * 1.62 / 7);
+          const top = cy - ry * 0.92 - 14 * Math.sin(Math.PI * (i + 0.5) / 8);
+          const h = 26 + 20 * Math.sin(Math.PI * (i + 0.5) / 8);
+          const pl = (x, s) => `M${x - 14 * s},${top + 22} Q${x - 15 * s},${top - h * 0.5} ${x},${top - h} Q${x + 15 * s},${top - h * 0.5} ${x + 14 * s},${top + 22} Z`;
+          far2 += P(pl(px + 12, 0.85), accDark);
+          plates += P(pl(px, 1), acc);
+        }
+        back += G(far2) + G(plates);
+        main += [0, 1, 2, 3].map(i => P(`M${cx + rx + 50 + i * 9},${cy + 26 + i * 2} l${6 + i},-${22 - i * 3} l6,${20 - i * 3} Z`, CREAM)).join('');
+        det += [0, 1, 2, 3, 4].map(i => E(cx - 40 + i * 24, cy - 4 + (i % 2) * 10, 7, 5, acc)).join('').replace(/<ellipse/g, '<ellipse opacity=".35"');
+      }
+      if (b === 'anky') {
+        for (let r = 0; r < 3; r++) for (let i = 0; i < 7; i++) {
+          const px = cx - rx * 0.72 + i * rx * 0.24 + (r % 2) * rx * 0.12, py = cy - ry * 0.72 + r * 15 + Math.abs(i - 3) * 3;
+          det += `<ellipse cx="${px}" cy="${py}" rx="9" ry="6" fill="${acc}" stroke="${accDark}" stroke-width="1.4"/>`;
+        }
+        main += [0, 1, 2, 3, 4, 5].map(i => P(`M${cx - rx * 0.78 + i * rx * 0.3},${cy + 6} l-6,14 l14,-4 Z`, CREAM)).join('');
+      }
+      if (b === 'trike' || b === 'bronto') det += [0, 1, 2, 3].map(i => `<ellipse cx="${cx - 30 + i * 26}" cy="${cy - ry * 0.28 + (i % 2) * 12}" rx="${8 - (i % 2) * 2}" ry="${6 - (i % 2)}" fill="${acc}" opacity=".32"/>`).join('');
+      // the head
+      if (b === 'trike') {
+        pivot = [cx - rx * 0.7, cy - 6];
+        const hx0 = cx - rx - 8, hy0 = cy - 14;
+        const frC = MIX(col, acc, 0.42), fcx = hx0 + 30, fcy = hy0 - 40, rr = 32 * Math.PI / 180;
+        let frill = E(fcx, fcy, 44, 56, frC, 32);
+        for (let i = 0; i < 9; i++) { const a = -Math.PI * 1.0 + i * Math.PI * 1.05 / 8; const px = 44 * Math.cos(a), py = 56 * Math.sin(a); frill += `<circle cx="${fcx + px * Math.cos(rr) - py * Math.sin(rr)}" cy="${fcy + px * Math.sin(rr) + py * Math.cos(rr)}" r="8" fill="${frC}"/>`; }
+        headBack += E(fcx + 6, fcy - 8, 28, 38, MIX(frC, '#ffffff', 0.16), 32).replace('/>', ' opacity=".7"/>');
+        headBack += G(frill);
+        head += P(`M${hx0 + 34},${hy0 - 30} Q${hx0 - 12},${hy0 - 42} ${hx0 - 46},${hy0 - 2} Q${hx0 - 62},${hy0 + 16} ${hx0 - 54},${hy0 + 26} Q${hx0 - 30},${hy0 + 40} ${hx0 + 6},${hy0 + 40} Q${hx0 + 40},${hy0 + 36} ${hx0 + 46},${hy0 + 10} Z`, col);
+        head += P(`M${hx0 - 54},${hy0 + 26} Q${hx0 - 66},${hy0 + 26} ${hx0 - 64},${hy0 + 14} Q${hx0 - 58},${hy0 + 8} ${hx0 - 48},${hy0 + 10} Z`, SHADE(acc, 1.1));
+        head += P(`M${hx0 - 12},${hy0 - 28} Q${hx0 - 20},${hy0 - 62} ${hx0 - 40},${hy0 - 80} Q${hx0 - 18},${hy0 - 66} ${hx0 + 8},${hy0 - 34} Z`, CREAM);
+        headBack += G(P(`M${hx0 + 8},${hy0 - 34} Q${hx0 + 2},${hy0 - 68} ${hx0 - 14},${hy0 - 88} Q${hx0 + 8},${hy0 - 70} ${hx0 + 26},${hy0 - 36} Z`, MIX(CREAM, '#b9a98a', 0.35)));
+        head += P(`M${hx0 - 44},${hy0} Q${hx0 - 56},${hy0 - 18} ${hx0 - 66},${hy0 - 26} Q${hx0 - 52},${hy0 - 24} ${hx0 - 34},${hy0 - 6} Z`, CREAM);
+        headBack += [0, 1, 2, 3, 4].map(i => { const a = -Math.PI * 0.9 + i * Math.PI * 0.8 / 4, px = 34 * Math.cos(a), py = 45 * Math.sin(a); return `<circle cx="${fcx + px * Math.cos(rr) - py * Math.sin(rr)}" cy="${fcy + px * Math.sin(rr) + py * Math.cos(rr)}" r="4.5" fill="${acc}" opacity=".6"/>`; }).join('');
+        eyeAt = [hx0 - 6, hy0 - 4]; eyeR = 10.5;
+        mouthArgs = [hx0 - 50, hy0 + 24, hx0 - 10, hy0 + 26]; nose = [hx0 - 44, hy0 + 6];
+        headTop = [hx0 - 20, hy0 - 92];
+      } else if (b === 'stego') {
+        pivot = [cx - rx * 0.72, cy + 4];
+        const hx0 = cx - rx - 26, hy0 = cy + 26;
+        head += P(`M${cx - rx * 0.62},${cy - 10} Q${cx - rx - 8},${cy - 2} ${hx0 + 16},${hy0 - 14} L${hx0 + 20},${hy0 + 12} Q${cx - rx},${cy + 30} ${cx - rx * 0.6},${cy + 34} Z`, col);
+        head += P(`M${hx0 + 26},${hy0 - 16} Q${hx0 - 8},${hy0 - 22} ${hx0 - 30},${hy0 - 2} Q${hx0 - 36},${hy0 + 10} ${hx0 - 26},${hy0 + 14} Q${hx0},${hy0 + 20} ${hx0 + 26},${hy0 + 14} Z`, col);
+        eyeAt = [hx0 - 4, hy0 - 4]; eyeR = 8;
+        mouthArgs = [hx0 - 28, hy0 + 8, hx0 - 2, hy0 + 11]; nose = [hx0 - 26, hy0 - 2];
+        headTop = [hx0, hy0 - 22];
+      } else if (b === 'anky') {
+        pivot = [cx - rx * 0.78, cy + 2];
+        const hx0 = cx - rx - 14, hy0 = cy + 6;
+        head += P(`M${hx0 + 34},${hy0 - 20} Q${hx0 - 4},${hy0 - 30} ${hx0 - 30},${hy0 - 8} Q${hx0 - 40},${hy0 + 8} ${hx0 - 28},${hy0 + 18} L${hx0 + 36},${hy0 + 22} Z`, col);
+        head += P(`M${hx0 + 22},${hy0 - 22} l10,-13 l4,15 Z M${hx0 + 4},${hy0 - 26} l2,-12 l9,9 Z`, acc);
+        eyeAt = [hx0 - 4, hy0 - 6]; eyeR = 8.5;
+        mouthArgs = [hx0 - 28, hy0 + 10, hx0 - 4, hy0 + 13]; nose = [hx0 - 30, hy0 - 2];
+        headTop = [hx0, hy0 - 36];
+      } else { // bronto
+        pivot = [cx - rx * 0.6, cy - 28];
+        const hx0 = cx - rx - 50, hy0 = cy - 150;
+        head += P(`M${cx - rx * 0.36},${cy - 54} Q${cx - rx - 24},${cy - 76} ${hx0 + 14},${hy0 - 6} L${hx0 + 42},${hy0 + 26} Q${cx - rx + 22},${cy - 46} ${cx - rx * 0.22},${cy + 10} Z`, col);
+        head += E(hx0 + 4, hy0, 32, 20, col, -8);
+        head += E(hx0 - 18, hy0 + 6, 16, 13, col);
+        eyeAt = [hx0 + 2, hy0 - 6]; eyeR = 9;
+        mouthArgs = [hx0 - 28, hy0 + 12, hx0 + 4, hy0 + 14]; nose = [hx0 - 26, hy0 + 2];
+        headTop = [hx0, hy0 - 22];
+      }
+    } else {
+      // ---------- two-legged ----------
+      const S = {
+        rex: { rx: 80, ry: 50, thigh: 44, leg: 104, neck: 0.55, arm: 13, tilt: -10 },
+        allo: { rx: 76, ry: 46, thigh: 40, leg: 106, neck: 0.75, arm: 22, tilt: -10 },
+        raptor: { rx: 62, ry: 36, thigh: 34, leg: 110, neck: 0.95, arm: 28, tilt: -8 },
+        compy: { rx: 58, ry: 34, thigh: 32, leg: 108, neck: 1.0, arm: 24, tilt: -8 },
+        dilo: { rx: 66, ry: 40, thigh: 36, leg: 108, neck: 0.95, arm: 26, tilt: -10 },
+        spino: { rx: 78, ry: 44, thigh: 40, leg: 104, neck: 0.9, arm: 30, tilt: -8 },
+        para: { rx: 80, ry: 50, thigh: 42, leg: 100, neck: 0.85, arm: 30, tilt: -4 },
+        maia: { rx: 82, ry: 52, thigh: 42, leg: 100, neck: 0.8, arm: 30, tilt: -4 },
+        iguano: { rx: 80, ry: 50, thigh: 42, leg: 100, neck: 0.85, arm: 32, tilt: -4 },
+        pachy: { rx: 70, ry: 44, thigh: 38, leg: 106, neck: 0.8, arm: 22, tilt: -8 },
+        galli: { rx: 62, ry: 38, thigh: 30, leg: 112, neck: 1.5, arm: 24, tilt: -6 }
+      }[b];
+      const rx = S.rx * w, ry = S.ry;
+      const cx = 262 - Math.max(0, rx - S.rx) * 0.6, cy = 292 - S.leg - S.ry * 0.35 - 12;
+      const hipX = cx + 10, hipY = cy + ry * 0.25;
+      farG += bLeg(hipX + 24, hipY, S.leg, far, S.thigh);
+      main += tail(cx + rx * 0.7, cy - ry * 0.55, cy + ry * 0.4, cx + rx + 100, cy - 34, 4, col);
+      main += E(cx, cy, rx, ry, col, S.tilt);
+      main += bLeg(hipX, hipY, S.leg, col, S.thigh);
+      front += bToes(hipX);
+      // arm
+      const ax = cx - rx * 0.62, ay = cy + ry * 0.2;
+      main += P(`M${ax + 6},${ay - 6} Q${ax - S.arm * 0.4},${ay + S.arm * 0.4} ${ax - S.arm * 0.55},${ay + S.arm} L${ax - S.arm * 0.55 + 9},${ay + S.arm + 2} Q${ax - S.arm * 0.05},${ay + S.arm * 0.55} ${ax + 14},${ay + 4} Z`, col);
+      front += [0, 1].map(i => L(`M${ax - S.arm * 0.55 + 2 + i * 5},${ay + S.arm + 1} l-3,6`, INK, 2)).join('');
+      det += E(cx - 8, cy + ry * 0.42, rx * 0.66, ry * 0.4, bel, S.tilt) + E(cx + 10, cy - ry * 0.48, rx * 0.5, ry * 0.2, lite, S.tilt);
+      det += L(`M${hipX - S.thigh * 0.7},${hipY - 10} Q${hipX - S.thigh * 0.9},${hipY + 20} ${hipX - S.thigh * 0.4},${hipY + S.thigh}`, dark, 2.2, 0.55);
+      bellyAt = [cx - 10, cy + ry * 0.3];
+      if (b === 'spino') {
+        let sail = P(`M${cx - rx * 0.75},${cy - ry * 0.6} Q${cx - rx * 0.4},${cy - ry - 92} ${cx + 4},${cy - ry - 98} Q${cx + rx * 0.5},${cy - ry - 86} ${cx + rx * 0.9},${cy - ry * 0.45} Z`, acc);
+        back += G(sail);
+        det += [0, 1, 2, 3, 4, 5].map(i => { const x = cx - rx * 0.55 + i * rx * 0.28; const top = cy - ry - 84 + Math.pow(i - 2.2, 2) * 11; return L(`M${x},${cy - ry * 0.5} L${x + 2},${top}`, accDark, 2, 0.7); }).join('');
+      }
+      if (b === 'raptor' || b === 'compy') {
+        back += G([0, 1, 2, 3].map(i => P(`M${cx + rx + 66 + i * 9},${cy - 32 + i * 3} q16,-10 26,-2 q-12,6 -24,10 Z`, acc)).join(''));
+        det += [0, 1, 2, 3, 4].map(i => L(`M${cx - rx * 0.4 + i * 16},${cy - ry * 0.75 + Math.abs(i - 2) * 2} l5,-11`, acc, 3.2, 0.9)).join('');
+        if (b === 'raptor') { front += P(`M${hipX - 20},${291} q-4,-16 8,-20 q-4,8 -2,20 Z`, CLAW).replace('/>', ` stroke="${INK}" stroke-width="1.3"/>`); back += G(P(`M${ax},${ay} q-26,10 -30,34 q14,-6 30,-26 Z`, acc)); }
+      }
+      if (b === 'allo' || b === 'rex') det += [0, 1, 2, 3, 4, 5].map(i => `<ellipse cx="${cx - rx * 0.5 + i * rx * 0.22}" cy="${cy - ry * 0.25 + (i % 2) * 10}" rx="5" ry="4" fill="${acc}" opacity=".35"/>`).join('');
+      if (b === 'iguano') front += P(`M${ax - S.arm * 0.55 - 2},${ay + S.arm - 2} l-6,-12 l10,4 Z`, CLAW).replace('/>', ` stroke="${INK}" stroke-width="1.3"/>`);
+      // neck and head
+      const nx = cx - rx * 0.68, ny = cy - ry * 0.35;
+      const hx0 = nx - 46 * S.neck - 22, hy0 = ny - 56 * S.neck;
+      pivot = [nx + 8, ny + 6];
+      head += P(`M${nx + 22},${ny - 18} Q${nx - 24 * S.neck},${ny - 40 * S.neck} ${hx0 + 20},${hy0 - 8} L${hx0 + 30},${hy0 + 16} Q${nx - 10},${ny + 4} ${nx + 10},${ny + 30} Z`, col);
+      if (b === 'rex' || b === 'allo') {
+        const k = b === 'rex' ? 1.18 : 0.96;
+        head += P(`M${hx0 + 40},${hy0 - 22} Q${hx0 - 6 * k},${hy0 - 38 * k} ${hx0 - 58 * k},${hy0 - 12} Q${hx0 - 66 * k},${hy0 + 4} ${hx0 - 58 * k},${hy0 + 14} L${hx0 + 6},${hy0 + 16} Q${hx0 + 34},${hy0 + 18} ${hx0 + 44},${hy0 + 4} Z`, col);
+        head += P(`M${hx0 - 54 * k},${hy0 + 16} Q${hx0 - 30},${hy0 + 36 * k} ${hx0 + 10},${hy0 + 34} Q${hx0 + 34},${hy0 + 30} ${hx0 + 38},${hy0 + 12} Z`, col);
+        headDet += L(`M${hx0 - 56 * k},${hy0 + 15} L${hx0 + 22},${hy0 + 15}`, INK, 2, 0.9) + [0, 1, 2, 3, 4, 5].map(i => `<path d="M${hx0 - 50 * k + i * 11},${hy0 + 15} l3.5,6 l3.5,-6 Z" fill="#fffdf2" stroke="${INK}" stroke-width=".9"/>`).join('');
+        if (b === 'allo') head += P(`M${hx0 - 2},${hy0 - 26} l7,-16 l9,15 Z`, acc);
+        else headDet += L(`M${hx0 - 12},${hy0 - 24} q10,-6 22,-2`, dark, 3, 0.6);
+        eyeAt = [hx0 + 10, hy0 - 12]; eyeR = 9.5;
+        mouthArgs = null; nose = [hx0 - 54 * k, hy0 - 6];
+        headTop = [hx0, hy0 - 40];
+      } else if (b === 'para' || b === 'maia' || b === 'iguano') {
+        head += P(`M${hx0 + 34},${hy0 - 20} Q${hx0 + 4},${hy0 - 32} ${hx0 - 26},${hy0 - 14} Q${hx0 - 48},${hy0 - 10} ${hx0 - 54},${hy0 + 2} Q${hx0 - 54},${hy0 + 14} ${hx0 - 40},${hy0 + 16} Q${hx0 - 4},${hy0 + 26} ${hx0 + 34},${hy0 + 18} Z`, col);
+        if (b !== 'iguano') head += P(`M${hx0 - 54},${hy0 + 2} Q${hx0 - 62},${hy0 + 8} ${hx0 - 54},${hy0 + 14} L${hx0 - 40},${hy0 + 15} L${hx0 - 42},${hy0 + 2} Z`, SHADE(bel, 0.95));
+        if (b === 'para') headBack += G(P(`M${hx0 + 2},${hy0 - 20} Q${hx0 + 46},${hy0 - 70} ${hx0 + 110},${hy0 - 50} Q${hx0 + 116},${hy0 - 40} ${hx0 + 106},${hy0 - 36} Q${hx0 + 52},${hy0 - 48} ${hx0 + 20},${hy0 - 10} Z`, acc));
+        if (b === 'maia') head += P(`M${hx0 - 8},${hy0 - 22} q6,-14 18,-4 q-6,4 -18,4 Z`, acc);
+        eyeAt = [hx0 + 6, hy0 - 6]; eyeR = 9;
+        mouthArgs = [hx0 - 44, hy0 + 12, hx0 - 12, hy0 + 15]; nose = [hx0 - 46, hy0 - 2];
+        headTop = [hx0 + 10, hy0 - (b === 'para' ? 60 : 34)];
+      } else if (b === 'pachy') {
+        head += P(`M${hx0 + 36},${hy0 + 16} Q${hx0 + 48},${hy0 - 46} ${hx0 - 4},${hy0 - 46} Q${hx0 - 44},${hy0 - 40} ${hx0 - 44},${hy0 + 2} Q${hx0 - 40},${hy0 + 20} ${hx0 - 4},${hy0 + 22} Z`, col);
+        headDet += P(`M${hx0 + 30},${hy0 - 20} Q${hx0 + 28},${hy0 - 44} ${hx0 - 4},${hy0 - 42} Q${hx0 - 30},${hy0 - 38} ${hx0 - 36},${hy0 - 18} Q${hx0 - 2},${hy0 - 32} ${hx0 + 30},${hy0 - 20} Z`, SHADE(col, 1.18), ' opacity=".9"');
+        headDet += [0, 1, 2, 3, 4].map(i => `<circle cx="${hx0 - 40 + i * 6}" cy="${hy0 - 16 + i * 4}" r="3.2" fill="${acc}"/>`).join('') + [0, 1, 2].map(i => `<circle cx="${hx0 + 24 + i * 5}" cy="${hy0 - 24 + i * 9}" r="3" fill="${acc}"/>`).join('');
+        eyeAt = [hx0 - 6, hy0 - 6]; eyeR = 9.5;
+        mouthArgs = [hx0 - 40, hy0 + 12, hx0 - 14, hy0 + 15]; nose = [hx0 - 42, hy0 + 2];
+        headTop = [hx0, hy0 - 50];
+      } else if (b === 'galli') {
+        head += E(hx0 + 2, hy0, 24, 15, col, -6) + P(`M${hx0 - 18},${hy0 - 6} Q${hx0 - 42},${hy0} ${hx0 - 46},${hy0 + 8} Q${hx0 - 30},${hy0 + 12} ${hx0 - 14},${hy0 + 9} Z`, SHADE(acc, 1.25));
+        eyeAt = [hx0 + 2, hy0 - 3]; eyeR = 8;
+        mouthArgs = null; nose = [hx0 - 34, hy0 + 1];
+        headTop = [hx0, hy0 - 18];
+      } else { // raptor, compy, dilo, spino
+        const sn = b === 'spino' ? 1.45 : 1;
+        head += P(`M${hx0 + 34},${hy0 - 16} Q${hx0 - 4},${hy0 - 28} ${hx0 - 48 * sn},${hy0 - 4} Q${hx0 - 54 * sn},${hy0 + 8} ${hx0 - 42 * sn},${hy0 + 13} Q${hx0},${hy0 + 22} ${hx0 + 34},${hy0 + 16} Z`, col);
+        if (b === 'spino') headDet += [0, 1, 2, 3].map(i => `<path d="M${hx0 - 46 * sn + 8 + i * 11},${hy0 + 11} l3,5 l3,-5 Z" fill="#fffdf2" stroke="${INK}" stroke-width=".8"/>`).join('');
+        if (b === 'dilo') {
+          const crest = (x0, x1, h, f) => P(`M${x0},${hy0 - 8} Q${x0 + 4},${hy0 - 10 - h} ${(x0 + x1) / 2},${hy0 - 12 - h} Q${x1 - 4},${hy0 - 12 - h} ${x1},${hy0 - 16} Z`, f);
+          headBack += G(crest(hx0 - 34, hx0 + 2, 30, accDark)) + G(crest(hx0 - 48, hx0 - 10, 24, MIX(acc, '#ffffff', 0.22)));
+          headDet += [0, 1, 2].map(i => L(`M${hx0 - 40 + i * 10},${hy0 - 12} l1,-${14 + (i === 1 ? 5 : 0)}`, '#ffffff', 1.8, 0.55)).join('');
+        }
+        if (b === 'raptor') headBack += G(P(`M${hx0 + 22},${hy0 - 14} q10,-20 26,-18 q-8,8 -12,22 Z`, acc));
+        eyeAt = [hx0 + 4, hy0 - 6]; eyeR = b === 'compy' ? 9.5 : 9;
+        mouthArgs = [hx0 - 40 * sn, hy0 + 10, hx0 - 6, hy0 + 13]; nose = [hx0 - 44 * sn, hy0 - 1];
+        headTop = [hx0, hy0 - (b === 'dilo' ? 50 : 30)];
+      }
+      if (mouthArgs === null && (b === 'rex' || b === 'allo')) mouthArgs = [eyeAt[0] - 40, eyeAt[1] + 27, eyeAt[0] + 10, eyeAt[1] + 27];
+      if (mouthArgs === null) mouthArgs = [hx0 - 40, hy0 + 7, hx0 - 16, hy0 + 9];
+    }
+
+    // body cues kept on the drawing: pregnancy, weight, jaundice, age, sleep, nest, mood
+    let cues = '', headCues = '';
+    if (t.preg) cues += E(bellyAt[0], bellyAt[1] + 8, 40, 26, MIX(bel, '#ffffff', 0.2)) + `<ellipse cx="${bellyAt[0]}" cy="${bellyAt[1] + 8}" rx="15" ry="19" fill="#fff6dc" stroke="${MIX(acc, '#c9a46a', 0.5)}" stroke-width="2" opacity=".95"/><circle cx="${bellyAt[0] - 5}" cy="${bellyAt[1] + 3}" r="2.6" fill="#d9a35a"/><circle cx="${bellyAt[0] + 4}" cy="${bellyAt[1] + 13}" r="2" fill="#d9a35a"/><circle cx="${bellyAt[0] - 2}" cy="${bellyAt[1] + 19}" r="1.6" fill="#d9a35a"/>`;
+    if (t.bmi < 18.5) cues += [0, 1, 2].map(i => L(`M${bellyAt[0] - 26 + i * 18},${bellyAt[1] - 26} q7,14 0,28`, SHADE(col, 0.6), 1.8, 0.5)).join('');
+    if (t.liver) cues += E(bellyAt[0], bellyAt[1], 46, 20, '#e8c94a', 0).replace('/>', ' opacity=".32"/>');
+    const [ex, ey] = eyeAt;
+    headCues += eye(ex, ey, eyeR, t, mood, col);
+    if (mouthArgs) headCues += mouth(mouthArgs[0], mouthArgs[1], mouthArgs[2], mouthArgs[3], mood);
+    if (nose) headCues += nostril(nose[0], nose[1]);
+    if (t.age < 18) headCues += P(`M${ex - 24},${ey - 15} Q${ex - 2},${ey - 42} ${ex + 26},${ey - 18} Z`, '#d2452f', ` stroke="${INK}" stroke-width="2"`) + L(`M${ex + 22},${ey - 19} l18,-1`, '#9a2a1a', 5) + `<circle cx="${ex + 1}" cy="${ey - 33}" r="2.4" fill="#fff"/>`;
+    if (t.sleep === 'hyper') headCues += `<g class="dc-zzz"><text x="${headTop[0] + 18}" y="${headTop[1] + 6}" font-size="22" font-family="Georgia,serif" font-weight="700" fill="#4a4a8a">Z</text><text x="${headTop[0] + 36}" y="${headTop[1] - 12}" font-size="15" font-family="Georgia,serif" font-weight="700" fill="#4a4a8a">z</text></g>`;
+    if (t.sleep === 'insom') headCues += `<path d="M${headTop[0] + 30},${headTop[1] - 14} A13,13 0 1 0 ${headTop[0] + 40},${headTop[1] + 8} A10,10 0 1 1 ${headTop[0] + 30},${headTop[1] - 14} Z" fill="#f2d36b" stroke="#8a7a2a" stroke-width="1.6"/>`;
+    if (mood >= 2) headCues += [[headTop[0] - 30, headTop[1] + 6], [headTop[0] + 34, headTop[1] - 2], [headTop[0] - 6, headTop[1] - 18]].map(([x, y]) => `<path d="M${x},${y - 7} l2.4,4.6 l4.6,2.4 l-4.6,2.4 l-2.4,4.6 l-2.4,-4.6 l-4.6,-2.4 l4.6,-2.4 Z" fill="#ffcc4d" stroke="#c99a1a" stroke-width=".8"/>`).join('');
+    let ground = '';
+    if (t.pp) ground += `<g transform="translate(${quad ? 70 : 96} 282)"><ellipse cx="0" cy="6" rx="34" ry="10" fill="#9a7a4a" stroke="${INK}" stroke-width="1.6"/>${L('M-30,4 Q0,16 30,4', '#6a4a2a', 2)}${L('M-26,0 l8,6 M-10,2 l6,6 M8,2 l-4,6 M22,0 l-6,6', '#c9a46a', 1.6)}<ellipse cx="-10" cy="-6" rx="11" ry="14" fill="#fff6dc" stroke="${INK}" stroke-width="1.6"/><path d="M0,-12 q12,-12 20,0 q2,10 -10,12 q-12,0 -10,-12 Z" fill="${bel}" stroke="${INK}" stroke-width="1.6"/><circle cx="6" cy="-10" r="2" fill="${INK}"/><path d="M-1,-8 l-5,1 l5,2" fill="#f2a65a" stroke="${INK}" stroke-width=".8"/></g>`;
+    if (t.age >= 65 && !quad) ground += L(`M${(bellyAt[0]) - 70},${bellyAt[1] - 30} L${bellyAt[0] - 86},292`, '#6b4a2a', 5) + L(`M${bellyAt[0] - 76},${bellyAt[1] - 32} q6,-8 12,0`, '#6b4a2a', 5);
+
+    const rot = `rotate(${droop} ${pivot[0]} ${pivot[1]})`;
+    const svg = `<g class="dc-body">` +
+      `<ellipse cx="248" cy="293" rx="${quad ? 168 : 132}" ry="12" fill="rgba(0,0,0,.2)"/>` +
+      `<g transform="${rot}">${headBack}</g>` + back + G(farG) +
+      G(main + `<g transform="${rot}">${head}</g>`) +
+      det + cues + front +
+      `<g transform="${rot}">${headDet}${headCues}</g>` + ground + `</g>`;
+    const R = p => { const a = droop * Math.PI / 180, dx = p[0] - pivot[0], dy = p[1] - pivot[1]; return [pivot[0] + dx * Math.cos(a) - dy * Math.sin(a), pivot[1] + dx * Math.sin(a) + dy * Math.cos(a)]; };
+    return { svg, eye: R(eyeAt), belly: bellyAt, head: R(headTop) };
+  }
+
+  const DEFS = `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>` +
+    `<filter id="dcInk" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">` +
+    `<feMorphology in="SourceAlpha" operator="dilate" radius="2.3" result="d"/><feFlood flood-color="${INK}"/><feComposite in2="d" operator="in" result="o"/>` +
+    `<feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>`;
+  return { art, DEFS };
+})();
+
 /* ======================= DINO CLINIC — ENGINE =======================
  * Content lives in DC_CLASSES, DC_ITEMS, DC_GROUPS, DC_RULES and DC_CASES
  * above. This module grades picks, draws the patients and runs the clinic.
@@ -25526,206 +25813,37 @@ const DINO = (function () {
     return { pct, what };
   }
 
-  /* ================= traits: labels for badges, tooltips and the chart ================= */
-  const TRAIT_ORDER = ['age', 'sex', 'preg', 'pp', 'bmi', 'qtc', 'heart', 'egfr', 'liver', 'sleep', 'seizure', 'pain', 'psych', 'si', 'meds'];
-  function traitInfo(k, t) {
+  /* ================= traits: labels and icons for the patient card ================= */
+  /* ================= the patient card ================= */
+  // Each key gives the card row for one trait: abn rows are listed as
+  // conditions with an icon; normal ones join the "checked and normal" line.
+  const CARD_ORDER = ['age', 'preg', 'pp', 'heart', 'htn', 'qtc', 'egfr', 'liver', 'bmi', 'sleep', 'seizure', 'pain', 'psych', 'si', 'meds'];
+  function condInfo(k, t) {
     const F = t.sex === 'F';
     switch (k) {
-      case 'age': return { on: true, badge: t.age + ' yr', title: 'Age ' + t.age, detail: t.age < 18 ? 'An adolescent.' : t.age >= 65 ? 'An older adult (65 and over).' : 'An adult.', flag: t.age < 18 || t.age >= 65 };
-      case 'sex': return { on: true, badge: F ? 'Female' : 'Male', title: F ? 'Female' : 'Male', detail: F ? (t.age >= 12 && t.age < 50 ? 'Of reproductive age.' : '') : '', flag: false };
-      case 'preg': return t.preg ? { on: true, badge: t.preg + ' weeks', title: 'Pregnant, ' + t.preg + ' weeks', detail: 'Carrying an egg (we will allow it).', flag: true }
-        : (F && !t.pp && t.age >= 12 && t.age < 50 ? { on: false, badge: '', title: 'Not pregnant', detail: '', flag: false } : null);
-      case 'pp': return t.pp ? { on: true, badge: 'Postpartum', title: t.pp.wk + ' weeks postpartum', detail: t.pp.bf ? 'Breastfeeding.' : 'Not breastfeeding.', flag: true } : null;
-      case 'bmi': return { on: t.bmi >= 30 || t.bmi < 18.5, badge: 'BMI ' + t.bmi, title: 'BMI ' + t.bmi, detail: t.bmi >= 30 ? 'Obesity.' : t.bmi < 18.5 ? 'Underweight, and losing weight.' : 'In the healthy range.', flag: t.bmi >= 30 || t.bmi < 18.5 };
-      case 'qtc': return { on: t.qtc >= 470, badge: 'QTc ' + t.qtc, title: 'QTc ' + t.qtc + ' ms', detail: t.qtc >= 470 ? 'Prolonged.' + (t.meds && /long QT/i.test(t.meds) ? ' Congenital long QT syndrome.' : '') : 'Normal.', flag: t.qtc >= 470 };
-      case 'heart': return t.heart ? { on: true, badge: 'Heart', title: 'Heart', detail: t.heart.label + '.', flag: true } : { on: false, badge: '', title: 'Heart', detail: t.htn ? 'Hypertension, controlled.' : 'No heart disease.', flag: false };
-      case 'egfr': return { on: t.egfr < 60, badge: t.dialysis ? 'Dialysis' : 'eGFR ' + t.egfr, title: t.dialysis ? 'Kidneys: on hemodialysis' : 'eGFR ' + t.egfr, detail: t.dialysis ? 'End-stage kidney disease, hemodialysis three times a week.' : t.egfr < 30 ? 'Severely reduced.' : t.egfr < 60 ? 'Mildly to moderately reduced (CKD stage 3).' : 'Normal kidney function.', flag: t.egfr < 60 };
-      case 'liver': return t.liver ? { on: true, badge: 'Liver', title: 'Liver', detail: t.liver + '.', flag: true } : { on: false, badge: '', title: 'Liver', detail: 'Normal liver tests.', flag: false };
-      case 'sleep': return t.sleep ? { on: true, badge: t.sleep === 'hyper' ? 'Oversleeps' : 'Insomnia', title: t.sleep === 'hyper' ? 'Hypersomnia' : 'Insomnia', detail: t.sleep === 'hyper' ? 'Sleeps long hours and is still sleepy and tired by day.' : 'Wakes in the small hours and cannot get back to sleep.', flag: true } : { on: false, badge: '', title: 'Sleep', detail: 'No major change.', flag: false };
-      case 'seizure': return t.seizure ? { on: true, badge: 'Seizures', title: 'Seizure disorder', detail: t.seizure + '.', flag: true } : { on: false, badge: '', title: 'Seizures', detail: 'None.', flag: false };
-      case 'pain': return t.pain ? { on: true, badge: 'Pain', title: 'Chronic pain', detail: t.pain + '.', flag: true } : null;
-      case 'psych': return t.psych ? { on: true, badge: 'Delusion', title: 'Psychotic features', detail: t.psych + '.', flag: true } : null;
-      case 'si': return t.si ? { on: true, badge: 'Suicide risk', title: 'Suicidal thinking', detail: t.si + '.', flag: true } : null;
-      case 'meds': return t.meds ? { on: true, badge: 'Other meds', title: 'Other medicines', detail: t.meds + '.', flag: true } : { on: false, badge: '', title: 'Other medicines', detail: 'None.', flag: false };
+      case 'age': return t.age < 18 ? { abn: true, title: 'Adolescent', detail: 'Age ' + t.age } : t.age >= 65 ? { abn: true, title: 'Older adult', detail: 'Age ' + t.age } : null;
+      case 'preg': return t.preg ? { abn: true, title: 'Pregnant', detail: t.preg + ' weeks' } : (F && !t.pp && t.age >= 12 && t.age < 50 ? { abn: false, normal: 'Not pregnant' } : null);
+      case 'pp': return t.pp ? { abn: true, title: 'Postpartum', detail: t.pp.wk + ' weeks after delivery' + (t.pp.bf ? ', breastfeeding' : '') } : null;
+      case 'heart': return t.heart ? { abn: true, title: t.heart.mi ? 'Recent heart attack' : 'Heart disease', detail: t.heart.label } : { abn: false, normal: 'No heart disease' };
+      case 'htn': return t.htn ? { abn: true, title: 'Hypertension', detail: 'Controlled' } : null;
+      case 'qtc': return t.qtc >= 470 ? { abn: true, title: 'Prolonged QTc', detail: t.qtc + ' ms' + (t.meds && /long QT/i.test(t.meds) ? ', congenital long QT syndrome' : '') } : { abn: false, normal: 'QTc ' + t.qtc + ' ms' };
+      case 'egfr': return t.dialysis ? { abn: true, title: 'Kidney failure', detail: 'On hemodialysis three times a week (eGFR ' + t.egfr + ')' }
+        : t.egfr < 60 ? { abn: true, title: 'Reduced kidney function', detail: 'eGFR ' + t.egfr + (t.egfr < 30 ? ', severely reduced' : ', CKD stage 3') } : { abn: false, normal: 'eGFR ' + t.egfr };
+      case 'liver': return t.liver ? { abn: true, title: 'Liver disease', detail: t.liver } : { abn: false, normal: 'Normal liver tests' };
+      case 'bmi': return t.bmi >= 30 ? { abn: true, title: 'Obesity', detail: 'BMI ' + t.bmi } : t.bmi < 18.5 ? { abn: true, title: 'Underweight, losing weight', detail: 'BMI ' + t.bmi } : { abn: false, normal: 'BMI ' + t.bmi };
+      case 'sleep': return t.sleep === 'hyper' ? { abn: true, title: 'Hypersomnia', detail: 'Sleeps long hours, still tired by day' } : t.sleep === 'insom' ? { abn: true, title: 'Insomnia', detail: 'Wakes in the small hours' } : { abn: false, normal: 'Sleep unchanged' };
+      case 'seizure': return t.seizure ? { abn: true, title: 'Seizure disorder', detail: t.seizure } : { abn: false, normal: 'No seizures' };
+      case 'pain': return t.pain ? { abn: true, title: 'Chronic pain', detail: t.pain } : null;
+      case 'psych': return t.psych ? { abn: true, title: 'Psychotic features', detail: t.psych } : null;
+      case 'si': return t.si ? { abn: true, title: 'Suicidal thoughts', detail: t.si } : null;
+      case 'meds': return t.meds ? { abn: true, title: 'Other medicines', detail: t.meds } : { abn: false, normal: 'No other medicines' };
     }
     return null;
   }
-
-  /* ================= drawing ================= */
-  // Every patient faces left, toward the wizard. Coordinates are in a 560 x 360
-  // box; the animal itself is drawn in the middle 360 x 300 of it so badges can
-  // ring it without covering it.
-  const SHADE = (hex, k) => {
-    const n = parseInt(hex.slice(1), 16);
-    const f = v => Math.max(0, Math.min(255, Math.round(v * k)));
-    return '#' + [f(n >> 16 & 255), f(n >> 8 & 255), f(n & 255)].map(v => v.toString(16).padStart(2, '0')).join('');
-  };
-  const QUAD = { trike: 1, stego: 1, anky: 1, bronto: 1 };
-
-  function eyeSVG(ex, ey, t, mood, lid) {
-    const jaund = !!t.liver;
-    const white = jaund ? '#f3dc6b' : '#fffdf5';
-    const big = t.sleep === 'insom';
-    const r = big ? 7.5 : 6.5;
-    let s = `<circle cx="${ex}" cy="${ey}" r="${r}" fill="${white}" stroke="#2b2b2b" stroke-width="1.2"/>`;
-    s += `<circle cx="${ex - 1.5}" cy="${ey + 0.5}" r="${big ? 3.4 : 3}" fill="#1d1d1d"/><circle cx="${ex - 2.4}" cy="${ey - 0.8}" r="1" fill="#fff"/>`;
-    if (t.sleep === 'hyper') s += `<path d="M${ex - r - 1},${ey} A${r + 1},${r + 1} 0 0 1 ${ex + r + 1},${ey} Z" fill="${lid}" stroke="#2b2b2b" stroke-width="1.2"/>`;
-    if (big) s += `<path d="M${ex - 7},${ey + 9} Q${ex},${ey + 13} ${ex + 7},${ey + 9}" stroke="#5b4a6b" stroke-width="2.2" fill="none" opacity=".75"/>`;
-    if (mood <= -1) s += `<path d="M${ex - 9},${ey - 13} L${ex + 6},${ey - 9}" stroke="#2b2b2b" stroke-width="2.4" stroke-linecap="round"/>`;
-    if (mood >= 1) s += `<path d="M${ex - 8},${ey - 12} Q${ex},${ey - 16} ${ex + 7},${ey - 12}" stroke="#2b2b2b" stroke-width="2" fill="none" stroke-linecap="round"/>`;
-    if (t.age >= 65) s += `<circle cx="${ex}" cy="${ey}" r="10" fill="none" stroke="#3a2e22" stroke-width="2"/><path d="M${ex + 10},${ey} l10,-3" stroke="#3a2e22" stroke-width="2"/>`;
-    return s;
-  }
-  function mouthSVG(x1, x2, y, mood) {
-    const c = y + mood * 3.2;
-    return `<path d="M${x1},${y} Q${(x1 + x2) / 2},${c} ${x2},${y}" stroke="#2b2b2b" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
-  }
-
-  // Returns { svg, eye:[x,y], head:[x,y], neck:[x,y], anchors:{...} }
-  function bodySVG(c, t, mood) {
-    const col = c.color, bel = c.belly, acc = c.accent, dark = SHADE(col, 0.78), outline = SHADE(col, 0.5);
-    const w = t.bmi >= 30 ? Math.min(1.3, 1.08 + (t.bmi - 30) * 0.03) : t.bmi < 18.5 ? 0.88 : 1;
-    const droop = -mood * 4; // degrees: sad heads hang
-    const st = `stroke="${outline}" stroke-width="2"`;
-    let back = '', body = '', head = '', front = '';
-    let eye, mouth, headPivot, A = {};
-    const b = c.body;
-    const bulge = (cx, cy, rx) => (t.preg ? `<ellipse cx="${cx}" cy="${cy + 10}" rx="${rx * 0.62}" ry="30" fill="${bel}" ${st}/>` : '');
-    if (QUAD[b]) {
-      const cy = b === 'anky' ? 208 : 198, rx = (b === 'bronto' ? 98 : 100) * w, ry = b === 'anky' ? 44 : 56;
-      const cx = 250;
-      const legs = b === 'anky' ? [[178, 240], [210, 240], [286, 240], [318, 240]] : [[176, 222], [206, 222], [286, 222], [316, 222]];
-      const lw = b === 'bronto' ? 30 : 26;
-      back += legs.filter((_, i) => i % 2 === 1).map(([x, y]) => `<rect x="${x - lw / 2}" y="${y}" width="${lw}" height="${292 - y}" rx="10" fill="${dark}" ${st}/>`).join('');
-      // tail
-      back += b === 'anky'
-        ? `<path d="M${cx + rx - 10},${cy - 6} Q${cx + rx + 50},${cy + 8} ${cx + rx + 78},${cy + 22} L${cx + rx + 74},${cy + 30} Q${cx + rx + 40},${cy + 22} ${cx + rx - 10},${cy + 22} Z" fill="${col}" ${st}/><ellipse cx="${cx + rx + 84}" cy="${cy + 26}" rx="18" ry="13" fill="${acc}" ${st}/>`
-        : `<path d="M${cx + rx - 14},${cy - 18} Q${cx + rx + 48},${cy - 10} ${cx + rx + 96},${cy + 30} Q${cx + rx + 40},${cy + 16} ${cx + rx - 14},${cy + 22} Z" fill="${col}" ${st}/>`;
-      if (b === 'stego') back += [0, 1, 2, 3].map(i => `<path d="M${cx + rx + 72 + i * 6},${cy + 18 + i * 3} l${10 + i * 2},-${18 - i * 2}" stroke="${acc}" stroke-width="5" stroke-linecap="round"/>`).join('');
-      if (b === 'stego') {
-        for (let i = 0; i < 7; i++) {
-          const px = cx - rx * 0.72 + i * (rx * 1.44 / 6), py = cy - ry * Math.sqrt(Math.max(0, 1 - Math.pow((px - cx) / rx, 2))) + 6;
-          const h = 26 + 14 * Math.sin(Math.PI * i / 6);
-          back += `<path d="M${px - 13},${py} L${px},${py - h} L${px + 13},${py} Z" fill="${acc}" ${st}/>`;
-        }
-      }
-      body += `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${col}" ${st}/>`;
-      body += `<ellipse cx="${cx}" cy="${cy + ry * 0.45}" rx="${rx * 0.78}" ry="${ry * 0.42}" fill="${bel}"/>`;
-      body += bulge(cx - 4, cy + ry * 0.3, rx);
-      if (t.bmi < 18.5) body += [0, 1, 2].map(i => `<path d="M${cx - 40 + i * 22},${cy - 18} q8,18 0,36" stroke="${outline}" stroke-width="1.6" fill="none" opacity=".55"/>`).join('');
-      if (b === 'anky') {
-        for (let i = 0; i < 9; i++) { const px = cx - rx * 0.8 + i * rx * 0.2; body += `<path d="M${px - 8},${cy - ry * 0.55 - Math.sin(Math.PI * i / 8) * 18} l8,-14 l8,14 Z" fill="${acc}" ${st}/>`; }
-        body += [0, 1, 2, 3].map(i => `<circle cx="${cx - 60 + i * 40}" cy="${cy - 10}" r="7" fill="${SHADE(acc, 1.25)}" opacity=".85"/>`).join('');
-      }
-      front += legs.filter((_, i) => i % 2 === 0).map(([x, y]) => `<rect x="${x - lw / 2}" y="${y}" width="${lw}" height="${292 - y}" rx="10" fill="${col}" ${st}/><path d="M${x - lw / 2 + 3},290 h${lw - 6}" stroke="${outline}" stroke-width="3"/>`).join('');
-      A = { chest: [cx - rx * 0.62, cy], belly: [cx, cy + ry * 0.55], back: [cx + 10, cy - ry], flank: [cx + rx * 0.5, cy + 6], legs: [legs[0][0], 268], tail: [cx + rx + 40, cy + 6] };
-      // neck + head
-      if (b === 'bronto') {
-        headPivot = [cx - rx * 0.7, cy - 22];
-        head += `<path d="M${cx - rx * 0.55},${cy - 30} Q${cx - rx - 20},${cy - 70} ${cx - rx - 48},${cy - 152} L${cx - rx - 20},${cy - 160} Q${cx - rx + 4},${cy - 76} ${cx - rx * 0.4},${cy + 4} Z" fill="${col}" ${st}/>`;
-        const hx = cx - rx - 52, hy = cy - 162;
-        head += `<ellipse cx="${hx}" cy="${hy}" rx="30" ry="18" fill="${col}" ${st}/>`;
-        eye = [hx - 4, hy - 5]; mouth = [hx - 26, hx - 8, hy + 8];
-        A.head = [hx, hy - 18]; A.neck = [cx - rx - 20, cy - 90];
-      } else if (b === 'trike') {
-        headPivot = [cx - rx * 0.82, cy - 10];
-        const hx = cx - rx - 26, hy = cy - 10;
-        head += `<ellipse cx="${hx + 26}" cy="${hy - 22}" rx="40" ry="52" fill="${acc}" ${st}/>`;
-        head += [0, 1, 2, 3, 4].map(i => `<circle cx="${hx + 26 + 36 * Math.cos(-Math.PI / 2 + (i - 2) * 0.55)}" cy="${hy - 22 + 48 * Math.sin(-Math.PI / 2 + (i - 2) * 0.55)}" r="5" fill="${SHADE(acc, 1.35)}"/>`).join('');
-        head += `<path d="M${hx + 30},${hy - 26} Q${hx - 10},${hy - 34} ${hx - 44},${hy + 6} Q${hx - 46},${hy + 18} ${hx - 30},${hy + 22} Q${hx + 6},${hy + 34} ${hx + 34},${hy + 16} Z" fill="${col}" ${st}/>`;
-        head += `<path d="M${hx - 4},${hy - 22} L${hx - 30},${hy - 70} L${hx + 8},${hy - 26} Z" fill="#f3ead2" ${st}/><path d="M${hx + 14},${hy - 24} L${hx - 4},${hy - 74} L${hx + 24},${hy - 26} Z" fill="#f3ead2" ${st}/>`;
-        head += `<path d="M${hx - 36},${hy - 2} L${hx - 50},${hy - 26} L${hx - 26},${hy - 8} Z" fill="#f3ead2" ${st}/>`;
-        eye = [hx - 4, hy - 8]; mouth = [hx - 36, hx - 10, hy + 18];
-        A.head = [hx - 10, hy - 56]; A.neck = [hx + 26, hy + 18];
-      } else if (b === 'stego') {
-        headPivot = [cx - rx * 0.86, cy + 6];
-        const hx = cx - rx - 30, hy = cy + 22;
-        head += `<path d="M${cx - rx * 0.7},${cy - 6} Q${cx - rx - 6},${cy + 2} ${hx + 10},${hy - 10} L${hx + 14},${hy + 10} Q${cx - rx},${cy + 26} ${cx - rx * 0.66},${cy + 30} Z" fill="${col}" ${st}/>`;
-        head += `<ellipse cx="${hx}" cy="${hy}" rx="26" ry="14" fill="${col}" ${st}/>`;
-        eye = [hx - 2, hy - 4]; mouth = [hx - 22, hx - 6, hy + 7];
-        A.head = [hx, hy - 16]; A.neck = [cx - rx, cy + 10];
-      } else { // anky
-        headPivot = [cx - rx * 0.86, cy + 4];
-        const hx = cx - rx - 22, hy = cy + 12;
-        head += `<path d="M${hx + 30},${hy - 16} Q${hx - 6},${hy - 26} ${hx - 26},${hy - 4} Q${hx - 28},${hy + 12} ${hx - 14},${hy + 16} L${hx + 34},${hy + 18} Z" fill="${col}" ${st}/>`;
-        head += `<path d="M${hx + 18},${hy - 18} l10,-12 l4,14 Z M${hx - 6},${hy - 20} l4,-12 l8,10 Z" fill="${acc}" ${st}/>`;
-        eye = [hx - 4, hy - 6]; mouth = [hx - 22, hx - 4, hy + 9];
-        A.head = [hx, hy - 24]; A.neck = [hx + 34, hy + 8];
-      }
-    } else {
-      // bipeds
-      const small = b === 'compy' ? 0.82 : 1;
-      const cx = 258, cy = 176, rx = 76 * w, ry = 46;
-      const tilt = (b === 'para' || b === 'maia' || b === 'iguano') ? -8 : -14;
-      // far leg + tail
-      back += `<path d="M${cx + 24},${cy + 22} Q${cx + 40},${cy + 70} ${cx + 30},${cy + 112} L${cx + 52},${cy + 114} Q${cx + 62},${cy + 70} ${cx + 52},${cy + 18} Z" fill="${dark}" ${st}/><path d="M${cx + 22},${cy + 112} h34 l-6,6 h-28 Z" fill="${dark}" ${st}/>`;
-      back += `<path d="M${cx + rx - 18},${cy - 22} Q${cx + rx + 60},${cy - 36} ${cx + rx + 118},${cy - 20} Q${cx + rx + 60},${cy - 4} ${cx + rx - 12},${cy + 26} Z" fill="${col}" ${st}/>`;
-      if (b === 'raptor' || b === 'compy') back += [0, 1, 2].map(i => `<path d="M${cx + rx + 96 + i * 6},${cy - 22 + i * 4} l20,-6" stroke="${acc}" stroke-width="4" stroke-linecap="round"/>`).join('');
-      if (b === 'spino') back += `<path d="M${cx - rx * 0.7},${cy - ry + 10} Q${cx - 10},${cy - ry - 120} ${cx + rx * 0.8},${cy - ry + 6} Z" fill="${acc}" ${st}/>` + [0, 1, 2, 3, 4].map(i => `<path d="M${cx - rx * 0.5 + i * rx * 0.3},${cy - ry + 8} L${cx - rx * 0.4 + i * rx * 0.26},${cy - ry - 70 + Math.abs(i - 2) * 22}" stroke="${SHADE(acc, 0.7)}" stroke-width="2"/>`).join('');
-      body += `<g transform="rotate(${tilt} ${cx} ${cy})"><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${col}" ${st}/><ellipse cx="${cx - 6}" cy="${cy + ry * 0.45}" rx="${rx * 0.72}" ry="${ry * 0.42}" fill="${bel}"/></g>`;
-      body += bulge(cx - 10, cy + 16, rx);
-      if (t.bmi < 18.5) body += [0, 1, 2].map(i => `<path d="M${cx - 34 + i * 20},${cy - 14} q8,16 0,30" stroke="${outline}" stroke-width="1.6" fill="none" opacity=".55"/>`).join('');
-      if (b === 'raptor' || b === 'compy') body += [0, 1, 2, 3].map(i => `<path d="M${cx - 30 + i * 16},${cy - ry + 4} l6,-12" stroke="${acc}" stroke-width="3" stroke-linecap="round"/>`).join('');
-      // near leg
-      front += `<ellipse cx="${cx + 6}" cy="${cy + 30}" rx="30" ry="40" fill="${col}" ${st}/>`;
-      front += `<path d="M${cx - 6},${cy + 56} Q${cx + 4},${cy + 86} ${cx - 8},${cy + 112} L${cx + 14},${cy + 114} Q${cx + 26},${cy + 84} ${cx + 18},${cy + 52} Z" fill="${col}" ${st}/><path d="M${cx - 22},${cy + 112} h40 l-6,6 h-32 Z" fill="${col}" ${st}/>`;
-      if (b === 'raptor') front += `<path d="M${cx - 18},${cy + 110} q-6,-12 4,-14" stroke="#efe6cf" stroke-width="3.2" fill="none" stroke-linecap="round"/>`;
-      // arm
-      const armLen = b === 'rex' ? 16 : b === 'galli' ? 22 : 30;
-      front += `<path d="M${cx - rx * 0.62},${cy + 10} q-${armLen * 0.4},${armLen * 0.5} -${armLen * 0.7},${armLen}" stroke="${outline}" stroke-width="${b === 'rex' ? 7 : 6}" stroke-linecap="round" fill="none"/>`;
-      if (b === 'iguano') front += `<path d="M${cx - rx * 0.62 - armLen * 0.7},${cy + 10 + armLen} l-4,-12 l7,4 Z" fill="#efe6cf" ${st}/>`;
-      if (b === 'raptor' || b === 'compy') front += `<path d="M${cx - rx * 0.62},${cy + 10} q-10,12 -20,22" stroke="${acc}" stroke-width="5" stroke-linecap="round" fill="none" opacity=".8"/>`;
-      A = { chest: [cx - rx * 0.6, cy - 4], belly: [cx - 4, cy + 30], back: [cx + 12, cy - ry], flank: [cx + rx * 0.4, cy + 6], legs: [cx, cy + 96], tail: [cx + rx + 60, cy - 18] };
-      // neck + head
-      const neckLong = b === 'galli' ? 1.6 : b === 'rex' ? 0.7 : 1;
-      const nx = cx - rx * 0.7, ny = cy - 16;
-      const hx = nx - 42 * neckLong - 20, hy = ny - 46 * neckLong;
-      headPivot = [nx, ny];
-      head += `<path d="M${nx + 10},${ny - 22} Q${nx - 20 * neckLong},${ny - 30 * neckLong} ${hx + 18},${hy - 6} L${hx + 24},${hy + 18} Q${nx - 8},${ny - 4} ${nx + 6},${ny + 22} Z" fill="${col}" ${st}/>`;
-      if (b === 'rex' || b === 'allo') {
-        const hw = b === 'rex' ? 1.15 : 0.95;
-        head += `<path d="M${hx + 36},${hy - 20} Q${hx - 10 * hw},${hy - 32} ${hx - 52 * hw},${hy - 6} L${hx - 52 * hw},${hy + 16} Q${hx - 10},${hy + 30} ${hx + 34},${hy + 22} Z" fill="${col}" ${st}/>`;
-        head += `<path d="M${hx - 50 * hw},${hy + 8} L${hx + 20},${hy + 10}" stroke="${outline}" stroke-width="2"/>` + [0, 1, 2, 3, 4].map(i => `<path d="M${hx - 44 * hw + i * 11},${hy + 9} l3,6 l3,-6" fill="#fffdf2" stroke="${outline}" stroke-width=".8"/>`).join('');
-        if (b === 'allo') head += `<path d="M${hx + 2},${hy - 22} l8,-14 l6,14 Z" fill="${acc}" ${st}/>`;
-        eye = [hx + 4, hy - 10]; mouth = [hx - 40 * hw, hx + 10, hy + 20];
-      } else if (b === 'para' || b === 'maia' || b === 'iguano') {
-        head += `<path d="M${hx + 30},${hy - 16} Q${hx},${hy - 26} ${hx - 30},${hy - 8} Q${hx - 46},${hy - 4} ${hx - 46},${hy + 6} Q${hx - 30},${hy + 14} ${hx},${hy + 16} L${hx + 30},${hy + 14} Z" fill="${col}" ${st}/>`;
-        if (b === 'para') head += `<path d="M${hx + 6},${hy - 18} Q${hx + 50},${hy - 60} ${hx + 98},${hy - 40} L${hx + 94},${hy - 30} Q${hx + 48},${hy - 46} ${hx + 18},${hy - 12} Z" fill="${acc}" ${st}/>`;
-        if (b === 'maia') head += `<path d="M${hx - 2},${hy - 20} q8,-12 16,-2" fill="${acc}" ${st}/>`;
-        eye = [hx + 6, hy - 6]; mouth = [hx - 40, hx - 18, hy + 10];
-      } else if (b === 'pachy') {
-        head += `<path d="M${hx + 30},${hy + 14} Q${hx + 40},${hy - 44} ${hx - 6},${hy - 40} Q${hx - 40},${hy - 34} ${hx - 38},${hy + 4} Q${hx - 30},${hy + 18} ${hx},${hy + 18} Z" fill="${col}" ${st}/>`;
-        head += `<path d="M${hx + 26},${hy - 18} Q${hx + 22},${hy - 44} ${hx - 6},${hy - 40} Q${hx - 26},${hy - 36} ${hx - 30},${hy - 20} Q${hx},${hy - 30} ${hx + 26},${hy - 18} Z" fill="${SHADE(col, 1.15)}"/>`;
-        head += [0, 1, 2, 3].map(i => `<circle cx="${hx - 32 + i * 6}" cy="${hy - 14 + i * 2}" r="3" fill="${acc}"/>`).join('');
-        eye = [hx - 4, hy - 8]; mouth = [hx - 32, hx - 10, hy + 10];
-      } else if (b === 'galli') {
-        head += `<ellipse cx="${hx}" cy="${hy}" rx="22" ry="13" fill="${col}" ${st}/><path d="M${hx - 18},${hy - 4} L${hx - 40},${hy + 4} L${hx - 18},${hy + 8} Z" fill="${acc}" ${st}/>`;
-        eye = [hx - 2, hy - 3]; mouth = [hx - 30, hx - 20, hy + 6];
-      } else { // raptor, compy, dilo, spino
-        const sn = b === 'spino' ? 1.35 : 1;
-        head += `<path d="M${hx + 30},${hy - 14} Q${hx - 6},${hy - 24} ${hx - 44 * sn},${hy - 2} Q${hx - 46 * sn},${hy + 8} ${hx - 36 * sn},${hy + 10} Q${hx},${hy + 18} ${hx + 30},${hy + 14} Z" fill="${col}" ${st}/>`;
-        if (b === 'dilo') head += `<path d="M${hx - 26},${hy - 12} Q${hx - 6},${hy - 50} ${hx + 22},${hy - 16} Z" fill="${acc}" ${st}/><path d="M${hx - 16},${hy - 14} Q${hx + 4},${hy - 44} ${hx + 26},${hy - 12}" fill="none" stroke="${SHADE(acc, 0.7)}" stroke-width="2"/>`;
-        eye = [hx + 6, hy - 6]; mouth = [hx - 34 * sn, hx - 4, hy + 10];
-      }
-      A.head = [hx, hy - 40]; A.neck = [nx - 18, ny - 20];
-      if (small !== 1) A._small = small;
-    }
-    // cues on the body
-    let cues = '';
-    if (t.liver) cues += `<ellipse cx="${A.belly[0]}" cy="${A.belly[1] - 4}" rx="34" ry="12" fill="#e8c94a" opacity=".38"/>`;
-    if (t.heart) cues += `<g transform="translate(${A.chest[0] + 8} ${A.chest[1] - 2}) rotate(-20)"><rect x="-11" y="-4" width="22" height="8" rx="3" fill="#f4e4c8" stroke="#a88" stroke-width="1"/><path d="M-3,-4 v8 M3,-4 v8" stroke="#c9a" stroke-width="1"/></g>`;
-    if (t.pain) cues += [[A.back[0] + 18, A.back[1] + 10], [A.flank[0], A.flank[1] + 14]].map(([x, y]) => `<path d="M${x - 10},${y} l5,-7 l5,7 l5,-7 l5,7" stroke="#d2452f" stroke-width="2.6" fill="none" stroke-linejoin="round"/>`).join('');
-    const tiltHead = `rotate(${droop} ${headPivot[0]} ${headPivot[1]})`;
-    let face = eyeSVG(eye[0], eye[1], t, mood, col) + mouthSVG(mouth[0], mouth[1], mouth[2], mood);
-    if (t.age < 18) face += `<path d="M${eye[0] - 18},${eye[1] - 14} Q${eye[0]},${eye[1] - 36} ${eye[0] + 22},${eye[1] - 16} Z" fill="#d2452f" stroke="#7a2418" stroke-width="1.5"/><path d="M${eye[0] + 18},${eye[1] - 17} l16,-2" stroke="#7a2418" stroke-width="4" stroke-linecap="round"/>`;
-    const svg = `<g class="dc-body">${back}${body}${cues}<g class="dc-head" transform="${tiltHead}">${head}${face}</g>${front}</g>`;
-    // rotate the head anchor with the droop so badges point at the face
-    const rot = (p) => { const a = droop * Math.PI / 180, dx = p[0] - headPivot[0], dy = p[1] - headPivot[1]; return [headPivot[0] + dx * Math.cos(a) - dy * Math.sin(a), headPivot[1] + dx * Math.sin(a) + dy * Math.cos(a)]; };
-    A.head = rot(A.head); const eyeR = rot(eye);
-    return { svg, anchors: A, eye: eyeR };
-  }
+  const condTitle = (k, t) => { const i = condInfo(k, t); return i ? (i.abn ? i.title : i.normal) : k; };
 
   const BADGE_ICON = {
+    htn: c => `<circle cx="0" cy="0" r="9" fill="#fff" stroke="${c}" stroke-width="2"/><path d="M0,0 L4,-5" stroke="${c}" stroke-width="2" stroke-linecap="round"/><path d="M-6,4 h12" stroke="${c}" stroke-width="1.4"/>`,
     age: c => `<path d="M-6,-9 h12 M-6,9 h12 M-5,-9 Q-5,-2 0,0 Q5,-2 5,-9 M-5,9 Q-5,2 0,0 Q5,2 5,9" stroke="${c}" stroke-width="2" fill="none"/><path d="M-3,6 h6 l-3,-4 Z" fill="${c}"/>`,
     sex: (c, t) => t.sex === 'F' ? `<circle cx="0" cy="-3" r="6" stroke="${c}" stroke-width="2.4" fill="none"/><path d="M0,3 v8 M-4,8 h8" stroke="${c}" stroke-width="2.4"/>` : `<circle cx="-2" cy="2" r="6" stroke="${c}" stroke-width="2.4" fill="none"/><path d="M2,-2 l7,-7 M4,-9 h5 v5" stroke="${c}" stroke-width="2.4" fill="none"/>`,
     preg: c => `<ellipse cx="0" cy="1" rx="8" ry="10.5" fill="#fff6dc" stroke="${c}" stroke-width="2"/><circle cx="-3" cy="-2" r="1.6" fill="${c}"/><circle cx="3" cy="3" r="1.3" fill="${c}"/><circle cx="-1" cy="6" r="1.1" fill="${c}"/>`,
@@ -25742,68 +25860,33 @@ const DINO = (function () {
     si: c => `<path d="M0,-11 L11,9 H-11 Z" fill="#fff0e8" stroke="${c}" stroke-width="2" stroke-linejoin="round"/><path d="M0,-3 v6" stroke="${c}" stroke-width="2.4" stroke-linecap="round"/><circle cx="0" cy="6.5" r="1.4" fill="${c}"/>`,
     meds: c => `<g transform="rotate(-35)"><rect x="-11" y="-5" width="22" height="10" rx="5" fill="#fff" stroke="${c}" stroke-width="1.8"/><path d="M0,-5 v10" stroke="${c}" stroke-width="1.6"/><rect x="0" y="-5" width="11" height="10" rx="5" fill="#f2a65a" opacity=".85"/></g>`
   };
-  const BADGE_COL = { age: '#5b4a3a', sex: '#5b4a3a', preg: '#b0703a', pp: '#5b7a3a', bmi: '#4a6a8a', qtc: '#c23b3b', heart: '#b8333a', egfr: '#8a3b3b', liver: '#8a5a1a', sleep: '#4a4a8a', seizure: '#a07a10', pain: '#c2452f', psych: '#4a4f6a', si: '#b8333a', meds: '#6a4a8a' };
-  const ANCHOR_OF = { age: 'head', sex: 'chest', preg: 'belly', pp: 'legs', bmi: 'belly', qtc: 'chest', heart: 'chest', egfr: 'flank', liver: 'belly', sleep: 'head', seizure: 'head', pain: 'back', psych: 'head', si: 'head', meds: 'flank' };
-  const SLOTS = [[46, 64], [46, 150], [46, 236], [46, 322], [514, 64], [514, 150], [514, 236], [514, 322], [190, 26], [300, 22], [410, 26]];
+  const BADGE_COL = { htn: '#b8333a', age: '#5b4a3a', sex: '#5b4a3a', preg: '#b0703a', pp: '#5b7a3a', bmi: '#4a6a8a', qtc: '#c23b3b', heart: '#b8333a', egfr: '#8a3b3b', liver: '#8a5a1a', sleep: '#4a4a8a', seizure: '#a07a10', pain: '#c2452f', psych: '#4a4f6a', si: '#b8333a', meds: '#6a4a8a' };
+  const ICON_KEY = { egfr: 'egfr', heart: 'heart', htn: 'htn' };
+  function iconSVG(k, t) {
+    const col = BADGE_COL[k] || '#4a4a4a';
+    const f = BADGE_ICON[ICON_KEY[k] || k];
+    return `<svg viewBox="-14 -14 28 28" aria-hidden="true">${f ? f(col, t) : ''}</svg>`;
+  }
 
+  /* ================= drawing ================= */
+  // The portraits come from DC_ART (above): one outlined silhouette per
+  // animal, with only the obvious cues drawn on (pregnancy, nest, weight,
+  // jaundice, age, sleep and mood). Everything else is on the patient card.
   function dinoSVG(c, opts) {
     opts = opts || {};
     const t = opts.traits || c.traits;
-    const mood = opts.mood || 0;
-    const OX = 70, OY = 20;
-    const B = bodySVG(c, t, mood);
-    let extra = '';
-    const [ex, ey] = B.eye;
-    if (t.sleep === 'hyper') extra += `<g class="dc-zzz"><text x="${ex - 20}" y="${ey - 30}" font-size="18" font-family="Georgia,serif" font-weight="700" fill="#4a4a8a">Z</text><text x="${ex - 34}" y="${ey - 46}" font-size="13" font-family="Georgia,serif" font-weight="700" fill="#4a4a8a">z</text></g>`;
-    if (t.sleep === 'insom') extra += `<path d="M${ex - 26},${ey - 50} A11,11 0 1 0 ${ex - 18},${ey - 32} A9,9 0 1 1 ${ex - 26},${ey - 50} Z" fill="#f2d36b" stroke="#8a7a2a" stroke-width="1.4"/>`;
-    if (t.psych) extra += `<g opacity=".9"><path d="M${ex - 6},${ey - 48} a10,10 0 0 1 6,-16 a12,12 0 0 1 22,-2 a10,10 0 0 1 10,16 Z" fill="#7d8296" stroke="#4a4f6a" stroke-width="1.5"/><path d="M${ex + 4},${ey - 46} l-3,8 M${ex + 14},${ey - 46} l-3,8" stroke="#5a6a9a" stroke-width="2"/></g>`;
-    if (mood <= -2 && !t.psych) { const cy0 = ey - (t.sleep ? 78 : 54); extra += `<g opacity=".85"><path d="M${ex - 10},${cy0} a9,9 0 0 1 5,-14 a11,11 0 0 1 20,-2 a9,9 0 0 1 9,14 Z" fill="#a9aec0"/>${[0, 1, 2].map(i => `<path d="M${ex - 4 + i * 9},${cy0 + 4} l-2,7" stroke="#6a8ab0" stroke-width="1.8" stroke-linecap="round"/>`).join('')}</g>`; }
-    if (mood >= 2) extra += [[ex - 30, ey - 40], [ex + 14, ey - 52], [ex - 50, ey - 10]].map(([x, y]) => `<path d="M${x},${y - 6} l2,4 l4,2 l-4,2 l-2,4 l-2,-4 l-4,-2 l4,-2 Z" fill="#ffcc4d"/>`).join('');
-    if (t.pp) extra += `<g transform="translate(${B.anchors.legs[0] - 40} 282)"><ellipse cx="0" cy="6" rx="26" ry="8" fill="#9a7a4a"/><path d="M-22,4 Q0,14 22,4" stroke="#6a4a2a" stroke-width="2" fill="none"/><ellipse cx="-6" cy="-4" rx="9" ry="11" fill="#fff6dc" stroke="#8a7a5a"/><ellipse cx="9" cy="-2" rx="8" ry="10" fill="${c.belly}" stroke="${c.accent}"/><circle cx="6" cy="-6" r="1.5" fill="#222"/></g>`;
-    // the animal is drawn 12% larger than its native coordinates, scaled about its feet
-    const K = 1.12, FX = 250, FY = 292;
-    const toSvg = p => [OX + FX + (p[0] - FX) * K, OY + FY + (p[1] - FY) * K];
-    let badges = '', leaders = '';
-    if (!opts.plain) {
-      const keys = TRAIT_ORDER.filter(k => { const i = traitInfo(k, t); return i && i.on; });
-      const used = new Set();
-      // keep badges off the animal's face
-      const hc = toSvg(B.anchors.head), ec = toSvg(B.eye);
-      SLOTS.forEach((sl, i) => { if (Math.hypot(sl[0] - hc[0], sl[1] - hc[1] - 30) < 62 || Math.hypot(sl[0] - ec[0], sl[1] - ec[1]) < 70) used.add(i); });
-      keys.forEach(k => {
-        const an = B.anchors[ANCHOR_OF[k]] || B.anchors.chest;
-        const [ax, ay] = toSvg(an);
-        let bi = -1, bd = 1e9;
-        SLOTS.forEach((s, i) => { if (used.has(i)) return; const dd = (s[0] - ax) * (s[0] - ax) + (s[1] - ay) * (s[1] - ay); if (dd < bd) { bd = dd; bi = i; } });
-        used.add(bi);
-        const [sx, sy] = SLOTS[bi];
-        const info = traitInfo(k, t);
-        const col = BADGE_COL[k] || '#444';
-        const on = opts.flagged && opts.flagged.has(k);
-        leaders += `<path d="M${sx},${sy} L${ax},${ay}" stroke="${col}" stroke-width="1.4" stroke-dasharray="3 4" opacity=".55"/><circle cx="${ax}" cy="${ay}" r="3" fill="${col}" opacity=".7"/>`;
-        const lw = Math.max(44, info.badge.length * 7 + 14);
-        const lx = Math.max(4 - sx, Math.min(556 - sx - lw, -lw / 2));
-        badges += `<g class="dc-mk${on ? ' on' : ''}" data-trait="${k}" tabindex="0" role="button" aria-pressed="${on}" aria-label="${esc(info.title + '. ' + info.detail)}" transform="translate(${sx} ${sy})">` +
-          `<circle r="21" fill="#fffaf0" stroke="${col}" stroke-width="2.5"/>${BADGE_ICON[k] ? BADGE_ICON[k](col, t) : ''}` +
-          `<rect x="${lx}" y="24" width="${lw}" height="17" rx="8.5" fill="#fffaf0" stroke="${col}" stroke-width="1.2"/><text x="${lx + lw / 2}" y="36.5" text-anchor="middle" font-size="11" font-weight="700" fill="${col}">${esc(info.badge)}</text>` +
-          `<g class="dc-check"><circle cx="15" cy="-15" r="8" fill="#2f8a4a" stroke="#fff" stroke-width="1.5"/><path d="M11,-15 l3,3 l5,-6" stroke="#fff" stroke-width="2" fill="none"/></g></g>`;
-      });
-    }
-    const vb = opts.plain ? '90 0 470 335' : '0 0 560 380';
-    return `<svg viewBox="${vb}" class="dc-svg" role="img" aria-label="${esc(c.name + ' the ' + c.species)}">` +
-      `<ellipse cx="${OX + 250}" cy="${OY + 296}" rx="205" ry="15" fill="rgba(0,0,0,.22)"/>` +
-      leaders + `<g transform="translate(${OX} ${OY}) translate(${FX} ${FY}) scale(${K}) translate(${-FX} ${-FY})">${B.svg}${extra}</g>` + badges + `</svg>`;
+    const A = DC_ART.art(c, t, opts.mood || 0);
+    return `<svg viewBox="0 0 460 310" class="dc-svg" role="img" aria-label="${esc(c.name + ' the ' + c.species)}">${A.svg}</svg>`;
   }
-
   const moodFor = phq => phq >= 20 ? -2 : phq >= 15 ? -2 : phq >= 10 ? -1 : phq >= 5 ? 0 : 2;
 
   /* ================= state ================= */
   const view = $('dinoView');
   const menuEl = $('dcMenu'), playEl = $('dcPlay'), endEl = $('dcEnd');
-  const headEl = $('dcHead'), dinoEl = $('dcDino'), bubbleEl = $('dcBubble'), chartEl = $('dcChart'), considerEl = $('dcConsider');
-  const panelEl = $('dcPanel'), tipEl = $('dcTip'), portalEl = $('dcPortal'), wizEl = $('dcWizard'), menuLink = $('dcMenuLink');
+  const headEl = $('dcHead'), dinoEl = $('dcDino'), bubbleEl = $('dcBubble'), cardEl = $('dcCard');
+  const panelEl = $('dcPanel'), portalEl = $('dcPortal'), wizEl = $('dcWizard'), menuLink = $('dcMenuLink');
   let run = null;   // { mode, queue, ci, score, max, tally, log }
-  let cur = null;   // { c, di, plan, flagged, pick, result, phase }
+  let cur = null;   // { c, di, plan, pick, result, phase }
   let token = 0;
   const POINTS = { best: 100, good: 50, wrong: 0 };
 
@@ -25812,7 +25895,6 @@ const DINO = (function () {
     playEl.hidden = which !== 'play';
     endEl.hidden = which !== 'end';
     menuLink.hidden = which === 'menu';
-    hideTip();
     window.scrollTo(0, 0);
   }
 
@@ -25845,7 +25927,7 @@ const DINO = (function () {
 
   function startCase() {
     const c = DC_CASES.find(x => x.id === run.queue[run.ci]);
-    cur = { c, di: 0, plan: (c.start || []).slice(), flagged: new Set(), pick: null, result: null, phase: 'decide', caseLog: [], caseScore: 0, phqNow: c.phq };
+    cur = { c, di: 0, plan: (c.start || []).slice(), pick: null, result: null, phase: 'decide', caseLog: [], caseScore: 0, phqNow: c.phq };
     wizEl.innerHTML = (typeof WIZ !== 'undefined' && WIZ.art) ? WIZ.art(0) : '';
     show('play');
     renderAll(true);
@@ -25860,20 +25942,9 @@ const DINO = (function () {
       `<div class="dc-h-score">${run.score} pts</div>`;
   }
   function renderDino(anim) {
-    const d = decision();
-    const t = traitsAt(cur.c, d);
-    const phq = cur.phqNow;
-    dinoEl.innerHTML = dinoSVG(cur.c, { traits: t, mood: moodFor(phq), flagged: cur.flagged });
+    const t = traitsAt(cur.c, decision());
+    dinoEl.innerHTML = dinoSVG(cur.c, { traits: t, mood: moodFor(cur.phqNow) });
     dinoEl.className = 'dc-dino' + (anim ? ' ' + anim : '');
-    dinoEl.querySelectorAll('.dc-mk').forEach(g => {
-      const k = g.getAttribute('data-trait');
-      g.addEventListener('mouseenter', () => showTip(g, k));
-      g.addEventListener('mouseleave', hideTip);
-      g.addEventListener('focus', () => showTip(g, k));
-      g.addEventListener('blur', hideTip);
-      g.addEventListener('click', e => { e.stopPropagation(); toggleFlag(k); showTip(dinoEl.querySelector(`.dc-mk[data-trait="${k}"]`), k); });
-      g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleFlag(k); } });
-    });
   }
   function renderBubble() {
     const d = decision();
@@ -25883,65 +25954,32 @@ const DINO = (function () {
     bubbleEl.innerHTML = `<div class="dc-bub-t">${esc(txt)}</div>`;
     bubbleEl.className = 'dc-bubble' + (d.kind === 'start' || d.intro ? ' speech' : ' note');
   }
-  function renderChart() {
+  function renderCard() {
     const d = decision();
     const t = traitsAt(cur.c, d);
     const c = cur.c;
-    let h = `<h3>Chart</h3><div class="dc-phq">${d.kind === 'start' || d.intro ? `<span>PHQ-9</span><b>${c.phq}</b>` : phqLine(d)}</div>`;
-    h += '<ul class="dc-rows">';
-    TRAIT_ORDER.forEach(k => {
-      const i = traitInfo(k, t);
-      if (!i) return;
-      const on = cur.flagged.has(k);
-      h += `<li class="${i.flag ? 'abn' : ''}"><button type="button" class="dc-row${on ? ' on' : ''}" data-k="${k}" aria-pressed="${on}"><span class="dc-row-t">${esc(i.title)}</span><span class="dc-row-d">${esc(i.detail)}</span><span class="dc-row-add">${on ? '✓' : '+'}</span></button></li>`;
-    });
-    h += '</ul>';
+    const who = t.age + '-year-old ' + (t.sex === 'F' ? 'female' : 'male') + ' ' + c.species;
+    let h = `<div class="dc-pc-head"><div class="dc-pc-name"><b>${esc(c.name)}</b><span>${esc(who)}</span></div>` +
+      `<div class="dc-phq">${d.kind === 'start' || d.intro ? `<span>PHQ-9</span><b>${c.phq}</b>` : phqLine(d)}</div></div>`;
+    const abn = [], normal = [];
+    CARD_ORDER.forEach(k => { const i = condInfo(k, t); if (!i) return; (i.abn ? abn : normal).push([k, i]); });
+    if (abn.length) {
+      h += '<h4>Conditions</h4><ul class="dc-conds">' + abn.map(([k, i]) =>
+        `<li><span class="dc-ic" style="--ic:${BADGE_COL[k] || '#4a4a4a'}">${iconSVG(k, t)}</span><span class="dc-ct"><b>${esc(i.title)}</b><small>${esc(i.detail)}</small></span></li>`).join('') + '</ul>';
+    }
+    if (normal.length) h += `<h4>Checked and normal</h4><p class="dc-normal">${normal.map(([, i]) => esc(i.normal)).join(' \u00b7 ')}</p>`;
     if (c.hx && c.hx.length) h += `<h4>History</h4><ul class="dc-hx">${c.hx.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
     if (cur.plan.length) h += `<h4>Current plan</h4><p class="dc-plan">${esc(planText(cur.plan))}</p>`;
-    chartEl.innerHTML = h;
-    chartEl.querySelectorAll('.dc-row').forEach(b => { b.onclick = () => toggleFlag(b.getAttribute('data-k')); });
+    cardEl.innerHTML = h;
   }
   function phqLine(d) {
     const r = readPhq(cur.c.phq, d.phq, d);
-    const arrow = d.phq < cur.c.phq ? '↓' : d.phq > cur.c.phq ? '↑' : '→';
-    return `<span>PHQ-9 at week ${d.weeks}</span><b>${d.phq}</b><em>baseline ${cur.c.phq} ${arrow} ${r.pct >= 0 ? '−' + r.pct : '+' + (-r.pct)}%</em>`;
+    const arrow = d.phq < cur.c.phq ? '\u2193' : d.phq > cur.c.phq ? '\u2191' : '\u2192';
+    return `<span>PHQ-9, week ${d.weeks}</span><b>${d.phq}</b><em>from ${cur.c.phq} ${arrow} ${r.pct >= 0 ? '\u2212' + r.pct : '+' + (-r.pct)}%</em>`;
   }
-  function renderConsider() {
-    const d = decision();
-    const t = traitsAt(cur.c, d);
-    const items = [...cur.flagged];
-    let h = '<h3>Considerations</h3>';
-    if (!items.length) h += '<p class="dc-empty">Hover the badges on the patient (or tap a chart row) and add what should shape the choice.</p>';
-    else h += '<ul class="dc-cons">' + items.map(k => { const i = traitInfo(k, t) || { title: k }; return `<li><span>${esc(i.title)}${i.detail ? ': ' + esc(i.detail) : ''}</span><button type="button" data-k="${k}" aria-label="Remove ${esc(i.title)}">×</button></li>`; }).join('') + '</ul>';
-    considerEl.innerHTML = h;
-    considerEl.querySelectorAll('button[data-k]').forEach(b => { b.onclick = () => toggleFlag(b.getAttribute('data-k')); });
-  }
-  function toggleFlag(k) {
-    if (cur.flagged.has(k)) cur.flagged.delete(k); else cur.flagged.add(k);
-    const g = dinoEl.querySelector(`.dc-mk[data-trait="${k}"]`);
-    if (g) { g.classList.toggle('on', cur.flagged.has(k)); g.setAttribute('aria-pressed', cur.flagged.has(k)); }
-    renderChart(); renderConsider();
-    if (cur.phase === 'feedback') renderFeedback();
-  }
-  function showTip(g, k) {
-    if (!g) return;
-    const t = traitsAt(cur.c, decision());
-    const i = traitInfo(k, t);
-    if (!i) return;
-    const on = cur.flagged.has(k);
-    tipEl.innerHTML = `<b>${esc(i.title)}</b>${i.detail ? `<span>${esc(i.detail)}</span>` : ''}<em>${on ? 'In your considerations. Click to remove.' : 'Click to add to your considerations.'}</em>`;
-    tipEl.hidden = false;
-    const r = g.getBoundingClientRect(), vr = view.getBoundingClientRect();
-    const tw = tipEl.offsetWidth;
-    let x = r.left - vr.left + r.width / 2 - tw / 2;
-    x = Math.max(4, Math.min(view.clientWidth - tw - 4, x));
-    tipEl.style.left = x + 'px';
-    tipEl.style.top = (r.bottom - vr.top + 8) + 'px';
-  }
-  function hideTip() { tipEl.hidden = true; }
 
   function renderAll(fresh) {
-    renderHead(); renderBubble(); renderDino(fresh ? 'dc-in' : ''); renderChart(); renderConsider();
+    renderHead(); renderBubble(); renderDino(fresh ? 'dc-in' : ''); renderCard();
     cur.phase = 'decide'; cur.pick = null; cur.result = null;
     renderDecide();
   }
@@ -26060,11 +26098,7 @@ const DINO = (function () {
     h += `<div class="dc-best-box"><h4>${res.g === 'best' ? 'Why it is the best fit' : 'The wizard’s best pick: ' + esc(d.best)}</h4><p>${esc(d.why)}</p></div>`;
     const kt = d.keyTraits || [];
     if (kt.length) {
-      h += '<div class="dc-keyt"><span>Traits that drove this answer:</span>' + kt.map(k => {
-        const i = traitInfo(k, t); if (!i) return '';
-        const got = cur.flagged.has(k);
-        return `<em class="${got ? 'got' : ''}">${got ? '✓ ' : ''}${esc(i.title)}</em>`;
-      }).join('') + `<small>${kt.filter(k => cur.flagged.has(k)).length} of ${kt.length} on your list (not scored)</small></div>`;
+      h += '<div class="dc-keyt"><span>What drove this answer:</span>' + kt.map(k => `<em>${esc(condTitle(k, t))}</em>`).join('') + '</div>';
     }
     const plan = cur.newPlan;
     const last = cur.di === cur.c.decisions.length - 1;
@@ -26080,7 +26114,6 @@ const DINO = (function () {
     const my = ++token;
     cur.plan = cur.newPlan;
     const nx = cur.c.decisions[cur.di + 1];
-    hideTip();
     let done = false;
     const finish = () => {
       if (done || my !== token) return;
@@ -26147,8 +26180,6 @@ const DINO = (function () {
   $('dcStartCase').onclick = () => startRun('single');
   $('dcStartDay').onclick = () => startRun('day');
   menuLink.onclick = () => { token++; renderMenu(); show('menu'); };
-  view.addEventListener('click', e => { if (!e.target.closest || !e.target.closest('.dc-mk')) hideTip(); });
-  document.addEventListener('keydown', e => { if (!view.hidden && e.key === 'Escape') hideTip(); });
 
   return {
     open() {
@@ -26160,7 +26191,6 @@ const DINO = (function () {
       if (view.hidden) return;
       token++;
       view.hidden = true;
-      hideTip();
       document.documentElement.classList.remove('dino-active');
     },
     // exposed for testing and the fact-check export
