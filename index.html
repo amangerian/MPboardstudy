@@ -4151,6 +4151,264 @@
   .kq-pwin { margin-top: 10px; border-radius: 14px; padding: 12px 14px; text-align: center; background: linear-gradient(160deg, #fff3c4, #f2c230); color: #5a3a00; font: 900 20px/1.25 Georgia, serif; }
   .kq-pwin small { display: block; font: 700 13px Arial, sans-serif; margin-top: 4px; }
   textarea.type-input { resize: none; overflow: hidden; line-height: 1.3; min-height: 56px; display: block; }
+
+  /* ============================================================
+   * DINO CLINIC — a jungle clinic at the wizard's tower. Everything
+   * is scoped to #dinoView or the .dino hub card.
+   * ============================================================ */
+  :root {
+    --dc-night: #0e2419;
+    --dc-jungle: #1c4630;
+    --dc-fern: #3f7d4f;
+    --dc-leaf: #8fc57a;
+    --dc-amber: #f0a73a;
+    --dc-gold: #ffcc4d;
+    --dc-lava: #d4553a;
+    --dc-paper: #fbf5e6;
+    --dc-paper-2: #f2e8cf;
+    --dc-ink: #1f2a22;
+    --dc-ink-2: #4a5a4e;
+    --dc-best: #2f8a4a;
+    --dc-good: #b07a12;
+    --dc-wrong: #c23b3b;
+  }
+  .game-card.dino {
+    background:
+      radial-gradient(ellipse 70% 40% at 82% 100%, rgba(212,85,58,.45), transparent 70%),
+      linear-gradient(170deg, #2a5a3c 0%, #1c4630 55%, #0e2419 100%);
+    border-color: #4f8a5c;
+  }
+  .game-card.dino:hover { border-color: var(--dc-amber); }
+  .game-card.dino .kind { color: var(--dc-leaf); }
+  .game-card.dino h2 { color: var(--dc-amber); text-shadow: 0 2px 0 #0b1d14; font-style: normal; }
+  .game-card.dino p { color: #e6f0dc; }
+  .game-card.dino .tag { background: rgba(14,36,25,.6); border-color: #4f8a5c; color: #cfe3c4; }
+  .game-card.dino:hover .play-cue { color: var(--dc-amber); }
+
+  html.dino-active, html.dino-active body {
+    background-color: var(--dc-night);
+    background-image: radial-gradient(ellipse at 50% 0%, #24563a 0%, var(--dc-night) 70%);
+    background-attachment: fixed;
+  }
+  #dinoView { position: relative; color: #eef5e8; max-width: 1240px; }
+  #dinoView [hidden] { display: none !important; }
+  #dinoView .back-link { color: #b9d4b0; border-color: #3f7d4f; background: transparent; cursor: pointer; font-family: inherit; }
+  #dinoView .back-link:hover { color: var(--dc-amber); border-color: var(--dc-amber); }
+  #dinoView .titlebar h1 { color: var(--dc-amber); font-style: normal; text-shadow: 0 3px 0 #0b1d14, 0 0 24px rgba(240,167,58,.35); }
+  #dinoView .titlebar p { color: #b9d4b0; }
+  #dinoView footer.hint { color: #8fb08a; text-align: center; font-size: 12px; margin-top: 26px; line-height: 1.6; }
+  .dc-topbar { display: flex; gap: 10px; padding: 4px 0 0; }
+
+  /* ---------- menu ---------- */
+  .dc-how { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 22px 0 18px; }
+  .dc-how div { background: rgba(14,36,25,.55); border: 1px solid #3f7d4f; border-radius: 12px; padding: 14px 16px; }
+  .dc-how b { display: block; color: var(--dc-amber); font-size: 14px; margin-bottom: 4px; }
+  .dc-how span { color: #d6e6cf; font-size: 13px; line-height: 1.5; }
+  .dc-start { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin: 8px 0 6px; }
+  .dc-big { font: 700 17px/1 Georgia, serif; padding: 16px 26px; border-radius: 14px; cursor: pointer; border: 2px solid var(--dc-amber); background: var(--dc-amber); color: #2a1a06; box-shadow: 0 5px 0 #8a5a10; transition: transform .1s ease; }
+  .dc-big:hover { transform: translateY(-2px); }
+  .dc-big.alt { background: transparent; color: var(--dc-amber); box-shadow: 0 5px 0 rgba(0,0,0,.3); }
+  .dc-big small { display: block; font: 400 12px/1.3 Arial, sans-serif; margin-top: 6px; opacity: .85; }
+  .dc-best { text-align: center; color: #b9d4b0; font-size: 13px; margin: 14px 0 4px; }
+  #dinoView h3.dc-roster-h { color: #d6e6cf; font: 700 13px/1 Arial, sans-serif; letter-spacing: 2px; text-transform: uppercase; text-align: center; margin: 26px 0 12px; }
+  .dc-roster { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .dc-pt { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 8px 10px; border-radius: 12px; border: 1px solid #3f7d4f; background: linear-gradient(180deg, #2a5a3c, #163a27); color: #eef5e8; cursor: pointer; font-family: inherit; transition: border-color .15s, transform .1s; }
+  .dc-pt:hover, .dc-pt:focus-visible { border-color: var(--dc-amber); transform: translateY(-2px); outline: none; }
+  .dc-pt-art { display: block; width: 100%; height: 86px; }
+  .dc-pt-art svg { width: 100%; height: 100%; }
+  .dc-pt-name { font: 700 15px/1.2 Georgia, serif; color: var(--dc-amber); }
+  .dc-pt-sp { font-size: 11.5px; color: #b9d4b0; font-style: italic; }
+  .dc-pt-done { position: absolute; top: 6px; right: 8px; font-size: 10.5px; color: #2a1a06; background: var(--dc-leaf); border-radius: 10px; padding: 2px 7px; font-weight: 700; }
+
+  /* ---------- play ---------- */
+  .dc-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; margin: 10px 0 10px; }
+  .dc-h-who { font: 400 22px/1.2 Georgia, serif; color: #eef5e8; }
+  .dc-h-who b { color: var(--dc-amber); }
+  .dc-h-mid { color: #b9d4b0; font-size: 13px; flex: 1; }
+  .dc-h-score { font: 700 20px/1 Georgia, serif; color: var(--dc-gold); background: rgba(14,36,25,.6); border: 1px solid #4f8a5c; border-radius: 20px; padding: 6px 14px; }
+  .dc-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 14px; align-items: start; }
+  .dc-stage { position: relative; display: grid; grid-template-columns: 28% 72%; min-height: 400px; border-radius: 16px; overflow: hidden; border: 2px solid #3f7d4f; background: #9fd3c7; }
+  .dc-bg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+  .dc-left { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: space-between; padding: 12px 0 10px 12px; }
+  .dc-bubble { position: relative; background: var(--dc-paper); color: var(--dc-ink); border-radius: 14px; padding: 11px 13px; font-size: 13.5px; line-height: 1.5; box-shadow: 0 4px 0 rgba(0,0,0,.18); border: 2px solid #2b3a2e; }
+  .dc-bubble.speech::after { content: ''; position: absolute; right: -14px; top: 26px; border: 8px solid transparent; border-left: 14px solid #2b3a2e; }
+  .dc-bubble.note { background: #eef3fb; border-color: #3a4d6a; font-style: italic; }
+  .dc-bubble.note::before { content: 'Wizard\2019s notes'; display: block; font: 700 10.5px/1 Arial, sans-serif; letter-spacing: 1.5px; text-transform: uppercase; color: #3a4d6a; margin-bottom: 6px; font-style: normal; }
+  .dc-wizard { width: 64%; max-width: 120px; align-self: flex-start; margin-left: 6px; }
+  .dc-wizard svg { width: 100%; height: auto; display: block; }
+  .dc-dino { position: relative; z-index: 1; display: flex; align-items: flex-end; }
+  .dc-dino svg.dc-svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .dc-mk { cursor: pointer; }
+  .dc-mk > circle:first-child { transition: stroke-width .12s; }
+  .dc-mk:hover > circle:first-child { stroke-width: 4.5; }
+  .dc-mk:focus { outline: none; }
+  .dc-mk:focus-visible > circle:first-child { stroke: var(--dc-gold); stroke-width: 5; }
+  .dc-mk .dc-check { display: none; }
+  .dc-mk.on .dc-check { display: inline; }
+  .dc-mk.on > circle:first-child { fill: #e8f6e2; }
+  .dc-zzz { animation: dcFloat 2.6s ease-in-out infinite; }
+  @keyframes dcFloat { 0%,100% { transform: translateY(0); opacity: 1; } 50% { transform: translateY(-6px); opacity: .6; } }
+  .dc-dino.dc-in .dc-body { animation: dcWalkIn .9s ease-out; }
+  @keyframes dcWalkIn { from { transform: translateX(160px); opacity: 0; } to { transform: none; opacity: 1; } }
+  .dc-dino.dc-warp svg { animation: dcWarp 1.5s ease-in forwards; transform-origin: 50% 60%; }
+  @keyframes dcWarp { 0% { transform: none; opacity: 1; } 100% { transform: scale(.04) rotate(540deg); opacity: 0; } }
+  .dc-dino.dc-back svg { animation: dcBack .8s ease-out; transform-origin: 50% 60%; }
+  @keyframes dcBack { 0% { transform: scale(.1) rotate(-200deg); opacity: 0; } 70% { transform: scale(1.04); opacity: 1; } 100% { transform: none; } }
+  .dc-portal { position: absolute; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center; cursor: pointer; background: radial-gradient(circle at 60% 55%, rgba(20,10,50,.15), rgba(10,6,30,.75) 70%); animation: dcFade .35s ease-out; }
+  @keyframes dcFade { from { opacity: 0; } }
+  .dc-swirl { position: absolute; left: 60%; top: 55%; width: 280px; height: 280px; margin: -140px 0 0 -140px; border-radius: 50%;
+    background: conic-gradient(from 0deg, #7a4dff, #4dd2ff, #f0a73a, #ff4d9a, #7a4dff);
+    -webkit-mask: radial-gradient(circle, transparent 18%, #000 20%, #000 46%, transparent 48%, transparent 54%, #000 56%, #000 64%, transparent 70%);
+            mask: radial-gradient(circle, transparent 18%, #000 20%, #000 46%, transparent 48%, transparent 54%, #000 56%, #000 64%, transparent 70%);
+    animation: dcSpin 1.1s linear infinite; filter: drop-shadow(0 0 18px rgba(122,77,255,.8)); }
+  @keyframes dcSpin { to { transform: rotate(360deg); } }
+  .dc-when { position: relative; font: 700 30px/1.1 Georgia, serif; color: #fff; text-shadow: 0 2px 0 #1a0f3a, 0 0 18px rgba(122,77,255,.9); text-align: center; }
+  .dc-when b { font-size: 56px; color: var(--dc-gold); display: block; }
+
+  /* side cards */
+  .dc-side { display: flex; flex-direction: column; gap: 12px; }
+  .dc-card { background: var(--dc-paper); color: var(--dc-ink); border-radius: 14px; padding: 12px 14px; border: 2px solid #2b3a2e; }
+  .dc-card h3 { margin: 0 0 8px; font: 700 12px/1 Arial, sans-serif; letter-spacing: 2px; text-transform: uppercase; color: #3f5a46; }
+  .dc-card h4 { margin: 12px 0 4px; font: 700 11px/1 Arial, sans-serif; letter-spacing: 1.5px; text-transform: uppercase; color: #6a7a6e; }
+  .dc-phq { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; background: var(--dc-paper-2); border-radius: 10px; padding: 8px 10px; margin-bottom: 8px; }
+  .dc-phq span { font-size: 12px; color: var(--dc-ink-2); }
+  .dc-phq b { font: 700 26px/1 Georgia, serif; color: var(--dc-ink); }
+  .dc-phq em { font-size: 12.5px; color: #3f5a46; font-style: normal; font-weight: 700; }
+  .dc-rows { list-style: none; margin: 0; padding: 0; }
+  .dc-rows li { border-top: 1px solid #e4d9bd; }
+  .dc-row { display: grid; grid-template-columns: 1fr 22px; gap: 0 6px; width: 100%; text-align: left; background: none; border: 0; padding: 5px 2px; cursor: pointer; font-family: inherit; color: inherit; }
+  .dc-row:hover { background: #f6eed8; }
+  .dc-row-t { font-size: 12.5px; font-weight: 700; color: #6a7a6e; }
+  .dc-rows li.abn .dc-row-t { color: #8a2f1f; }
+  .dc-row-d { grid-column: 1; font-size: 12px; color: var(--dc-ink-2); line-height: 1.35; }
+  .dc-row-add { grid-column: 2; grid-row: 1 / span 2; align-self: center; text-align: center; font-weight: 700; color: #3f7d4f; border: 1px solid #b9cdb0; border-radius: 50%; width: 20px; height: 20px; line-height: 18px; font-size: 13px; }
+  .dc-row.on .dc-row-add { background: var(--dc-best); color: #fff; border-color: var(--dc-best); }
+  .dc-hx { margin: 0; padding-left: 18px; font-size: 12.5px; line-height: 1.45; color: var(--dc-ink-2); }
+  .dc-plan { margin: 0; font-size: 13px; font-weight: 700; color: #2f5874; }
+  .dc-empty { margin: 0; font-size: 12.5px; color: #6a7a6e; line-height: 1.45; }
+  .dc-cons { list-style: none; margin: 0; padding: 0; }
+  .dc-cons li { display: flex; gap: 8px; align-items: flex-start; justify-content: space-between; font-size: 12.5px; line-height: 1.4; padding: 5px 0; border-top: 1px solid #e4d9bd; }
+  .dc-cons button { flex: none; background: none; border: 1px solid #c9b88f; border-radius: 50%; width: 20px; height: 20px; line-height: 16px; cursor: pointer; color: #8a2f1f; padding: 0; }
+
+  /* decision panel */
+  .dc-panel { margin-top: 14px; background: var(--dc-paper); color: var(--dc-ink); border-radius: 16px; padding: 16px 18px 18px; border: 2px solid #2b3a2e; box-shadow: 0 6px 0 rgba(0,0,0,.25); }
+  .dc-q { font: 700 20px/1.25 Georgia, serif; color: var(--dc-ink); }
+  .dc-q small { font: 400 12px/1 Arial, sans-serif; color: var(--dc-ink-2); }
+  .dc-wait { text-align: center; padding: 18px 0; color: #4a3a8a; }
+  .dc-sub { margin: 4px 0 0; font-size: 13px; color: var(--dc-ink-2); }
+  .dc-acts { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+  .dc-act, .dc-tab, .dc-cls, .dc-item, .dc-chip { font-family: inherit; cursor: pointer; border-radius: 10px; border: 2px solid #b9cdb0; background: #fff; color: var(--dc-ink); transition: border-color .12s, background .12s; }
+  .dc-act { font-size: 14px; font-weight: 700; padding: 9px 14px; }
+  .dc-act:hover:not(:disabled), .dc-cls:hover, .dc-item:hover, .dc-chip:hover { border-color: var(--dc-fern); }
+  .dc-act.sel, .dc-cls.sel, .dc-item.sel, .dc-chip.sel { border-color: var(--dc-fern); background: #e6f3df; }
+  .dc-act:disabled { opacity: .4; cursor: not-allowed; }
+  .dc-which { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0 2px; font-size: 13px; color: var(--dc-ink-2); }
+  .dc-chip { font-size: 13px; padding: 6px 12px; }
+  .dc-tabs { display: flex; gap: 6px; margin: 14px 0 0; border-bottom: 2px solid #d9cba6; }
+  .dc-tab { border-radius: 10px 10px 0 0; border-bottom: 0; font-size: 14px; font-weight: 700; padding: 8px 18px; margin-bottom: -2px; background: var(--dc-paper-2); }
+  .dc-tab.sel { background: #fff; border-color: #d9cba6; border-bottom: 2px solid #fff; color: var(--dc-fern); }
+  .dc-classes { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 0 0; }
+  .dc-cls { font-size: 13.5px; padding: 8px 12px; background: #fdfaf2; }
+  .dc-items { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px; margin-top: 10px; background: #f1f7ec; border-radius: 12px; border: 1px dashed #9cc08f; }
+  .dc-item { font-size: 14px; font-weight: 700; padding: 9px 14px; }
+  .dc-rx { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 16px; padding-top: 12px; border-top: 2px dashed #d9cba6; }
+  .dc-rx-l { font: 700 11px/1 Arial, sans-serif; letter-spacing: 1.5px; text-transform: uppercase; color: #6a7a6e; }
+  .dc-rx-v { font: 700 16px/1.3 Georgia, serif; color: #2f5874; flex: 1; min-width: 160px; }
+  .dc-x { font-size: 12px; border: 1px solid #d9b0a0; background: #fff6f2; color: #8a2f1f; border-radius: 14px; padding: 4px 10px; cursor: pointer; font-family: inherit; }
+  .dc-cast { font: 700 15px/1 Georgia, serif; padding: 12px 20px; border-radius: 12px; border: 2px solid #8a5a10; background: var(--dc-amber); color: #2a1a06; cursor: pointer; box-shadow: 0 4px 0 #8a5a10; }
+  .dc-cast:hover:not(:disabled) { background: var(--dc-gold); }
+  .dc-cast:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
+  .dc-ghost { font: 700 15px/1 Georgia, serif; padding: 12px 20px; border-radius: 12px; border: 2px solid var(--dc-amber); background: transparent; color: var(--dc-amber); cursor: pointer; }
+
+  /* feedback */
+  .dc-verdict { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 12px; color: #fff; font: 700 19px/1.2 Georgia, serif; }
+  .dc-verdict b { font-size: 24px; }
+  .dc-v-best { background: linear-gradient(90deg, #2f8a4a, #4aa860); }
+  .dc-v-good { background: linear-gradient(90deg, #b07a12, #d39a2a); }
+  .dc-v-wrong { background: linear-gradient(90deg, #b8333a, #d4553a); }
+  .dc-yours, .dc-read, .dc-going { margin: 10px 0 0; font-size: 14px; line-height: 1.5; }
+  .dc-yours span, .dc-read span, .dc-going span { font-weight: 700; color: #6a7a6e; }
+  .dc-why { margin-top: 10px; border-radius: 10px; padding: 8px 12px 8px 12px; }
+  .dc-why h4, .dc-best-box h4 { margin: 0 0 4px; font: 700 12px/1.3 Arial, sans-serif; letter-spacing: 1px; text-transform: uppercase; }
+  .dc-why ul { margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.5; }
+  .dc-why.bad { background: #fbeceb; border-left: 4px solid var(--dc-wrong); }
+  .dc-why.bad h4 { color: var(--dc-wrong); }
+  .dc-why.mid { background: #fbf3df; border-left: 4px solid var(--dc-good); }
+  .dc-why.mid h4 { color: #8a5a10; }
+  .dc-why.fit { background: #eaf5e6; border-left: 4px solid var(--dc-best); }
+  .dc-why.fit h4 { color: var(--dc-best); }
+  .dc-best-box { margin-top: 10px; background: #eef3fb; border-left: 4px solid #3a4d6a; border-radius: 10px; padding: 8px 12px; }
+  .dc-best-box h4 { color: #2f4a6a; text-transform: none; letter-spacing: 0; font-size: 14px; }
+  .dc-best-box p { margin: 0; font-size: 13.5px; line-height: 1.55; }
+  .dc-keyt { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 12px; font-size: 12.5px; color: var(--dc-ink-2); }
+  .dc-keyt em { font-style: normal; border: 1px solid #c9b88f; background: #fff; border-radius: 12px; padding: 3px 9px; }
+  .dc-keyt em.got { border-color: var(--dc-best); background: #e6f3df; color: #1f5a30; font-weight: 700; }
+  .dc-keyt small { color: #8a9a8e; }
+  .dc-next { margin-top: 16px; display: flex; justify-content: flex-end; }
+
+  /* end of case / day */
+  #dcEnd { padding-top: 10px; }
+  .dc-endcard { background: var(--dc-paper); color: var(--dc-ink); border: 2px solid #2b3a2e; border-radius: 18px; padding: 20px 22px; max-width: 860px; margin: 10px auto; text-align: center; }
+  .dc-endcard h2 { font: 700 26px/1.2 Georgia, serif; margin: 6px 0; color: #2a4a32; }
+  .dc-end-art { width: 220px; margin: 0 auto; }
+  .dc-end-art svg { width: 100%; height: auto; }
+  .dc-epi { font-style: italic; color: var(--dc-ink-2); margin: 4px 0 10px; }
+  .dc-sum-score { font: 400 17px/1.3 Georgia, serif; margin: 8px 0; }
+  .dc-sum-score b { font-size: 30px; color: #2f8a4a; }
+  .dc-sum-score em { color: #b07a12; font-weight: 700; }
+  .dc-log { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; text-align: left; }
+  .dc-log th { font: 700 11px/1 Arial, sans-serif; letter-spacing: 1px; text-transform: uppercase; color: #6a7a6e; padding: 6px; border-bottom: 2px solid #d9cba6; }
+  .dc-log td { padding: 7px 6px; border-bottom: 1px solid #e4d9bd; vertical-align: top; line-height: 1.4; }
+  .dc-log tr.g-best td:nth-child(3) { color: var(--dc-best); font-weight: 700; }
+  .dc-log tr.g-good td:nth-child(3) { color: #8a5a10; font-weight: 700; }
+  .dc-log tr.g-wrong td:nth-child(3) { color: var(--dc-wrong); font-weight: 700; }
+  .dc-end-btns { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 14px; }
+  .dc-end-btns .dc-ghost { color: #8a5a10; border-color: #8a5a10; }
+  .dc-stars { font-size: 44px; letter-spacing: 6px; color: #d9cba6; }
+  .dc-stars .on { color: var(--dc-amber); text-shadow: 0 2px 0 #8a5a10; }
+  .dc-tally { color: var(--dc-ink-2); margin: 4px 0 12px; }
+  .dc-day-pts { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+  .dc-day-pt { display: flex; flex-direction: column; align-items: center; background: var(--dc-paper-2); border-radius: 12px; padding: 8px; font-size: 13px; }
+  .dc-day-pt .dc-pt-art { height: 80px; }
+
+  .dc-beta { display: inline-block; margin-left: 8px; padding: 3px 9px; border: 1px solid var(--dc-leaf); border-radius: 12px; color: var(--dc-leaf); font: 700 12px/1 Arial, sans-serif; letter-spacing: 1.5px; text-transform: uppercase; vertical-align: middle; text-shadow: none; }
+  .dc-disclaimer { margin: 28px auto 46px; max-width: 900px; padding: 14px 18px; border: 1px solid #4f8a5c; border-left: 4px solid var(--dc-amber); border-radius: 10px; background: rgba(14,36,25,.7); color: #d6e6cf; font-size: 12.5px; line-height: 1.6; }
+  .dc-disclaimer b { color: var(--dc-amber); }
+  .dc-disclaimer span { display: block; margin-top: 6px; color: #9fbf98; font-size: 11.5px; }
+
+  /* tooltip */
+  .dc-tip { position: absolute; z-index: 20; max-width: 260px; background: #1f2a22; color: #eef5e8; border: 1px solid var(--dc-amber); border-radius: 10px; padding: 9px 12px; font-size: 13px; line-height: 1.45; pointer-events: none; box-shadow: 0 6px 16px rgba(0,0,0,.35); }
+  .dc-tip b { display: block; color: var(--dc-amber); }
+  .dc-tip span { display: block; }
+  .dc-tip em { display: block; margin-top: 4px; font-size: 11.5px; color: #b9d4b0; }
+
+  @media (max-width: 900px) {
+    .dc-grid { grid-template-columns: 1fr; }
+    .dc-stage { grid-template-columns: 1fr; min-height: 0; }
+    .dc-left { flex-direction: row; align-items: flex-start; gap: 10px; padding: 10px 10px 0; }
+    .dc-bubble { flex: 1; }
+    .dc-bubble.speech::after { display: none; }
+    .dc-wizard { width: 70px; flex: none; order: -1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dc-zzz, .dc-swirl { animation: none; }
+    .dc-dino.dc-in .dc-body, .dc-dino.dc-warp svg, .dc-dino.dc-back svg { animation: none; }
+  }
+
+  /* ---------- MedBoard Prep link: small, fixed bottom right, every view ---------- */
+  .mb-link {
+    position: fixed; right: calc(12px + env(safe-area-inset-right, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    z-index: 40; display: inline-flex; align-items: center; gap: 5px;
+    padding: 5px 11px; border-radius: 14px; border: 1px solid #4a52ff;
+    background: rgba(6,10,77,.82); color: var(--muted); text-decoration: none;
+    font: 700 11px/1.2 Arial, Helvetica, sans-serif; letter-spacing: .6px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.35); opacity: .88; transition: opacity .15s, color .15s, border-color .15s;
+  }
+  .mb-link:hover, .mb-link:focus-visible { opacity: 1; color: var(--gold); border-color: var(--gold); outline: none; }
+  /* stay out of phone screens, the lecture deck and a Wizard's Escape run */
+  #padView:not([hidden]) ~ .mb-link, #hostView:not([hidden]) ~ .mb-link, #buzzerView:not([hidden]) ~ .mb-link,
+  #lecView:not([hidden]) ~ .mb-link, #wizardView.playing ~ .mb-link { display: none; }
+  @media print { .mb-link { display: none; } }
 </style>
 </head>
 <body>
@@ -4168,7 +4426,7 @@
   <div class="section-label soon-label" id="soonLabel" hidden>Coming soon</div>
   <div class="game-grid" id="soonGrid" hidden></div>
 
-  <footer class="hint">Built for teaching and board review &nbsp;&bull;&nbsp; educational use only, not clinical guidance &nbsp;&bull;&nbsp; last updated 7 December 2026</footer>
+  <footer class="hint">Built for teaching and board review &nbsp;&bull;&nbsp; educational use only, not clinical guidance &nbsp;&bull;&nbsp; last updated 14 December 2026</footer>
 </div>
 
 <!-- ===================== GAME VIEW ===================== -->
@@ -5213,6 +5471,89 @@
   </div>
 </div>
 
+<!-- ===================== DINO CLINIC ===================== -->
+<!-- Dinosaur patients come to the wizard with depression and medical
+     baggage. Flag what matters, prescribe from a fixed menu, send them
+     through time and pick the next line from the new PHQ-9. -->
+<div class="wrap" id="dinoView" hidden>
+  <div class="dc-topbar">
+    <a class="back-link" href="#">&larr; All games</a>
+    <button type="button" class="back-link" id="dcMenuLink" hidden>&larr; Clinic menu</button>
+  </div>
+
+  <div id="dcMenu">
+    <div class="titlebar">
+      <h1>Dino Clinic <span class="dc-beta">Beta</span></h1>
+      <p>The wizard&rsquo;s depression clinic &middot; treat the patient, not just the PHQ-9</p>
+    </div>
+    <div class="dc-how">
+      <div><b>1. Read the patient</b><span>Every dinosaur wears its age, pregnancy, weight, QTc, kidneys, liver, heart, sleep and more. Hover a badge and add what matters to your considerations.</span></div>
+      <div><b>2. Prescribe</b><span>The same menu every time: medications or interventions, then the class, then the exact agent. One treatment, or two to combine.</span></div>
+      <div><b>3. Through time</b><span>The case jumps weeks ahead and comes back with a new PHQ-9. Better, partly better or not at all, you pick the next line.</span></div>
+      <div><b>4. Learn from the misses</b><span>Every pick is graded against the VA/DoD guideline and drug labels: best, acceptable or not recommended, with the reason why.</span></div>
+    </div>
+    <div class="dc-start">
+      <button type="button" class="dc-big" id="dcStartCase">Start a case<small>One random patient</small></button>
+      <button type="button" class="dc-big alt" id="dcStartDay">Start a clinic day<small>Five patients in a row</small></button>
+    </div>
+    <div class="dc-best" id="dcBest"></div>
+    <h3 class="dc-roster-h">Or choose a patient</h3>
+    <div class="dc-roster" id="dcRoster"></div>
+    <footer class="hint">Fictional patients &nbsp;&bull;&nbsp; answer key: VA/DoD MDD guideline (2022), FDA labels, ACOG CPG No. 5 (2023), AACAP (2023), AGS Beers (2023) and the trials named in each explanation &nbsp;&bull;&nbsp; doses are only sketched &nbsp;&bull;&nbsp; educational use only, not clinical guidance</footer>
+  </div>
+
+  <div id="dcPlay" hidden>
+    <header class="dc-head" id="dcHead"></header>
+    <div class="dc-grid">
+      <div>
+        <section class="dc-stage" id="dcStage" aria-label="The patient">
+          <svg class="dc-bg" viewBox="0 0 800 420" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="dcSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d9a0"/><stop offset=".55" stop-color="#bfe0c8"/><stop offset="1" stop-color="#8cc79a"/></linearGradient>
+            </defs>
+            <rect width="800" height="420" fill="url(#dcSky)"/>
+            <circle cx="690" cy="70" r="34" fill="#fff3c4" opacity=".9"/>
+            <path d="M420,250 L520,120 L560,118 L660,250 Z" fill="#8a7a8f" opacity=".55"/>
+            <path d="M520,120 q20,-30 40,-2" fill="#d4553a" opacity=".6"/>
+            <path d="M532,104 q-10,-30 14,-50 q-6,24 10,36" fill="#c9c1cf" opacity=".6"/>
+            <path d="M0,280 Q120,230 240,268 T480,262 T800,250 V420 H0 Z" fill="#6fb07a"/>
+            <path d="M0,320 Q160,290 320,318 T640,306 T800,300 V420 H0 Z" fill="#4f9a5e"/>
+            <path d="M0,360 H800 V420 H0 Z" fill="#3f8250"/>
+            <g fill="#2f6b40" opacity=".85">
+              <path d="M30,340 q-10,-60 30,-110 q-4,50 -10,110 Z"/><path d="M60,342 q20,-50 60,-80 q-20,40 -40,82 Z"/>
+              <path d="M740,330 q10,-70 -20,-120 q0,60 6,120 Z"/><path d="M770,334 q-20,-50 -60,-70 q22,36 38,72 Z"/>
+            </g>
+            <g fill="#2a5a38">
+              <path d="M200,372 q6,-26 22,-36 q-4,20 -8,38 Z"/><path d="M600,376 q-4,-24 -20,-34 q6,18 8,36 Z"/>
+            </g>
+            <rect x="18" y="232" width="56" height="140" rx="4" fill="#8a8f9a" opacity=".55"/>
+            <path d="M12,236 L46,196 L80,236 Z" fill="#5a4a7a" opacity=".6"/>
+          </svg>
+          <div class="dc-left">
+            <div class="dc-bubble" id="dcBubble"></div>
+            <div class="dc-wizard" id="dcWizard"></div>
+          </div>
+          <div class="dc-dino" id="dcDino"></div>
+          <div class="dc-portal" id="dcPortal" hidden></div>
+        </section>
+        <section class="dc-panel" id="dcPanel" aria-live="polite"></section>
+      </div>
+      <aside class="dc-side">
+        <div class="dc-card" id="dcChart"></div>
+        <div class="dc-card" id="dcConsider"></div>
+      </aside>
+    </div>
+  </div>
+
+  <div id="dcEnd" hidden></div>
+  <div class="dc-tip" id="dcTip" hidden role="tooltip"></div>
+
+  <aside class="dc-disclaimer" aria-label="Disclaimer">
+    <b>Not clinical guidance.</b> Dino Clinic is an educational game in beta. Its patients are fictional and simplified, and its answers reflect one reading of published guidelines, drug labels and trials at the time of writing, which may be incomplete, out of date or wrong. Nothing here is medical advice. It must not be used to diagnose, treat or make decisions about any real patient, and it does not replace clinical judgment, current prescribing information, local protocols or consultation with a qualified clinician. Doses are not modelled. Check everything against current primary sources before applying it to care.
+    <span>Citing the VA/DoD guideline does not imply endorsement by the Department of Veterans Affairs or the Department of Defense. The views expressed are the author&rsquo;s own and do not reflect the official policy or position of the Department of the Army, the Department of Defense or the U.S. Government.</span>
+  </aside>
+</div>
+
 <!-- ===================== LECTURE GAME (format: "lecture") ===================== -->
 <!-- A deck of slides and questions on one 1600 x 900 canvas, scaled to the
      window. Teams answer on their phones through the same rooms as the
@@ -5252,6 +5593,8 @@
   <div class="stage" id="kqWinStage" aria-hidden="true"></div>
   <div class="dismiss">Click, Esc or &rarr; to continue</div>
 </div>
+
+<a class="mb-link" id="mbLink" href="https://amangerian.github.io/med-board/" target="_blank" rel="noopener" title="Open MedBoard Prep in a new tab">MedBoard Prep &#8599;</a>
 
 <script>
 /* ======================= GAME REGISTRY =======================
@@ -7948,6 +8291,15 @@ const EXTRAS = [
     beta: true,
     blurb: "One patient from the first office visit to six months later. Interview on a clock, examine, order from the whole formulary, decide when to check levels and when to see her again. What you skip comes back; go off the rails and the attending steps in. Five chapters, each ending with a review and teaching points, so you learn as you go.",
     tags: ["Interview on a clock", "Full formulary every time", "Consequences carry forward", "Teaching after every chapter"]
+  },
+  {
+    id: "dino-clinic",
+    title: "Dino Clinic",
+    kind: "Case game \u00b7 solo",
+    dino: true,
+    beta: true,
+    blurb: "A dinosaur limps up to the wizard's tower: pregnant, or on dialysis, or with a QTc of 496. Read its traits, prescribe from the same menu every time, then send it weeks forward through a time portal and choose the next line from its new PHQ-9. Every pick is graded against the VA/DoD guideline and drug labels, and every miss comes back with the reason.",
+    tags: ["Depression treatment", "Comorbidity-matched picks", "15 patients", "Single case \u00b7 Clinic day"]
   }
 ];
 
@@ -8012,7 +8364,7 @@ const valueOf = (clueObj, row) =>
 // Built with DOM nodes rather than an HTML string so any punctuation in a
 // title or blurb is rendered as plain text.
 //
-// Two layouts share #hubView. Home ('' hash) shows six tiles: one collection
+// Two layouts share #hubView. Home ('' hash) shows seven tiles: one collection
 // tile that opens the Jeopardy & Learning Games list, plus each EXTRAS game.
 // The list (#games) shows every GAMES entry — playable ones first, then the
 // parked (comingSoon) ones under their own "Coming soon" heading.
@@ -8036,7 +8388,7 @@ function makeCard(game) {
   // focus, and no hash to follow.
   const soon = !!game.comingSoon;
   const card = document.createElement(soon ? 'div' : 'a');
-  card.className = 'game-card' + (game.arcane ? ' arcane' : '') + (game.lab ? ' lab' : '') + (game.signal ? ' signal' : '') + (game.arena ? ' arena' : '') + (game.caserounds ? ' caserounds' : '') + (game.kidney ? ' kidney' : '') + (game.id === GAMES_LIST_ID ? ' collection' : '') + (soon ? ' soon' : '');
+  card.className = 'game-card' + (game.arcane ? ' arcane' : '') + (game.lab ? ' lab' : '') + (game.signal ? ' signal' : '') + (game.arena ? ' arena' : '') + (game.caserounds ? ' caserounds' : '') + (game.dino ? ' dino' : '') + (game.kidney ? ' kidney' : '') + (game.id === GAMES_LIST_ID ? ' collection' : '') + (soon ? ' soon' : '');
   if (soon) {
     card.setAttribute('aria-disabled', 'true');
   } else {
@@ -23853,6 +24205,1969 @@ const LEC = (function () {
   };
 })();
 
+/* ======================= DINO CLINIC — CONTENT =======================
+ * A dinosaur comes to the wizard with depression and a set of medical
+ * traits. The player flags what matters, prescribes from a fixed menu
+ * (category -> class -> agent), sends the case through time and picks the
+ * next line from the new PHQ-9.
+ *
+ * Answer key: VA/DoD MDD guideline (2022) for sequencing; FDA labels,
+ * ACOG CPG No. 5 (2023), AACAP (2023), AGS Beers (2023) and the named trials
+ * for comorbidity-specific choices. Every case is fictional.
+ *
+ * Grading: best 100, acceptable 50, not recommended 0.
+ *  - A decision's explicit `keys` decide best / acceptable.
+ *  - A trait rule at level 'contra' or 'poor' makes a pick "not recommended"
+ *    unless the decision lists it as best.
+ *  - Anything else falls to the stage rules in the engine (what VA/DoD allows
+ *    at a first pick, after a partial or no response, in remission...).
+ * Strings are plain text.
+ * ==================================================================== */
+
+const DC_CLASSES = [
+  { id: 'ssri', cat: 'med', name: 'SSRIs', items: ['sertraline', 'escitalopram', 'citalopram', 'fluoxetine', 'paroxetine'] },
+  { id: 'snri', cat: 'med', name: 'SNRIs', items: ['venlafaxine', 'desvenlafaxine', 'duloxetine'] },
+  { id: 'ndri', cat: 'med', name: 'Bupropion (NDRI)', items: ['bupropion'] },
+  { id: 'nassa', cat: 'med', name: 'Mirtazapine', items: ['mirtazapine'] },
+  { id: 'mod', cat: 'med', name: 'Serotonin modulators', items: ['trazodone', 'vilazodone', 'vortioxetine'] },
+  { id: 'tca', cat: 'med', name: 'Tricyclics', items: ['nortriptyline', 'amitriptyline'] },
+  { id: 'maoi', cat: 'med', name: 'MAOIs', items: ['phenelzine', 'selegiline'] },
+  { id: 'sga', cat: 'med', name: 'Antipsychotic add-ons', items: ['aripiprazole', 'brexpiprazole', 'cariprazine', 'quetiapine'] },
+  { id: 'li', cat: 'med', name: 'Lithium', items: ['lithium'] },
+  { id: 'ket', cat: 'med', name: 'Ketamine & esketamine', items: ['esketamine', 'ketamine'] },
+  { id: 'neuro', cat: 'med', name: 'Neurosteroid', items: ['zuranolone'] },
+  { id: 'therapy', cat: 'int', name: 'Psychotherapy', items: ['cbt', 'ipt', 'ba', 'pst', 'mbct'] },
+  { id: 'stim', cat: 'int', name: 'Brain stimulation', items: ['ect', 'rtms', 'vns'] },
+  { id: 'life', cat: 'int', name: 'Light & exercise', items: ['light', 'exercise'] },
+  { id: 'cam', cat: 'int', name: 'Supplements & other', items: ['sjw', 'omega', 'psilocybin'] }
+];
+
+const DC_ITEMS = {
+  sertraline: 'Sertraline', escitalopram: 'Escitalopram', citalopram: 'Citalopram', fluoxetine: 'Fluoxetine', paroxetine: 'Paroxetine',
+  venlafaxine: 'Venlafaxine XR', desvenlafaxine: 'Desvenlafaxine', duloxetine: 'Duloxetine',
+  bupropion: 'Bupropion XL', mirtazapine: 'Mirtazapine',
+  trazodone: 'Trazodone', vilazodone: 'Vilazodone', vortioxetine: 'Vortioxetine',
+  nortriptyline: 'Nortriptyline', amitriptyline: 'Amitriptyline',
+  phenelzine: 'Phenelzine', selegiline: 'Selegiline patch',
+  aripiprazole: 'Aripiprazole', brexpiprazole: 'Brexpiprazole', cariprazine: 'Cariprazine', quetiapine: 'Quetiapine XR',
+  lithium: 'Lithium',
+  esketamine: 'Esketamine nasal spray', ketamine: 'IV ketamine',
+  zuranolone: 'Zuranolone',
+  cbt: 'CBT', ipt: 'Interpersonal therapy', ba: 'Behavioral activation', pst: 'Problem-solving therapy', mbct: 'MBCT',
+  ect: 'ECT', rtms: 'rTMS', vns: 'Vagus nerve stimulation',
+  light: 'Bright light therapy', exercise: 'Structured exercise',
+  sjw: "St John's wort", omega: 'Omega-3 / vitamin D', psilocybin: 'Psilocybin'
+};
+
+/* Groups usable in keys: '@first' is VA/DoD's initial pharmacotherapy list
+ * (bupropion, mirtazapine, an SNRI, trazodone/vilazodone/vortioxetine, an SSRI). */
+const DC_GROUPS = {
+  ssri: ['sertraline', 'escitalopram', 'citalopram', 'fluoxetine', 'paroxetine'],
+  ssri4: ['sertraline', 'escitalopram', 'citalopram', 'fluoxetine'],
+  snri: ['venlafaxine', 'desvenlafaxine', 'duloxetine'],
+  first: ['sertraline', 'escitalopram', 'citalopram', 'fluoxetine', 'paroxetine', 'venlafaxine', 'desvenlafaxine', 'duloxetine',
+    'bupropion', 'mirtazapine', 'trazodone', 'vilazodone', 'vortioxetine'],
+  tca: ['nortriptyline', 'amitriptyline'],
+  maoi: ['phenelzine', 'selegiline'],
+  sga: ['aripiprazole', 'brexpiprazole', 'cariprazine', 'quetiapine'],
+  sga3: ['aripiprazole', 'brexpiprazole', 'cariprazine'],
+  therapy: ['cbt', 'ipt', 'ba', 'pst', 'mbct'],
+  rapid: ['esketamine', 'ketamine'],
+  meds: [] // filled by the engine: every medication
+};
+
+/* ---------------- Trait rules ----------------
+ * [condition, level, text]. Levels: 'contra' and 'poor' make a pick not
+ * recommended; 'caution' is shown as a note; 'plus' is shown when the pick
+ * fits. Conditions are predicates in the engine (DC_PRED). */
+const DC_RULES = {
+  sertraline: [
+    ['preg', 'plus', 'One of ACOG’s two named first-line SSRIs in pregnancy (with escitalopram).'],
+    ['bf', 'plus', 'Very little reaches breast milk, and infant blood levels are usually undetectable: a preferred choice while breastfeeding.'],
+    ['mi', 'plus', 'SADHART: sertraline started after an acute MI or unstable angina was safe, with no effect on LVEF, arrhythmias or QTc.'],
+    ['dialysis', 'plus', 'No renal dose change. In hemodialysis patients (ASCEND), sertraline and CBT both improved depression, sertraline slightly more.'],
+    ['ckd', 'caution', 'In non-dialysis CKD stages 3 to 5, the CAST trial found sertraline no better than placebo and harder to tolerate.'],
+    ['qtc', 'caution', 'Its label now advises caution with QT risk factors (a positive thorough-QT study at 400 mg/day), though the effect at usual doses is small.'],
+    ['liverMod', 'contra', 'Its label does not recommend sertraline in moderate or severe hepatic impairment (Child-Pugh 7 or more); mild impairment takes half the usual dose.'],
+    ['older', 'caution', 'In older adults, SSRIs can cause hyponatremia (SIADH): check sodium.'],
+    ['teen', 'caution', 'Not FDA-approved for depression under 18 (fluoxetine and escitalopram are), though AACAP allows SSRIs other than paroxetine.'],
+    ['antiplt', 'caution', 'SSRIs add bleeding risk on top of antiplatelet drugs: watch for GI bleeding.']
+  ],
+  escitalopram: [
+    ['teen', 'plus', 'FDA-approved for depression from age 12.'],
+    ['preg', 'plus', 'One of ACOG’s two named first-line SSRIs in pregnancy (with sertraline).'],
+    ['qtc', 'poor', "Escitalopram is citalopram's active half and also lengthens QTc with dose (about 4.5 ms at 10 mg, 11 ms at 30 mg): not the pick with a QTc near 500."],
+    ['liver', 'caution', 'Its label recommends 10 mg/day in hepatic impairment, so the dose cannot be pushed.'],
+    ['older', 'caution', 'The label recommends 10 mg/day for most older adults; watch sodium.'],
+    ['kidney30', 'caution', 'Use with caution when kidney function is severely reduced.'],
+    ['mi', 'caution', 'Reasonable after an MI, but sertraline has the stronger cardiac safety data (SADHART).']
+  ],
+  citalopram: [
+    ['qtc', 'contra', "Citalopram causes dose-dependent QT prolongation. Its label says to avoid it in congenital long QT syndrome and to stop it if QTc stays above 500 ms."],
+    ['mi', 'contra', 'Its label says to avoid citalopram after a recent acute MI or with uncompensated heart failure, because of QT prolongation.'],
+    ['older', 'caution', 'Maximum 20 mg/day over age 60, because of QT prolongation.'],
+    ['liver', 'caution', 'Maximum 20 mg/day in hepatic impairment, because of QT prolongation.'],
+    ['teen', 'caution', 'Not FDA-approved for depression under 18; fluoxetine and escitalopram are.']
+  ],
+  fluoxetine: [
+    ['metop', 'caution', 'A strong CYP2D6 inhibitor: it raises metoprolol levels, so watch the heart rate.'],
+    ['teen', 'plus', "FDA-approved for depression from age 8, and AACAP's preferred SSRI (TADS)."],
+    ['sleepy', 'plus', 'One of the more activating SSRIs, which suits fatigue and oversleeping.'],
+    ['obese', 'plus', 'Weight-neutral.'],
+    ['bf', 'caution', 'Fluoxetine and its long-lived metabolite reach higher levels in breastfed infants than sertraline does. It is not the first pick for a newborn.'],
+    ['insomnia', 'caution', 'Activating, so it can worsen insomnia. Give it in the morning.'],
+    ['qtc', 'caution', 'Its label lists QT prolongation; use caution with QT risk factors.'],
+    ['older', 'caution', 'Very long half-life and a strong CYP2D6 interaction profile matter in older adults on several drugs.']
+  ],
+  paroxetine: [
+    ['metop', 'caution', 'A strong CYP2D6 inhibitor: it raises metoprolol levels, so watch the heart rate.'],
+    ['preg', 'poor', 'Not a first choice in pregnancy: first-trimester exposure has been linked to cardiac defects, and ACOG names sertraline or escitalopram.'],
+    ['older', 'contra', 'Beers Criteria (2023): avoid in older adults. Paroxetine is strongly anticholinergic, which brings confusion, constipation and falls.'],
+    ['obese', 'poor', 'The SSRI most tied to weight gain: a poor fit at a BMI over 30.'],
+    ['teen', 'contra', 'AACAP excludes paroxetine for young people: in youth trials it did not beat placebo and was linked to more suicidal thinking and behavior.'],
+    ['sleepy', 'poor', 'The most sedating SSRI, which would deepen the daytime sleepiness.']
+  ],
+  venlafaxine: [
+    ['htn', 'caution', 'Raises blood pressure with dose; check it at each visit.'],
+    ['mi', 'caution', 'Raises blood pressure and heart rate with dose. It was not studied after MI the way sertraline was.'],
+    ['liver', 'caution', 'Cut the daily dose by about half in hepatic impairment.'],
+    ['kidney', 'caution', 'Reduce the dose in renal impairment, by half or more on dialysis.'],
+    ['pain', 'plus', 'SNRIs help neuropathic pain (off-label for venlafaxine).'],
+    ['teen', 'poor', 'Not approved under 18. AACAP recommends SSRIs, and in pediatric trials venlafaxine had more suicide-related events.'],
+    ['insomnia', 'caution', 'Activating, so it can worsen insomnia.'],
+    ['preg', 'caution', 'SNRIs are ACOG’s reasonable alternative to SSRIs in pregnancy, not the first pick.']
+  ],
+  desvenlafaxine: [
+    ['kidney30', 'caution', 'In severe renal impairment or ESRD the label caps it at 25 mg daily or 50 mg every other day.'],
+    ['ckd50', 'caution', 'In moderate renal impairment the label caps it at 50 mg/day.'],
+    ['liver', 'caution', 'Do not exceed 100 mg/day in moderate-to-severe hepatic impairment.'],
+    ['htn', 'caution', 'Can raise blood pressure; monitor.'],
+    ['mi', 'caution', 'Can raise blood pressure; monitor after a cardiac event.'],
+    ['teen', 'poor', 'Not approved for depression under 18; AACAP recommends SSRIs.'],
+    ['preg', 'caution', 'SNRIs are ACOG’s reasonable alternative to SSRIs in pregnancy, not the first pick.']
+  ],
+  duloxetine: [
+    ['liver', 'contra', 'Its label says to avoid duloxetine in chronic liver disease or cirrhosis, and with substantial alcohol use, because of hepatotoxicity.'],
+    ['kidney30', 'contra', 'Its label says to avoid duloxetine when the GFR is below 30 mL/min.'],
+    ['pain', 'plus', 'FDA-approved for diabetic neuropathic pain, fibromyalgia and chronic musculoskeletal pain.'],
+    ['teen', 'poor', 'Not FDA-approved for adolescent depression; AACAP recommends SSRIs.'],
+    ['htn', 'caution', 'Can raise blood pressure; monitor.'],
+    ['preg', 'caution', 'SNRIs are ACOG’s reasonable alternative to SSRIs in pregnancy, not the first pick.']
+  ],
+  bupropion: [
+    ['metop', 'caution', 'A strong CYP2D6 inhibitor: it raises metoprolol levels, so watch the heart rate.'],
+    ['seizure', 'contra', 'Contraindicated in seizure disorder: bupropion lowers the seizure threshold, more so at higher doses.'],
+    ['sleepy', 'plus', 'Activating, which helps fatigue and hypersomnia.'],
+    ['obese', 'plus', 'Weight-neutral or weight-reducing (it is half of the obesity drug naltrexone-bupropion), with little sexual dysfunction.'],
+    ['qtc', 'plus', 'No meaningful QTc effect at usual doses.'],
+    ['insomnia', 'caution', 'Activating: insomnia is one of its most common side effects, and it is already a problem here.'],
+    ['under', 'poor', 'Suppresses appetite, the last thing a patient who is losing weight needs.'],
+    ['liver', 'caution', 'In moderate-to-severe hepatic impairment the XL dose is capped at 150 mg every other day.'],
+    ['kidney', 'caution', 'Metabolites build up in renal impairment; use a lower dose or dose less often.'],
+    ['preg', 'caution', 'Not one of ACOG’s named options (SSRIs first, SNRIs as alternatives).'],
+    ['bf', 'caution', 'Fewer lactation data than sertraline.'],
+    ['teen', 'poor', 'Not FDA-approved for adolescent depression; AACAP recommends SSRIs.'],
+    ['htn', 'caution', 'Can raise blood pressure; monitor.'],
+    ['mi', 'caution', 'Can raise blood pressure; monitor after a cardiac event.']
+  ],
+  mirtazapine: [
+    ['insomnia', 'plus', 'Sedating at bedtime, which helps insomnia.'],
+    ['under', 'plus', 'Increases appetite and weight, a plus for a patient who is losing weight.'],
+    ['obese', 'poor', 'Increased appetite and weight gain are among its most common side effects: a poor fit at a BMI over 30.'],
+    ['sleepy', 'poor', 'Sedating, so it would deepen the daytime sleepiness.'],
+    ['qtc', 'caution', 'Its label advises caution with QT risk factors.'],
+    ['kidney', 'caution', 'Clearance drops by about 30% (moderate) to 50% (severe) in renal impairment, so use lower doses.'],
+    ['liver', 'caution', 'Clearance drops in hepatic impairment, and the label warns about transaminase rises.'],
+    ['mi', 'plus', 'Studied after MI (MIND-IT) without cardiac harm.'],
+    ['teen', 'poor', 'Not approved for depression under 18; AACAP recommends SSRIs.'],
+    ['preg', 'caution', 'Not one of ACOG’s named options (SSRIs first, SNRIs as alternatives).']
+  ],
+  trazodone: [
+    ['sleepy', 'poor', 'Very sedating, so it would deepen the daytime sleepiness.'],
+    ['qtc', 'poor', 'Its label says trazodone prolongs the QT/QTc interval and should be avoided with congenital QT prolongation.'],
+    ['mi', 'poor', 'Its label advises against trazodone in the early recovery period after an MI.'],
+    ['older', 'caution', 'Orthostasis and sedation raise the risk of falls in older adults.'],
+    ['insomnia', 'caution', 'Helps sleep, but at antidepressant doses (150 mg/day and up) sedation and orthostasis usually limit it.'],
+    ['teen', 'poor', 'Not approved for depression under 18; AACAP recommends SSRIs.'],
+    ['preg', 'caution', 'Not one of ACOG’s named options (SSRIs first, SNRIs as alternatives).']
+  ],
+  vilazodone: [
+    ['teen', 'poor', 'Failed its pediatric depression trial; not approved under 18.'],
+    ['preg', 'poor', 'Very little human pregnancy data. ACOG recommends SSRIs first-line.'],
+    ['bf', 'poor', 'Almost no lactation data; sertraline is the well-studied choice while breastfeeding.']
+  ],
+  vortioxetine: [
+    ['qtc', 'plus', 'No QTc effect in its thorough QT study.'],
+    ['obese', 'plus', 'Close to weight-neutral in trials.'],
+    ['teen', 'poor', 'Failed its pediatric depression trial; not approved under 18.'],
+    ['preg', 'poor', 'Very little human pregnancy data. ACOG recommends SSRIs first-line.'],
+    ['bf', 'poor', 'Almost no lactation data; sertraline is the well-studied choice while breastfeeding.']
+  ],
+  nortriptyline: [
+    ['mi', 'contra', 'Tricyclics are contraindicated in the acute recovery period after an MI (conduction delay, arrhythmia, orthostasis).'],
+    ['qtc', 'contra', 'Sodium-channel blockade lengthens QRS and QTc: dangerous with a long QTc.'],
+    ['older', 'contra', 'Beers Criteria (2023): avoid tricyclics, nortriptyline included, in older adults (anticholinergic, sedating, orthostatic).'],
+    ['seizure', 'poor', 'Tricyclics lower the seizure threshold.'],
+    ['si', 'contra', 'Tricyclics are lethal in overdose: a dangerous pick for someone with a recent suicide plan.'],
+    ['teen', 'contra', 'Tricyclics lack evidence of benefit for youth depression and are dangerous in overdose.'],
+    ['liverMod', 'caution', 'Heavily metabolized by the liver: start low, and its sedating, anticholinergic effects can cloud the picture in cirrhosis.'],
+    ['preg', 'poor', 'Not ACOG’s pick: tricyclics bring more side effects and overdose risk than the SSRIs it recommends first-line.'],
+    ['pain', 'plus', 'Helps neuropathic pain (off-label).']
+  ],
+  amitriptyline: [
+    ['mi', 'contra', 'Tricyclics are contraindicated in the acute recovery period after an MI (conduction delay, arrhythmia, orthostasis).'],
+    ['qtc', 'contra', 'Sodium-channel blockade lengthens QRS and QTc: dangerous with a long QTc.'],
+    ['older', 'contra', 'Beers Criteria (2023): avoid amitriptyline in older adults (highly anticholinergic, sedating, orthostatic).'],
+    ['seizure', 'poor', 'Tricyclics lower the seizure threshold.'],
+    ['si', 'contra', 'Tricyclics are lethal in overdose: a dangerous pick for someone with a recent suicide plan.'],
+    ['teen', 'contra', 'Tricyclics lack evidence of benefit for youth depression and are dangerous in overdose.'],
+    ['obese', 'poor', 'Amitriptyline brings substantial weight gain.'],
+    ['sleepy', 'poor', 'Heavily sedating, so it would deepen the daytime sleepiness.'],
+    ['liverMod', 'caution', 'Heavily metabolized by the liver: start low, and its sedating, anticholinergic effects can cloud the picture in cirrhosis.'],
+    ['preg', 'poor', 'Not ACOG’s pick: tricyclics bring more side effects and overdose risk than the SSRIs it recommends first-line.'],
+    ['pain', 'plus', 'Helps neuropathic pain (off-label).']
+  ],
+  phenelzine: [
+    ['si', 'poor', 'Slow to work and dangerous in overdose: not the move for an acutely suicidal patient.'],
+    ['liver', 'contra', 'Its label contraindicates phenelzine with liver disease or abnormal liver tests.'],
+    ['kidney', 'contra', 'Its label contraindicates phenelzine with severe renal impairment or renal disease.'],
+    ['mi', 'poor', 'Orthostasis and the risk of a hypertensive crisis make an MAOI a poor fit after an MI.'],
+    ['preg', 'poor', 'Little pregnancy data and a hypertensive-crisis risk.'],
+    ['bf', 'poor', 'Little lactation data.'],
+    ['teen', 'contra', 'Not for young people.'],
+    ['older', 'caution', 'Orthostatic hypotension and falls.']
+  ],
+  selegiline: [
+    ['si', 'poor', 'Slow to work, with interaction and overdose risks: not the move for an acutely suicidal patient.'],
+    ['mi', 'poor', 'Orthostasis and interaction risks make an MAOI a poor fit after an MI.'],
+    ['preg', 'poor', 'Little pregnancy data.'],
+    ['bf', 'poor', 'Little lactation data.'],
+    ['teen', 'contra', 'Not for young people.']
+  ],
+  aripiprazole: [
+    ['obese', 'caution', 'Adds some weight and metabolic risk; check glucose and lipids.'],
+    ['teen', 'poor', 'Not approved as an antidepressant add-on under 18.'],
+    ['preg', 'caution', 'Limited pregnancy data for this use.'],
+    ['older', 'caution', 'Akathisia and falls; start low.']
+  ],
+  brexpiprazole: [
+    ['kidney', 'caution', 'Its MDD maximum is 2 mg/day when creatinine clearance is below 60.'],
+    ['liverMod', 'caution', 'Its MDD maximum is 2 mg/day at Child-Pugh 7 or more.'],
+    ['obese', 'caution', 'Adds some weight and metabolic risk; check glucose and lipids.'],
+    ['teen', 'poor', 'Not approved as an antidepressant add-on under 18.'],
+    ['preg', 'caution', 'Limited pregnancy data for this use.']
+  ],
+  cariprazine: [
+    ['kidney30', 'contra', 'Its label does not recommend cariprazine with severe renal impairment (creatinine clearance under 30).'],
+    ['obese', 'caution', 'Adds some weight and metabolic risk; check glucose and lipids.'],
+    ['teen', 'poor', 'Not approved as an antidepressant add-on under 18.'],
+    ['preg', 'caution', 'Limited pregnancy data for this use.']
+  ],
+  quetiapine: [
+    ['obese', 'poor', 'Of the add-on antipsychotics, quetiapine brings the most weight gain and metabolic risk: a poor fit at a BMI over 30.'],
+    ['sleepy', 'poor', 'Strongly sedating (H1 blockade), so it would deepen the daytime sleepiness.'],
+    ['qtc', 'poor', 'Its label warns of QT prolongation: avoid with a long QTc.'],
+    ['older', 'caution', 'Sedation, orthostasis and falls in older adults.'],
+    ['teen', 'poor', 'Not approved as an antidepressant add-on under 18.'],
+    ['liver', 'caution', 'Start low in hepatic impairment.']
+  ],
+  lithium: [
+    ['kidney30', 'contra', 'Lithium is cleared by the kidneys and has a narrow therapeutic index: avoid it with severe renal impairment or dialysis.'],
+    ['ckd', 'poor', 'Renally cleared, narrow therapeutic index, and it can worsen CKD.'],
+    ['preg', 'caution', 'Small absolute risk of cardiac malformation (Ebstein anomaly), and levels shift through pregnancy and delivery.'],
+    ['older', 'caution', 'Lower doses and closer level monitoring in older adults.'],
+    ['qtc', 'caution', 'Lithium can lengthen QTc and slow the sinus node; check the ECG.'],
+    ['bf', 'contra', 'Its label says breastfeeding is not recommended with maternal lithium use.'],
+    ['acei', 'caution', 'ACE inhibitors and ARBs raise lithium levels: check levels more often.'],
+    ['liverMod', 'caution', 'Not cleared by the liver, but ascites, diuretics and sodium restriction make lithium levels unstable in cirrhosis.'],
+    ['si', 'plus', 'Lithium has long-term anti-suicide evidence (though it is toxic in overdose).'],
+    ['teen', 'poor', 'Not an adolescent depression treatment.']
+  ],
+  esketamine: [
+    ['preg', 'contra', 'May cause fetal harm; not recommended in pregnancy.'],
+    ['bf', 'contra', 'Its label says breastfeeding is not recommended.'],
+    ['teen', 'contra', 'Not approved under 18.'],
+    ['htn', 'caution', 'Raises blood pressure, peaking about 40 minutes after each dose and lasting about 4 hours; it is contraindicated with aneurysmal vascular disease.'],
+    ['mi', 'caution', 'Raises blood pressure for about 4 hours after each dose; it is contraindicated with aneurysmal vascular disease.'],
+    ['psychosis', 'poor', 'Dissociative and not studied in psychotic depression.'],
+    ['si', 'plus', 'FDA-approved, with an oral antidepressant, for depressive symptoms in MDD with acute suicidal ideation or behavior (though it has not been shown to prevent suicide).']
+  ],
+  ketamine: [
+    ['preg', 'poor', 'Not studied for depression in pregnancy.'],
+    ['bf', 'poor', 'No lactation data for repeated antidepressant dosing.'],
+    ['teen', 'contra', 'Not an adolescent depression treatment.'],
+    ['htn', 'caution', 'Raises blood pressure and heart rate during the infusion.'],
+    ['mi', 'caution', 'Raises blood pressure and heart rate during the infusion.'],
+    ['psychosis', 'poor', 'Dissociative and can worsen psychosis.']
+  ],
+  zuranolone: [
+    ['pp', 'plus', 'The first oral drug for postpartum depression: a 14-day evening course, with improvement within days in trials.'],
+    ['bf', 'caution', 'Milk levels are low (relative infant dose under 1%), but there are no data on breastfed infants.'],
+    ['preg', 'contra', 'Approved only after delivery, and its label warns of fetal harm.']
+  ],
+  cbt: [
+    ['preg', 'plus', 'VA/DoD strongly recommends an evidence-based psychotherapy as first-line for mild-to-moderate MDD in pregnancy or breastfeeding.'],
+    ['bf', 'plus', 'VA/DoD strongly recommends an evidence-based psychotherapy as first-line for mild-to-moderate MDD in pregnancy or breastfeeding.'],
+    ['older', 'plus', 'VA/DoD suggests psychotherapy first-line for adults 65 and older with mild-to-moderate MDD.'],
+    ['teen', 'plus', 'AACAP lists CBT and IPT for adolescent depression.'],
+    ['psychosis', 'poor', 'Psychotherapy alone will not treat psychotic depression.'],
+    ['dialysis', 'plus', 'In ASCEND, CBT improved depression in hemodialysis patients.'],
+    ['pain', 'plus', 'CBT also has evidence for chronic pain.']
+  ],
+  ipt: [
+    ['preg', 'plus', 'VA/DoD strongly recommends an evidence-based psychotherapy as first-line for mild-to-moderate MDD in pregnancy or breastfeeding.'],
+    ['bf', 'plus', 'VA/DoD strongly recommends an evidence-based psychotherapy as first-line for mild-to-moderate MDD in pregnancy or breastfeeding.'],
+    ['pp', 'plus', 'IPT has a strong track record in perinatal depression.'],
+    ['older', 'plus', 'VA/DoD suggests psychotherapy first-line for adults 65 and older with mild-to-moderate MDD.'],
+    ['teen', 'plus', 'AACAP lists CBT and IPT for adolescent depression.'],
+    ['psychosis', 'poor', 'Psychotherapy alone will not treat psychotic depression.']
+  ],
+  ba: [
+    ['preg', 'plus', 'VA/DoD strongly recommends an evidence-based psychotherapy as first-line for mild-to-moderate MDD in pregnancy or breastfeeding.'],
+    ['older', 'plus', 'VA/DoD suggests psychotherapy first-line for adults 65 and older with mild-to-moderate MDD.'],
+    ['psychosis', 'poor', 'Psychotherapy alone will not treat psychotic depression.']
+  ],
+  pst: [
+    ['preg', 'plus', 'VA/DoD strongly recommends an evidence-based psychotherapy as first-line for mild-to-moderate MDD in pregnancy or breastfeeding.'],
+    ['older', 'plus', 'Problem-solving therapy is well studied in older adults; VA/DoD suggests psychotherapy first-line at 65 and older for mild-to-moderate MDD.'],
+    ['psychosis', 'poor', 'Psychotherapy alone will not treat psychotic depression.']
+  ],
+  mbct: [
+    ['psychosis', 'poor', 'Psychotherapy alone will not treat psychotic depression.']
+  ],
+  ect: [
+    ['psychosis', 'plus', 'VA/DoD strongly recommends ECT for severe MDD with psychotic features.'],
+    ['si', 'plus', 'VA/DoD strongly recommends ECT for severe MDD with severe suicidality or a need for rapid response.'],
+    ['preg', 'plus', 'ECT is considered relatively safe in pregnancy, with obstetric and fetal monitoring.']
+  ],
+  rtms: [
+    ['seizure', 'poor', 'A seizure disorder raises the risk of an rTMS-induced seizure.'],
+    ['psychosis', 'poor', 'Not a treatment for psychotic depression.']
+  ],
+  vns: [],
+  light: [
+    ['teen', 'poor', 'Not one of AACAP’s recommended treatments for adolescent depression (CBT, IPT, an SSRI).'],
+    ['sleepy', 'plus', 'Morning bright light helps the oversleeping and low energy of a winter pattern.']
+  ],
+  exercise: [],
+  sjw: [
+    ['teen', 'contra', 'Not one of AACAP’s recommended treatments for adolescent depression, and full of drug interactions.'],
+    ['ocp', 'contra', "St John's wort induces CYP3A4 and can make a combined oral contraceptive fail (breakthrough bleeding, unplanned pregnancy)."],
+    ['preg', 'contra', "VA/DoD suggests St John's wort only for patients who are not pregnant or breastfeeding."],
+    ['bf', 'contra', "VA/DoD suggests St John's wort only for patients who are not pregnant or breastfeeding."],
+    ['antiplt', 'contra', "St John's wort induces CYP enzymes and P-glycoprotein and interacts with many cardiac drugs."]
+  ],
+  omega: [],
+  psilocybin: []
+};
+
+/* ---------------- The patients ----------------
+ * traits: age, sex, bmi, qtc, egfr, plus optional: preg (weeks), pp {wk, bf},
+ * liver, heart {mi, label}, sleep ('hyper' | 'insom'), seizure, pain, psych,
+ * si, meds, dialysis, htn.
+ * decisions[i]: kind 'start' (pick 1-2 treatments) or 'next' (an action).
+ *   keys: [{g:'best'|'good', m:{s:[slot,...]} or {a:[acts], i:[tokens]}, n:note}]
+ *   plan: what the case carries forward when the pick is not carried
+ *   carry: tokens whose pick is carried forward even when only acceptable
+ *   outcome (next): early | partial | none | response | remission | sidefx
+ *   maxed: dose already at the top of its range; failed: adequate trials failed
+ */
+const DC_CASES = [
+  {
+    id: 'trixie', name: 'Trixie', species: 'Triceratops', body: 'trike',
+    color: '#7fae6a', belly: '#d9e7b8', accent: '#3f6b3a',
+    traits: { age: 34, sex: 'F', bmi: 37, qtc: 428, egfr: 98, sleep: 'hyper' },
+    phq: 15,
+    say: 'I sleep eleven hours and still drag my frill around all day. I have put on weight, too. I would like a pill. I truly have no time for weekly sessions right now.',
+    hx: ['First episode, about 3 months', 'No suicidal thoughts', 'No other medicines'],
+    decisions: [
+      {
+        kind: 'start', keyTraits: ['bmi', 'sleep'],
+        keys: [
+          { g: 'best', m: { s: [['bupropion']] } },
+          { g: 'good', m: { s: [['@ssri4', 'vortioxetine', 'vilazodone', '@snri']] }, n: 'A VA/DoD first-line choice, but it does nothing special for her oversleeping or her weight.' },
+          { g: 'good', m: { s: [['@therapy']] }, n: 'Psychotherapy works as well as medication for uncomplicated MDD, but she asked for a pill and has no time for sessions.' },
+          { g: 'good', m: { s: [['bupropion'], ['@therapy']] }, n: 'Fine, but for uncomplicated MDD VA/DoD recommends starting one treatment chosen by preference, and she has no time for sessions.' }
+        ],
+        best: 'Bupropion XL',
+        why: 'Bupropion is on VA/DoD’s first-line list, it is activating (good for her hypersomnia and fatigue), it is weight-neutral or weight-reducing, and it causes little sexual dysfunction. She asked for medication, and VA/DoD recommends medication or psychotherapy alone for uncomplicated MDD, by preference.',
+        plan: ['bupropion']
+      },
+      {
+        kind: 'next', weeks: 6, phq: 10, outcome: 'partial', maxed: true, keyTraits: ['bmi'],
+        story: 'Six weeks on {plan}, at 300 mg for the last four. Taking it every morning. Better, but not well. She says she could make time for weekly sessions now.',
+        keys: [
+          { g: 'best', m: { a: ['add'], i: ['@therapy'] } },
+          { g: 'good', m: { a: ['raise'] }, n: 'Bupropion XL can go to 450 mg, but seizure risk rises with dose. The label caps it at 450 mg for that reason.' },
+          { g: 'good', m: { a: ['switch'], i: ['@first'] }, n: 'Switching is a VA/DoD option, but it throws away a partial response.' },
+          { g: 'good', m: { a: ['add'], i: ['@sga3'] }, n: 'Antipsychotic augmentation is a VA/DoD option, but at a BMI of 37 the weight gain, metabolic effects and akathisia count against it.' }
+        ],
+        best: 'Add CBT (or another evidence-based psychotherapy)',
+        why: 'A 33% drop after 6 weeks at a full dose is a partial response. VA/DoD lists switching, adding psychotherapy and adding an antipsychotic (not ranked). For her, adding psychotherapy keeps the gains she has, carries no weight or metabolic cost, and she can now make the time.',
+        plan: ['bupropion', 'cbt']
+      },
+      {
+        kind: 'next', weeks: 12, phq: 3, outcome: 'remission', keyTraits: [],
+        story: 'Twelve weeks in: {plan}. Hunting again, sleeping eight hours, frill held high.',
+        keys: [{ g: 'best', m: { a: ['continue'] } }],
+        best: 'Stay the course',
+        why: 'PHQ-9 under 5 is remission. VA/DoD strongly recommends continuing the antidepressant at the dose that worked for at least 6 months after remission, and finishing the psychotherapy course adds protection against relapse.',
+        plan: ['bupropion', 'cbt']
+      }
+    ],
+    epilogue: 'Trixie stayed on bupropion for nine months, finished CBT, and has kept her mornings for the herd.'
+  },
+  {
+    id: 'pippa', name: 'Pippa', species: 'Parasaurolophus', body: 'para',
+    color: '#c98a5a', belly: '#f2d9b8', accent: '#8a4f2a',
+    traits: { age: 29, sex: 'F', bmi: 26, qtc: 432, egfr: 110, preg: 16 },
+    phq: 12,
+    say: 'I should be excited about my egg. Instead I cry every evening and feel like I am failing already. I would rather not take medicine while I am carrying, if there is another way.',
+    hx: ['First episode, 2 months', 'No suicidal thoughts, no psychosis', 'No prior treatment'],
+    decisions: [
+      {
+        kind: 'start', keyTraits: ['preg'],
+        keys: [
+          { g: 'best', m: { s: [['@therapy']] } },
+          { g: 'good', m: { s: [['sertraline', 'escitalopram']] }, n: 'ACOG’s two named first-line SSRIs, but for mild-to-moderate depression in pregnancy VA/DoD strongly recommends psychotherapy first, and she would rather avoid medication.' },
+          { g: 'good', m: { s: [['sertraline', 'escitalopram'], ['@therapy']] }, n: 'Reasonable, but for mild-to-moderate depression in pregnancy psychotherapy alone comes first, and she would rather avoid medication.' }
+        ],
+        best: 'An evidence-based psychotherapy (CBT, IPT, behavioral activation or problem-solving therapy)',
+        why: 'For mild-to-moderate MDD in pregnancy or breastfeeding, VA/DoD strongly recommends evidence-based psychotherapy first-line. It matches her wish to avoid medication.',
+        plan: ['ipt'], carry: ['@therapy']
+      },
+      {
+        kind: 'next', weeks: 6, phq: 11, outcome: 'none', maxed: true, keyTraits: ['preg'],
+        story: 'Six weekly sessions of {plan}. Now 22 weeks along. She is barely eating, not sleeping and has stopped going to work.',
+        keys: [
+          { g: 'best', m: { a: ['add'], i: ['sertraline', 'escitalopram'] } },
+          { g: 'good', m: { a: ['add'], i: ['citalopram', 'fluoxetine'] }, n: 'A reasonable SSRI, but ACOG names sertraline or escitalopram for patients new to medication.' },
+          { g: 'good', m: { a: ['switch'], i: ['sertraline', 'escitalopram'] }, n: 'Starting the SSRI is right, but nothing argues for dropping the therapy she has already started.' }
+        ],
+        best: 'Add sertraline or escitalopram',
+        why: 'No meaningful response after 6 weeks of therapy, and she is now losing function and nutrition. Untreated depression in pregnancy carries real risks for her and the baby. Add an SSRI: for patients new to medication, ACOG names sertraline or escitalopram. Paroxetine is the one not to start.',
+        plan: ['$prev', 'sertraline'], carry: ['@ssri4']
+      },
+      {
+        kind: 'next', weeks: 18, phq: 4, outcome: 'remission', keyTraits: ['pp'],
+        pp: { wk: 3, bf: true },
+        story: 'Pippa hatched a healthy chick three weeks ago and is breastfeeding. Still on {plan}. She asks whether she has to stop her medicine to keep nursing.',
+        keys: [{ g: 'best', m: { a: ['continue'] } }],
+        best: 'Stay the course',
+        why: 'She is in remission in the highest-risk window for relapse. ACOG advises against stopping an antidepressant because of breastfeeding alone, and sertraline and escitalopram both pass into milk in small amounts. Continue for at least 6 months after remission.',
+        plan: ['$prev']
+      }
+    ],
+    epilogue: 'Pippa kept nursing and kept her SSRI through the chick’s first year.'
+  },
+  {
+    id: 'gwen', name: 'Gwen', species: 'Gallimimus', body: 'galli',
+    color: '#b7a36a', belly: '#efe6c6', accent: '#6f6235',
+    traits: { age: 31, sex: 'F', bmi: 20, qtc: 436, egfr: 105, preg: 30, psych: 'Believes her egg is cursed because she is wicked' },
+    phq: 25,
+    say: 'The egg is cursed. Everyone can see what I am. There is no point eating, it would only feed the curse.',
+    hx: ['Severe episode over 5 weeks', 'Eating very little, lost weight in the third trimester', 'Fixed guilty delusion; no hallucinations', 'Denies plans to harm herself or the egg'],
+    decisions: [
+      {
+        kind: 'start', keyTraits: ['psych', 'preg'],
+        keys: [
+          { g: 'best', m: { s: [['ect']] } },
+          { g: 'good', m: { s: [['sertraline', 'escitalopram', 'citalopram', 'fluoxetine'], ['@sga']] }, n: 'An antidepressant plus an antipsychotic is a standard treatment for psychotic depression, but it takes weeks, and she is not eating at 30 weeks.' }
+        ],
+        best: 'ECT',
+        why: 'Severe MDD with psychotic features and poor intake at 30 weeks needs a fast, definitive treatment. VA/DoD strongly recommends ECT for psychotic depression and when a rapid response is needed, and ECT is considered relatively safe in pregnancy with obstetric monitoring (fetal heart checks, uterine displacement, aspiration precautions).',
+        plan: ['ect']
+      },
+      {
+        kind: 'next', weeks: 3, phq: 4, outcome: 'remission', keyTraits: [],
+        story: 'Nine ECT treatments over three weeks. The delusion is gone and she is eating. Now 33 weeks along. The acute course is finished.',
+        actLabels: { continue: 'Keep ECT going (continuation sessions)', stop: 'Stop treatment' },
+        keys: [
+          { g: 'best', m: { a: ['add'], i: ['sertraline', 'escitalopram'] } },
+          { g: 'good', m: { a: ['continue'] }, n: 'Continuation ECT also prevents relapse, but weekly then monthly anesthesia through late pregnancy and delivery is a heavier lift than a daily SSRI.' },
+          { g: 'good', m: { a: ['add'], i: ['citalopram', 'fluoxetine'] }, n: 'A reasonable continuation SSRI, though ACOG names sertraline or escitalopram for patients new to medication.' },
+          { g: 'good', m: { a: ['add'], i: ['venlafaxine', 'desvenlafaxine', 'duloxetine'] }, n: 'ACOG calls SNRIs reasonable alternatives to SSRIs in pregnancy, but an SSRI is the first choice.' },
+          { g: 'good', m: { a: ['add'], i: ['@sga'] }, n: 'In remitted psychotic depression, continuing an antipsychotic alongside an antidepressant lowered relapse (STOP-PD II, sertraline plus olanzapine). On its own it is half that regimen; start the antidepressant first. Pregnancy data for these drugs are limited.' }
+        ],
+        wrong: { stop: 'Stopping now invites relapse: without continuation treatment, most patients relapse within months of a successful ECT course.' },
+        postECT: true,
+        best: 'Add sertraline or escitalopram (continuation pharmacotherapy)',
+        why: 'After a successful acute ECT course, most patients relapse within months without continuation treatment (84% within 6 months on placebo in Sackeim 2001). Late in pregnancy the practical route is continuation pharmacotherapy: start an SSRI (ACOG names sertraline or escitalopram) to carry her through delivery and the postpartum months, when relapse risk peaks. In psychotic depression, keeping an antipsychotic alongside it lowers relapse further (STOP-PD II).',
+        plan: ['sertraline']
+      }
+    ],
+    epilogue: 'Gwen stayed well on sertraline through delivery and the first postpartum months.'
+  },
+  {
+    id: 'maia', name: 'Maia', species: 'Maiasaura', body: 'maia',
+    color: '#8aa0b8', belly: '#dfe7ef', accent: '#4c6078',
+    traits: { age: 27, sex: 'F', bmi: 27, qtc: 430, egfr: 102, pp: { wk: 4, bf: true } },
+    phq: 22,
+    say: 'Even when the hatchlings sleep, I cannot. I cry all day and I feel like the worst mother in the nesting ground. I want to keep feeding them myself.',
+    hx: ['Onset in the first postpartum week', 'No psychosis; screened negative for bipolar disorder', 'Passive "they would be better off" thoughts, no plan or intent; partner at home'],
+    decisions: [
+      {
+        kind: 'start', keyTraits: ['pp'],
+        keys: [
+          { g: 'best', m: { s: [['sertraline'], ['@therapy']] } },
+          { g: 'good', m: { s: [['sertraline']] }, n: 'Sertraline is the right drug, but at PHQ-9 above 20 VA/DoD suggests adding psychotherapy.' },
+          { g: 'good', m: { s: [['zuranolone']] }, n: 'Zuranolone is approved for postpartum depression and ACOG says to consider it for moderate-to-severe cases, but there are no data on breastfed infants, she must not drive for 12 hours after each dose, and at PHQ-9 above 20 VA/DoD suggests adding psychotherapy.' },
+          { g: 'good', m: { s: [['zuranolone'], ['@therapy']] }, n: 'A defensible choice: zuranolone works within days and ACOG says to consider it for moderate-to-severe postpartum depression. But milk levels aside, there are no data on breastfed infants, and she wants to keep nursing; sertraline has the most breastfeeding data.' },
+          { g: 'good', m: { s: [['escitalopram', 'citalopram', 'paroxetine'], ['@therapy']] }, n: 'A reasonable SSRI, but sertraline has the best breastfeeding data.' },
+          { g: 'good', m: { s: [['escitalopram', 'citalopram', 'paroxetine']] }, n: 'A reasonable SSRI, but sertraline has the best breastfeeding data, and at PHQ-9 above 20 VA/DoD suggests adding psychotherapy.' },
+          { g: 'good', m: { s: [['@therapy']] }, n: 'Psychotherapy is first-line for mild-to-moderate perinatal depression. At PHQ-9 22 she needs medication too.' }
+        ],
+        best: 'Sertraline plus psychotherapy',
+        why: 'PHQ-9 22 is severe, and VA/DoD suggests medication plus psychotherapy for severe MDD. ACOG names SSRIs first-line, and sertraline has the most breastfeeding data of any antidepressant (infant levels usually undetectable). Zuranolone is a fair alternative when a fast response matters, but there are no data on breastfed infants.',
+        plan: ['sertraline', 'cbt']
+      },
+      {
+        kind: 'next', weeks: 6, phq: 13, outcome: 'partial', maxed: false, keyTraits: ['pp'],
+        story: 'Six weeks on {plan}, with sertraline at 100 mg for the last four. Sleeping in longer stretches, still flat and tearful most days.',
+        keys: [
+          { g: 'best', m: { a: ['raise'], i: ['sertraline'] } },
+          { g: 'good', m: { a: ['add'], i: ['zuranolone'] }, n: 'Its label allows use alongside an oral antidepressant, but sertraline still has room to go up (to 200 mg).' }
+        ],
+        best: 'Raise the sertraline dose',
+        why: 'A 41% drop is a partial response, but sertraline is only at 100 mg of a possible 200. VA/DoD’s switch-or-augment options are for a partial response to a maximized dose, so optimize first.',
+        plan: ['sertraline', 'cbt']
+      },
+      {
+        kind: 'next', weeks: 12, phq: 3, outcome: 'remission', keyTraits: [],
+        story: 'Twelve weeks: sertraline 150 mg plus weekly CBT. Laughing at the hatchlings again.',
+        keys: [{ g: 'best', m: { a: ['continue'] } }],
+        best: 'Stay the course',
+        why: 'Remission. Continue the antidepressant for at least 6 months after remission (VA/DoD, strong), and keep breastfeeding; there is no need to stop either.',
+        plan: ['sertraline', 'cbt']
+      }
+    ],
+    epilogue: 'Maia nursed the clutch through their first season and tapered sertraline the next spring.'
+  },
+  {
+    id: 'bruno', name: 'Bruno', species: 'Brontosaurus', body: 'bronto',
+    color: '#8f9aa3', belly: '#d7dde2', accent: '#5b666f',
+    traits: { age: 79, sex: 'M', bmi: 18, qtc: 446, egfr: 52, sleep: 'insom' },
+    phq: 17,
+    say: 'I wake at three every morning and stare at the stars. Food has no taste; I have lost five kilos. My grandchildren worry. I am not one for talking about feelings with a stranger.',
+    hx: ['First episode, 4 months', 'No suicidal thoughts', 'Mild CKD (eGFR 52); sodium normal'],
+    decisions: [
+      {
+        kind: 'start', keyTraits: ['sleep', 'bmi', 'age'],
+        keys: [
+          { g: 'best', m: { s: [['mirtazapine']] } },
+          { g: 'good', m: { s: [['sertraline', 'escitalopram', 'citalopram', 'vortioxetine']] }, n: 'A reasonable choice for an older adult (start low and check sodium), but it does nothing special for his insomnia or weight loss.' },
+          { g: 'good', m: { s: [['@therapy']] }, n: 'VA/DoD suggests psychotherapy first-line at 65 and older for mild-to-moderate MDD, but he declines it, and his insomnia and weight loss argue for a medication that targets them.' },
+          { g: 'good', m: { s: [['mirtazapine'], ['@therapy']] }, n: 'Fine, but he declines therapy, and for uncomplicated MDD VA/DoD recommends starting one treatment chosen by preference.' }
+        ],
+        best: 'Mirtazapine',
+        why: 'Mirtazapine is on VA/DoD’s first-line list and targets his biggest problems: it is sedating at bedtime and brings back appetite and weight. It has few drug interactions and little sexual dysfunction, and it is not on the Beers “avoid” lists (Beers still advises checking sodium). Start low (7.5 to 15 mg at bedtime) given his age and eGFR of 52.',
+        plan: ['mirtazapine']
+      },
+      {
+        kind: 'next', weeks: 6, phq: 13, outcome: 'none', maxed: false, keyTraits: [],
+        story: 'Six weeks on {plan}, still at the 15 mg starting dose. Sleeping through to dawn and eating breakfast again, but mood and interest are barely better.',
+        keys: [
+          { g: 'best', m: { a: ['raise'], i: ['mirtazapine'] } },
+          { g: 'good', m: { a: ['add'], i: ['@therapy'] }, n: 'Reasonable, but he has declined therapy, and mirtazapine has not been pushed past its starting dose yet.' }
+        ],
+        best: 'Raise the mirtazapine dose',
+        why: 'PHQ-9 17 to 13 is a 24% drop: no meaningful response yet. He is on the starting dose (15 mg of a possible 45). Maximize before switching or augmenting; VA/DoD’s next-step options assume a maximized trial.',
+        plan: ['mirtazapine']
+      },
+      {
+        kind: 'next', weeks: 12, phq: 4, outcome: 'remission', keyTraits: [],
+        story: 'Twelve weeks: mirtazapine 30 mg at bedtime. Back up 4 kilos and walking to the lake every morning with the grandchildren.',
+        keys: [{ g: 'best', m: { a: ['continue'] } }],
+        best: 'Stay the course',
+        why: 'Remission. VA/DoD strongly recommends continuing at the effective dose for at least 6 months after remission. Older adults relapse often, so many clinicians continue for longer.',
+        plan: ['mirtazapine']
+      }
+    ],
+    epilogue: 'Bruno kept his mirtazapine and his lakeside walks for a year before tapering.'
+  },
+  {
+    id: 'stego', name: 'Stan', species: 'Stegosaurus', body: 'stego',
+    color: '#9a8a5a', belly: '#e6dcb6', accent: '#b5523b',
+    traits: { age: 52, sex: 'M', bmi: 27, qtc: 438, egfr: 88, liver: 'Alcohol-related cirrhosis, Child-Pugh B', pain: 'Chronic low back pain' },
+    phq: 16,
+    say: 'Four months without a drink, and I feel worse than when I was drinking. My back aches under these plates all day. The liver doctor says I am lucky to be here.',
+    hx: ['First depressive episode', 'Alcohol use disorder, in early remission (4 months)', 'No suicidal thoughts', 'Mild jaundice on exam'],
+    decisions: [
+      {
+        kind: 'start', keyTraits: ['liver', 'pain'],
+        keys: [
+          { g: 'best', m: { s: [['escitalopram']] } },
+          { g: 'good', m: { s: [['citalopram', 'mirtazapine', 'vortioxetine', 'desvenlafaxine']] }, n: 'Usable with care and dose limits in cirrhosis, but escitalopram is the usual first choice.' },
+          { g: 'good', m: { s: [['@therapy']] }, n: 'A first-line option that also helps chronic pain, but at PHQ-9 16 most would start escitalopram as well or instead.' },
+          { g: 'good', m: { s: [['escitalopram'], ['@therapy']] }, n: 'Reasonable. For uncomplicated MDD, VA/DoD recommends starting one treatment chosen by preference; it suggests combining for severe, persistent or recurrent MDD.' }
+        ],
+        best: 'Escitalopram, at 10 mg',
+        why: 'Duloxetine is the trap: it would treat both his back and his mood, but its label says to avoid it in cirrhosis or heavy alcohol use. Escitalopram (label: 10 mg/day in hepatic impairment) is the usual pick. Sertraline is the second trap: its label does not recommend it at Child-Pugh 7 or more, and he is Child-Pugh B.',
+        plan: ['escitalopram'], carry: ['escitalopram', 'citalopram']
+      },
+      {
+        kind: 'next', weeks: 6, phq: 11, outcome: 'partial', maxed: true, keyTraits: ['liver', 'pain'],
+        story: 'Six weeks on {plan}, already at the most the wizard will give with his liver. Still sober. Mood a little better; back pain unchanged.',
+        keys: [
+          { g: 'best', m: { a: ['add'], i: ['@therapy'] } },
+          { g: 'good', m: { a: ['switch'], i: ['escitalopram', 'mirtazapine', 'vortioxetine'] }, n: 'Switching is a VA/DoD option, but it gives up the partial response he has.' },
+          { g: 'good', m: { a: ['add'], i: ['aripiprazole', 'brexpiprazole'] }, n: 'A VA/DoD option, but it adds a drug to a sick liver. Start low if used.' }
+        ],
+        best: 'Add CBT',
+        why: 'A 31% drop at his hepatic dose ceiling is a partial response. Raising the dose is not an option, so switch or augment (VA/DoD). Adding CBT keeps the gains, puts no load on the liver, and CBT also has evidence for chronic low back pain and supports his sobriety.',
+        plan: ['$prev', 'cbt']
+      },
+      {
+        kind: 'next', weeks: 14, phq: 4, outcome: 'remission', keyTraits: [],
+        story: 'Fourteen weeks: {plan}. Six months sober, walking again, and the back is more manageable.',
+        keys: [{ g: 'best', m: { a: ['continue'] } }],
+        best: 'Stay the course',
+        why: 'Remission. Continue the antidepressant for at least 6 months after remission (VA/DoD, strong). Recurrent depression is a common trigger for return to drinking.',
+        plan: ['$prev']
+      }
+    ],
+    epilogue: 'Stan passed a year sober and kept his liver numbers steady.'
+  },
+  {
+    id: 'anky', name: 'Agnes', species: 'Ankylosaurus', body: 'anky',
+    color: '#8c7a6a', belly: '#d9cdbf', accent: '#5a4a3c',
+    traits: { age: 66, sex: 'F', bmi: 29, qtc: 444, egfr: 9, dialysis: true, pain: 'Burning diabetic neuropathy in all four feet' },
+    phq: 15,
+    say: 'Three afternoons a week tied to the dialysis machine, and my feet burn all night. I used to swing this tail with pride. Now I just sit.',
+    hx: ['End-stage kidney disease on hemodialysis, 2 years', 'Type 2 diabetes with painful neuropathy', 'First depressive episode; no suicidal thoughts'],
+    decisions: [
+      {
+        kind: 'start', keyTraits: ['egfr', 'pain'],
+        keys: [
+          { g: 'best', m: { s: [['sertraline']] } },
+          { g: 'good', m: { s: [['@therapy']] }, n: 'In ASCEND, CBT also improved depression in hemodialysis patients (sertraline did modestly better), and VA/DoD suggests psychotherapy first at 65 and older.' },
+          { g: 'good', m: { s: [['sertraline'], ['@therapy']] }, n: 'Reasonable. For uncomplicated MDD, VA/DoD recommends starting one treatment chosen by preference; it suggests combining for severe, persistent or recurrent MDD.' },
+          { g: 'good', m: { s: [['escitalopram', 'citalopram', 'fluoxetine', 'vortioxetine']] }, n: 'Usable on dialysis with care, but sertraline has the dialysis trial data and needs no dose change.' }
+        ],
+        best: 'Sertraline',
+        why: 'Duloxetine is the trap: perfect for diabetic neuropathy, but its label says to avoid it when the GFR is below 30. Sertraline needs no renal dose change and was tested in hemodialysis patients in ASCEND. (In non-dialysis CKD, the CAST trial found sertraline no better than placebo, which is why the dialysis detail matters.)',
+        plan: ['sertraline']
+      },
+      {
+        kind: 'next', weeks: 6, phq: 13, outcome: 'none', maxed: false, keyTraits: [],
+        story: 'Six weeks on sertraline, still at the 50 mg starting dose. A little more energy on non-dialysis days.',
+        keys: [
+          { g: 'best', m: { a: ['raise'], i: ['sertraline'] } },
+          { g: 'good', m: { a: ['add'], i: ['@therapy'] }, n: 'Helpful, but sertraline has not been optimized yet.' }
+        ],
+        best: 'Raise the sertraline dose',
+        why: 'A 13% drop is no meaningful response, but the trial is not adequate yet: sertraline is at 50 mg of a possible 200. Optimize the dose first; it needs no renal adjustment.',
+        plan: ['sertraline']
+      },
+      {
+        kind: 'next', weeks: 12, phq: 12, outcome: 'none', maxed: true, keyTraits: ['egfr'],
+        story: 'Twelve weeks: sertraline 200 mg for the last six. Taking every dose. Still flat, still sitting out the herd walks.',
+        keys: [
+          { g: 'best', m: { a: ['add'], i: ['@therapy'] } },
+          { g: 'good', m: { a: ['switch'], i: ['escitalopram', 'vortioxetine', 'mirtazapine', 'bupropion'] }, n: 'Switching is a VA/DoD option. Check the renal dosing of whatever you switch to.' },
+          { g: 'good', m: { a: ['add'], i: ['aripiprazole', 'brexpiprazole'] }, n: 'A VA/DoD option. Aripiprazole needs no renal dose change; brexpiprazole’s MDD maximum is 2 mg/day when creatinine clearance is below 60. She is 66, so watch for akathisia and falls.' }
+        ],
+        best: 'Add CBT',
+        why: 'A 20% drop after an adequate, maximized trial is no meaningful response, so switch or augment (VA/DoD). Adding CBT is safe on dialysis, has ASCEND data in this population, and suits a 66-year-old. Lithium is out (renally cleared), and so is duloxetine (GFR under 30).',
+        plan: ['sertraline', 'cbt']
+      }
+    ],
+    epilogue: 'With CBT on her non-dialysis days, Agnes reached a PHQ-9 of 6 by spring and rejoined the herd walks.'
+  },
+  {
+    id: 'pachy', name: 'Percy', species: 'Pachycephalosaurus', body: 'pachy',
+    color: '#a0826a', belly: '#e9d8c4', accent: '#6b4a34',
+    traits: { age: 61, sex: 'M', bmi: 28, qtc: 446, egfr: 78, heart: { mi: true, label: 'MI 6 weeks ago (stented); LVEF 45%' }, htn: true, meds: 'Aspirin, ticagrelor, atorvastatin, metoprolol' },
+    phq: 14,
+    say: 'I have butted heads my whole life. Then my heart gave out mid-charge. Six weeks later I cannot enjoy anything, and I am sure the next one will finish me.',
+    hx: ['First depressive episode, started 4 weeks after the MI', 'No suicidal thoughts', 'Cardiac rehab twice a week'],
+    decisions: [
+      {
+        kind: 'start', keyTraits: ['heart'],
+        keys: [
+          { g: 'best', m: { s: [['sertraline']] } },
+          { g: 'good', m: { s: [['escitalopram', 'mirtazapine', 'vortioxetine', 'fluoxetine']] }, n: 'Reasonable after an MI, but sertraline has the strongest post-MI safety data (SADHART).' },
+          { g: 'good', m: { s: [['@therapy']] }, n: 'A first-line choice; CBT after MI (ENRICHD) modestly helped depression. Sertraline is the better-studied fit.' },
+          { g: 'good', m: { s: [['sertraline'], ['@therapy']] }, n: 'Reasonable. For uncomplicated MDD, VA/DoD recommends starting one treatment chosen by preference; it suggests combining for severe, persistent or recurrent MDD.' }
+        ],
+        best: 'Sertraline',
+        why: 'SADHART started sertraline after an acute MI or unstable angina and found no effect on LVEF, arrhythmias or QTc. Citalopram’s label says to avoid it after a recent MI, and tricyclics are contraindicated in the acute recovery period. On aspirin plus ticagrelor, warn him about bleeding; SSRIs add to it.',
+        plan: ['sertraline']
+      },
+      {
+        kind: 'next', weeks: 2, phq: 13, outcome: 'early', keyTraits: [],
+        story: 'Two weeks on sertraline 50 mg. A bit of nausea that is fading. His mate is annoyed that he is no better and wants a switch.',
+        keys: [
+          { g: 'best', m: { a: ['continue'] } },
+          { g: 'good', m: { a: ['raise'], i: ['sertraline'] }, n: 'A small step up is allowed, but at 2 weeks the trial has barely begun.' }
+        ],
+        best: 'Stay the course',
+        why: 'Two weeks is too early to judge. VA/DoD defines an adequate trial as 6 to 12 weeks, including at least 4 to 6 weeks at a maximized dose. Reassure, manage side effects and reassess.',
+        plan: ['sertraline']
+      },
+      {
+        kind: 'next', weeks: 8, phq: 3, outcome: 'remission', keyTraits: [],
+        story: 'Eight weeks: sertraline 100 mg. Finishing cardiac rehab, head held high again.',
+        keys: [{ g: 'best', m: { a: ['continue'] } }],
+        best: 'Stay the course',
+        why: 'Remission. Continue at least 6 months after remission (VA/DoD, strong).',
+        plan: ['$prev']
+      }
+    ],
+    epilogue: 'Percy graduated from cardiac rehab and kept sertraline for the year.'
+  },
+  {
+    id: 'velma', name: 'Velma', species: 'Velociraptor', body: 'raptor',
+    color: '#6f8f9e', belly: '#d6e2e7', accent: '#c7643a',
+    traits: { age: 24, sex: 'F', bmi: 23, qtc: 420, egfr: 120, seizure: 'Epilepsy, seizure-free 1 year on levetiracetam', sleep: 'hyper', meds: 'Levetiracetam; smokes a pack a day' },
+    phq: 13,
+    say: 'I nap between every hunt and still wake up tired. I want to quit smoking too. My friend said there is one pill that does both.',
+    hx: ['First episode, 2 months', 'No suicidal thoughts', 'Mood dipped after levetiracetam was raised last spring'],
+    decisions: [
+      {
+        kind: 'start', keyTraits: ['seizure', 'sleep'],
+        keys: [
+          { g: 'best', m: { s: [['sertraline', 'escitalopram', 'fluoxetine']] } },
+          { g: 'good', m: { s: [['citalopram', 'vortioxetine', 'vilazodone', 'venlafaxine', 'desvenlafaxine', 'duloxetine']] }, n: 'A reasonable first-line choice in epilepsy; the SSRIs below are the best studied.' },
+          { g: 'good', m: { s: [['@therapy']] }, n: 'A first-line option for uncomplicated MDD.' },
+          { g: 'good', m: { s: [['sertraline', 'escitalopram', 'fluoxetine'], ['@therapy']] }, n: 'Reasonable. For uncomplicated MDD, VA/DoD recommends starting one treatment chosen by preference; it suggests combining for severe, persistent or recurrent MDD.' }
+        ],
+        best: 'An SSRI such as sertraline, escitalopram or fluoxetine',
+        why: 'Bupropion is the trap: activating and a smoking-cessation drug, but contraindicated in seizure disorder. SSRIs at usual doses are considered safe in epilepsy. Also ask her neurologist about levetiracetam, which can cause irritability and depression. For smoking, use nicotine replacement rather than bupropion.',
+        plan: ['sertraline'], carry: ['sertraline', 'escitalopram', 'fluoxetine', 'citalopram']
+      },
+      {
+        kind: 'next', weeks: 6, phq: 6, outcome: 'response', maxed: false, keyTraits: [],
+        story: 'Six weeks on {plan}, still at the starting dose. Up before noon most days; she still tires fast and enjoys things less than she used to.',
+        keys: [
+          { g: 'best', m: { a: ['raise'] } },
+          { g: 'good', m: { a: ['continue'] }, n: 'She is still improving, so waiting a few weeks is defensible. But she sits on a starting dose short of remission.' },
+          { g: 'good', m: { a: ['add'], i: ['@therapy'] }, n: 'Reasonable for residual symptoms, but raising the dose comes first.' }
+        ],
+        best: 'Raise the dose',
+        why: 'A 54% drop is a response, but a PHQ-9 of 6 is not remission, and residual symptoms predict relapse. The goal is remission. She is on a starting dose with room to go up, so optimize before adding anything.',
+        plan: ['$prev']
+      },
+      {
+        kind: 'next', weeks: 12, phq: 3, outcome: 'remission', keyTraits: [],
+        story: 'Twelve weeks: {plan} at the higher dose. Still seizure-free, and down to five cigarettes a day on the patch.',
+        keys: [{ g: 'best', m: { a: ['continue'] } }],
+        best: 'Stay the course',
+        why: 'Remission. Continue at least 6 months after remission (VA/DoD, strong).',
+        plan: ['$prev']
+      }
+    ],
+    epilogue: 'Velma quit smoking by summer and stayed seizure-free.'
+  },
+  {
+    id: 'iggy', name: 'Iggy', species: 'Iguanodon', body: 'iguano',
+    color: '#5f8f6a', belly: '#cfe3cf', accent: '#2f5a3a',
+    traits: { age: 45, sex: 'M', bmi: 25, qtc: 496, egfr: 95, sleep: 'insom', meds: 'Nadolol (congenital long QT syndrome, type 1)' },
+    phq: 14,
+    say: 'My heart doctor says my QT is long from birth, so I carry this beta-blocker everywhere. Now I lie awake every night and nothing feels worth doing. I would rather take a medicine than start weekly sessions.',
+    hx: ['First episode, 3 months', 'No suicidal thoughts', 'Potassium and magnesium normal'],
+    decisions: [
+      {
+        kind: 'start', keyTraits: ['qtc', 'sleep'],
+        keys: [
+          { g: 'best', m: { s: [['vortioxetine']] } },
+          { g: 'good', m: { s: [['sertraline']] }, n: 'Low QT risk at usual doses, but its label now advises caution with QT risk factors. Vortioxetine had no QTc effect at all.' },
+          { g: 'good', m: { s: [['bupropion']] }, n: 'No meaningful QT effect, but it is activating and would make his insomnia worse.' },
+          { g: 'good', m: { s: [['@therapy']] }, n: 'QT-neutral and first-line, but he would rather take a medicine.' }
+        ],
+        best: 'Vortioxetine',
+        why: 'Congenital long QT with a QTc of 496: citalopram’s label says avoid it, and escitalopram, trazodone, tricyclics and quetiapine all lengthen QTc. Vortioxetine had no QTc effect in its thorough QT study and does not worsen insomnia the way bupropion can. CBT for insomnia would help his sleep without touching the QT.',
+        plan: ['vortioxetine'], carry: ['vortioxetine', 'sertraline']
+      },
+      {
+        kind: 'next', weeks: 6, phq: 13, outcome: 'none', maxed: true, keyTraits: ['qtc'],
+        story: 'Six weeks on {plan}, at the top of its range for the last four. Taking it nightly. A little nausea early on. No better.',
+        keys: [
+          { g: 'best', m: { a: ['switch'], i: ['sertraline', 'vortioxetine', 'vilazodone'] } },
+          { g: 'good', m: { a: ['switch'], i: ['bupropion'] }, n: 'QT-safe, but activating, and insomnia is already his problem.' },
+          { g: 'good', m: { a: ['add'], i: ['@therapy'] }, n: 'A VA/DoD option. With no response at all, many clinicians would switch the drug rather than build on it.' },
+          { g: 'good', m: { a: ['add'], i: ['aripiprazole', 'brexpiprazole'] }, n: 'A VA/DoD option with little QT effect, though augmentation suits a partial response better than none.' }
+        ],
+        best: 'Switch to another QT-safe antidepressant',
+        why: 'A 7% drop after an adequate, maximized trial is no response. VA/DoD lists switching and augmenting; with no response at all, switching is the usual move. The target has to be QT-safe again, so not citalopram, escitalopram, tricyclics, trazodone or quetiapine.',
+        plan: prev => prev.indexOf('sertraline') >= 0 ? ['vortioxetine'] : ['sertraline'], carry: ['sertraline', 'vortioxetine', 'bupropion', 'vilazodone']
+      },
+      {
+        kind: 'next', weeks: 12, phq: 4, outcome: 'remission', keyTraits: [],
+        story: 'Twelve weeks: {plan}. A follow-up ECG shows QTc 498, unchanged. Sleeping six or seven hours.',
+        keys: [{ g: 'best', m: { a: ['continue'] } }],
+        best: 'Stay the course',
+        why: 'Remission with a stable QTc. Continue at least 6 months after remission (VA/DoD, strong), and keep checking the ECG after any medication change.',
+        plan: ['$prev']
+      }
+    ],
+    epilogue: 'Iggy’s QTc stayed put and so did his mood.'
+  },
+  {
+    id: 'rex', name: 'Rex', species: 'Tyrannosaurus', body: 'rex',
+    color: '#7a6a8f', belly: '#ded6e8', accent: '#4a3d5c',
+    traits: { age: 47, sex: 'M', bmi: 28, qtc: 432, egfr: 92, htn: true, meds: 'Lisinopril (blood pressure controlled)' },
+    phq: 23,
+    say: 'I have stopped hunting. I cannot get out of the cave most days, and I cannot even reach my own face to wipe it. Nothing has felt like this before.',
+    hx: ['First episode, 3 months, steadily worse', 'No psychosis', 'No suicidal thoughts; protective factors strong'],
+    decisions: [
+      {
+        kind: 'start', keyTraits: [],
+        keys: [
+          { g: 'best', m: { s: [['@first'], ['@therapy']] } },
+          { g: 'good', m: { s: [['@first']] }, n: 'A first-line medication, but at PHQ-9 above 20 VA/DoD suggests adding an evidence-based psychotherapy.' },
+          { g: 'good', m: { s: [['@therapy']] }, n: 'A first-line therapy, but at PHQ-9 above 20 VA/DoD suggests adding medication.' }
+        ],
+        best: 'A first-line antidepressant plus psychotherapy',
+        why: 'PHQ-9 23 is severe. For severe, persistent or recurrent MDD, VA/DoD suggests medication plus an evidence-based psychotherapy rather than either alone.',
+        plan: ['sertraline', 'cbt'], carryBest: true
+      },
+      {
+        kind: 'next', weeks: 6, phq: 15, outcome: 'partial', maxed: true, keyTraits: [],
+        story: 'Six weeks on {plan}, the medicine at the top of its range for the last four. He makes every session. Hunting once a week again, but still heavy and joyless.',
+        keys: [
+          { g: 'best', m: { a: ['add'], i: ['@sga'] } },
+          { g: 'good', m: { a: ['switch'], i: ['@first'] }, n: 'Switching is a VA/DoD option, but it gives up the partial response.' },
+          { g: 'good', m: { a: ['add'], i: ['lithium'] }, n: 'Lithium augmentation has older trial support and is in other guidelines, but it is not one of VA/DoD 2022’s named options, and it needs level and renal monitoring.' }
+        ],
+        best: 'Add an antipsychotic (aripiprazole, brexpiprazole, cariprazine or quetiapine XR)',
+        why: 'A 35% drop at a maximized dose with psychotherapy already in place is a partial response. Augmenting with a second-generation antipsychotic is a VA/DoD option that keeps the gains he has. Aripiprazole, brexpiprazole, cariprazine and quetiapine XR are FDA-approved add-ons. rTMS, esketamine and ECT come after more failed trials.',
+        plan: ['$prev', 'aripiprazole'], carry: ['aripiprazole', 'brexpiprazole', 'cariprazine']
+      },
+      {
+        kind: 'next', weeks: 10, phq: 6, outcome: 'sidefx', keyTraits: [],
+        story: 'Four weeks after adding {last}: PHQ-9 down to 6. But he paces the cave all evening, cannot sit through a meal, and describes an inner restlessness "like ants under my scales".',
+        keys: [
+          { g: 'best', m: { a: ['lower'], i: ['@sga'] } },
+          { g: 'good', m: { a: ['switch'], i: ['brexpiprazole', 'quetiapine'] }, n: 'Reasonable if lowering the dose fails: brexpiprazole causes less akathisia than aripiprazole, and quetiapine little (at the cost of sedation and weight).' }
+        ],
+        wrong: {
+          raise: 'Raising the dose would worsen akathisia. Restlessness after starting a D2 partial agonist is a side effect, not agitated depression.',
+          continue: 'Ignoring akathisia is risky: it drives people to stop treatment and has been linked to suicidality.',
+          stop: 'He is responding. Stopping everything throws that away; fix the side effect instead.'
+        },
+        best: 'Lower the antipsychotic dose',
+        why: 'Inner restlessness and pacing after adding the antipsychotic is akathisia, common with the D2 partial agonists. First move: lower the dose (propranolol is the usual add-on if it persists). If it does not settle, switch to an add-on with less akathisia. Never push the dose up into it.',
+        plan: ['$prev']
+      }
+    ],
+    epilogue: 'At the lower dose the ants went away. Rex reached remission a month later.'
+  },
+  {
+    id: 'allie', name: 'Allie', species: 'Allosaurus', body: 'allo',
+    color: '#b0705a', belly: '#f0d2c2', accent: '#6e3b2c',
+    traits: { age: 41, sex: 'F', bmi: 24, qtc: 430, egfr: 100 },
+    phq: 22, start: ['venlafaxine'],
+    say: 'Two medicines at full dose, months each, and twelve sessions of CBT. I am still underwater. Please do not suggest the shock treatment. I am terrified of losing my memories.',
+    hx: ['Sertraline 200 mg for 8 weeks: no response', 'Now on venlafaxine XR 225 mg for 8 weeks: no response', 'Completed 12 sessions of CBT', 'No psychosis, no suicidal thoughts, no seizures'],
+    decisions: [
+      {
+        kind: 'next', weeks: 0, phq: 22, outcome: 'none', maxed: true, failed: 2, intro: true, keyTraits: [],
+        story: 'Allie is on venlafaxine XR 225 mg after two adequate trials that did not work. She can come in every weekday.',
+        keys: [
+          { g: 'best', m: { a: ['add', 'switch'], i: ['rtms'] } },
+          { g: 'good', m: { a: ['add'], i: ['@rapid'] }, n: 'VA/DoD suggests ketamine or esketamine as an add-on after several failed trials. A fair choice, but rTMS has no dissociation, no REMS visit time and no abuse liability.' },
+          { g: 'good', m: { a: ['add'], i: ['@sga'] }, n: 'A VA/DoD option after a failed trial, though after two failures rTMS adds a different mechanism.' },
+          { g: 'good', m: { a: ['switch'], i: ['@first', '@tca', '@maoi'] }, n: 'Another switch is a VA/DoD option (tricyclics and MAOIs included), but the odds drop with each failed trial.' },
+          { g: 'good', m: { a: ['add', 'switch'], i: ['ect'] }, n: 'ECT is the most effective option (VA/DoD strongly recommends it after several failed antidepressants), but she has declined it, and her preference counts.' },
+          { g: 'good', m: { a: ['add'], i: ['lithium'] }, n: 'Lithium augmentation has trial support and is in other guidelines, but it is not one of VA/DoD 2022’s named options.' }
+        ],
+        best: 'rTMS',
+        why: 'After two or more failed adequate trials, VA/DoD suggests rTMS. It is outpatient, needs no anesthesia, does not affect memory, and takes daily sessions for about 6 weeks, which she can manage. ECT is more effective but she has declined it; ketamine and esketamine are add-ons for after several failures.',
+        plan: ['venlafaxine', 'rtms']
+      },
+      {
+        kind: 'next', weeks: 6, phq: 21, outcome: 'none', maxed: true, failed: 3, keyTraits: [],
+        story: 'Thirty rTMS sessions over six weeks, still on venlafaxine. Barely a dent. She says quietly, "I will consider anything now. Even that."',
+        keys: [
+          { g: 'best', m: { a: ['add', 'switch'], i: ['ect'] } },
+          { g: 'good', m: { a: ['add'], i: ['@rapid'] }, n: 'A VA/DoD add-on after several failed trials, but ECT is the stronger recommendation and she is now open to it.' },
+          { g: 'good', m: { a: ['add'], i: ['@sga', 'lithium'] }, n: 'Still an option, but after three failures ECT has by far the best odds.' },
+          { g: 'good', m: { a: ['switch'], i: ['@tca', '@maoi'] }, n: 'Tricyclics and MAOIs are VA/DoD switch options for resistant depression, but ECT has far better odds here.' }
+        ],
+        best: 'ECT',
+        why: 'Severe MDD after three failed adequate trials (two medications and rTMS). VA/DoD strongly recommends ECT for severe MDD with poor response to multiple antidepressants, and she now consents. Memory effects are mostly temporary; right unilateral ultrabrief technique reduces them.',
+        plan: ['venlafaxine', 'ect']
+      }
+    ],
+    epilogue: 'Allie remitted after eleven ECT treatments and moved to continuation treatment. A few weeks around the treatments are hazy; her older memories are intact.'
+  },
+  {
+    id: 'spike', name: 'Spike', species: 'Spinosaurus', body: 'spino',
+    color: '#5a7f94', belly: '#cfe0e8', accent: '#b0563c',
+    traits: { age: 38, sex: 'M', bmi: 24, qtc: 436, egfr: 96, si: 'Daily suicidal thoughts with a plan', meds: 'Escitalopram 20 mg for 10 weeks' },
+    phq: 26, start: ['escitalopram'],
+    say: 'I have stopped eating. I have a plan for how I would end it. The only reason I came is that my brother dragged me to the river bank.',
+    hx: ['Admitted voluntarily to the inpatient unit; safety plan and 1:1 observation in place', 'Escitalopram 20 mg for 10 weeks: PHQ-9 24 to 26', 'No psychosis'],
+    decisions: [
+      {
+        kind: 'next', weeks: 0, phq: 26, outcome: 'none', maxed: true, failed: 1, intro: true, keyTraits: ['si'],
+        story: 'Inpatient, on 1:1 observation. Not eating. Ten weeks of escitalopram 20 mg have done nothing.',
+        keys: [
+          { g: 'best', m: { a: ['add', 'switch'], i: ['ect'] } },
+          { g: 'good', m: { a: ['add'], i: ['esketamine'] }, n: 'FDA-approved, with an oral antidepressant, for depressive symptoms in MDD with acute suicidal ideation or behavior. But it has not been shown to prevent suicide, and ECT is the strong recommendation here.' },
+          { g: 'good', m: { a: ['add'], i: ['ketamine'] }, n: 'IV ketamine acts within hours, but its effect fades in days, it is off-label, and ECT is VA/DoD’s strong recommendation.' },
+          { g: 'good', m: { a: ['add'], i: ['lithium'] }, n: 'Lithium has long-term anti-suicide evidence, but it works over weeks and he needs a fast response.' },
+          { g: 'good', m: { a: ['add'], i: ['@sga'] }, n: 'A VA/DoD option after a failed trial, but it takes weeks, and he is not eating.' },
+          { g: 'good', m: { a: ['switch'], i: ['@first'] }, n: 'A new antidepressant is a VA/DoD option, but it takes weeks he does not have.' }
+        ],
+        best: 'ECT',
+        why: 'Severe MDD with a suicide plan and poor intake needs a rapid, definitive treatment. VA/DoD strongly recommends ECT for severe suicidality or a need for rapid response. Safety measures (observation, means restriction, the safety plan) run alongside, whatever the treatment.',
+        plan: ['escitalopram', 'ect']
+      },
+      {
+        kind: 'next', weeks: 3, phq: 6, outcome: 'response', maxed: true, failed: 1, keyTraits: ['si'],
+        story: 'Eight ECT treatments over three weeks. Eating, no suicidal thoughts for ten days, planning discharge. The acute ECT course is finished.',
+        actLabels: { continue: 'Keep ECT going (continuation sessions)', stop: 'Stop treatment' },
+        keys: [
+          { g: 'best', m: { a: ['add'], i: ['lithium'] } },
+          { g: 'best', m: { a: ['continue'] } },
+          { g: 'good', m: { a: ['switch'], i: ['@first'] }, n: 'Moving to a new antidepressant after escitalopram failed is reasonable for continuation, but on its own it protects less than lithium plus an antidepressant.' }
+        ],
+        wrong: { stop: 'Stopping now invites relapse: without continuation treatment, most patients relapse within months of a successful ECT course.' },
+        postECT: true,
+        best: 'Add lithium, or continue ECT as continuation sessions',
+        why: 'After ECT, relapse prevention is the whole game. In Sackeim 2001, 84% relapsed within 6 months on placebo versus 39% on nortriptyline plus lithium, and continuation ECT did about as well as that combination in the CORE trial. Those trials paired lithium with a new antidepressant; switching his antidepressant as well is reasonable. Lithium also carries long-term anti-suicide evidence, so dispense limited supplies and check levels.',
+        plan: ['escitalopram', 'lithium']
+      }
+    ],
+    epilogue: 'Spike went home on an antidepressant and lithium with weekly follow-up. Six months on, he is fishing again.'
+  },
+  {
+    id: 'comp', name: 'Compy', species: 'Compsognathus', body: 'compy',
+    color: '#9fb45a', belly: '#e7efc6', accent: '#56662a',
+    traits: { age: 15, sex: 'M', bmi: 21, qtc: 418, egfr: 125 },
+    phq: 16,
+    say: 'Everything is boring. I quit the running club. My grades are tanking and Mom keeps asking what is wrong. I do not know what is wrong.',
+    hx: ['First episode, 3 months', 'Asked directly: no suicidal thoughts', 'No manic symptoms; no family history of bipolar disorder'],
+    decisions: [
+      {
+        kind: 'start', keyTraits: ['age'],
+        keys: [
+          { g: 'best', m: { s: [['fluoxetine']] } },
+          { g: 'best', m: { s: [['cbt', 'ipt']] } },
+          { g: 'best', m: { s: [['fluoxetine'], ['cbt', 'ipt']] } },
+          { g: 'good', m: { s: [['escitalopram']] }, n: 'FDA-approved from age 12, but AACAP prefers fluoxetine, whose evidence in young people is the strongest.' },
+          { g: 'good', m: { s: [['escitalopram'], ['@therapy']] }, n: 'Reasonable, but AACAP prefers fluoxetine among the SSRIs.' },
+          { g: 'good', m: { s: [['sertraline', 'citalopram']] }, n: 'AACAP allows SSRIs other than paroxetine, but it prefers fluoxetine, and only fluoxetine (8 and up) and escitalopram (12 and up) are FDA-approved for adolescent depression.' },
+          { g: 'good', m: { s: [['sertraline', 'citalopram'], ['@therapy']] }, n: 'Reasonable, but AACAP prefers fluoxetine among the SSRIs.' },
+          { g: 'good', m: { s: [['ba', 'pst', 'mbct']] }, n: 'A therapy, but CBT and IPT are the ones AACAP lists for adolescents.' }
+        ],
+        best: 'Fluoxetine, CBT or IPT, or fluoxetine plus CBT or IPT',
+        why: 'AACAP: CBT or IPT, an SSRI other than paroxetine (preferably fluoxetine), or both. Fluoxetine (8 and up) and escitalopram (12 and up) are the FDA-approved antidepressants for adolescent depression. Every antidepressant carries the boxed warning for young people, so check in often about new suicidal thinking, especially early and after dose changes.',
+        plan: ['fluoxetine'], carryBest: true
+      },
+      {
+        kind: 'next', weeks: 2, phq: 15, outcome: 'early', keyTraits: [],
+        story: 'Two weeks in: {plan}. His mother calls: "It is not working. Can we try something else?"',
+        keys: [
+          { g: 'best', m: { a: ['continue'] } },
+          { g: 'good', m: { a: ['raise'] }, n: 'A routine titration step is fine (fluoxetine, for one, is often started at 10 mg and raised to 20 after a week). The bigger point is not to switch at two weeks.' }
+        ],
+        best: 'Stay the course',
+        why: 'Two weeks is too early to judge any antidepressant or therapy; give it at least 4 to 6 weeks. Keep going, ask about suicidal thoughts at each contact (the boxed warning period), and reassess at 6 weeks.',
+        plan: ['$prev']
+      },
+      {
+        kind: 'next', weeks: 12, phq: 3, outcome: 'remission', keyTraits: [],
+        story: 'Twelve weeks: {plan}. Back in the running club, grades recovering. Mom asks if he can stop now that he is better.',
+        keys: [{ g: 'best', m: { a: ['continue'] } }],
+        best: 'Stay the course',
+        why: 'Remission. AACAP advises continuing for about 6 to 12 months after remission to prevent relapse: in Emslie 2008, 42% relapsed on continued fluoxetine versus 69% switched to placebo.',
+        plan: ['$prev']
+      }
+    ],
+    epilogue: 'Compy finished the school year on fluoxetine and tapered it over the summer without relapse.'
+  },
+  {
+    id: 'dilo', name: 'Dilly', species: 'Dilophosaurus', body: 'dilo',
+    color: '#d0a04a', belly: '#f6e6bd', accent: '#a5482f',
+    traits: { age: 30, sex: 'F', bmi: 24, qtc: 424, egfr: 108, sleep: 'hyper', meds: 'Combined oral contraceptive pill' },
+    phq: 9, seasonal: true, herbal: true,
+    say: 'Every winter, same thing: I sleep ten hours, crave sweet ferns and lose my spark. By spring I am fine. I would like something natural if possible.',
+    hx: ['Third winter in a row; well each summer', 'Mild symptoms; still working', 'No suicidal thoughts'],
+    decisions: [
+      {
+        kind: 'start', keyTraits: ['meds', 'sleep'],
+        keys: [
+          { g: 'best', m: { s: [['light']] } },
+          { g: 'good', m: { s: [['@therapy']] }, n: 'A first-line choice for mild depression (CBT adapted for winter depression has trial support). Light therapy targets the winter pattern directly and is what she wants.' },
+          { g: 'good', m: { s: [['bupropion']] }, n: 'Bupropion XL is FDA-approved to prevent winter episodes when started in autumn, but she wants something natural, and light therapy is a first-line option for mild depression.' },
+          { g: 'good', m: { s: [['light'], ['@therapy']] }, n: 'Reasonable, though for mild depression one evidence-based treatment is usually enough.' },
+          { g: 'good', m: { s: [['@ssri4']] }, n: 'A first-line medication, but she prefers a natural approach and her depression is mild.' }
+        ],
+        best: 'Bright light therapy',
+        why: 'Mild depression with a winter pattern: VA/DoD suggests light therapy for mild-to-moderate MDD with or without a seasonal pattern. Typical dosing is a 10,000-lux box for about 30 minutes soon after waking. St John’s wort is the trap: it induces CYP3A4 and can make her combined pill fail.',
+        plan: ['light']
+      },
+      {
+        kind: 'next', weeks: 3, phq: 3, outcome: 'remission', keyTraits: [],
+        story: 'Three weeks of morning light. Mid-January. Up with the sun lamp, energy back. "Can I put the box away now?"',
+        keys: [{ g: 'best', m: { a: ['continue'] } }],
+        wrong: { stop: 'Winter is not over. Stopping light therapy mid-season often brings symptoms back within days to weeks.' },
+        best: 'Stay the course',
+        why: 'Remission. Keep the morning light going daily through the rest of the winter, until the time of year she usually recovers. Next autumn, restart light therapy early (or discuss bupropion XL, which is approved for prevention).',
+        plan: ['light']
+      }
+    ],
+    epilogue: 'Dilly used the light box until April, and started it again on the first grey day of October.'
+  }
+];
+
+/* ======================= DINO CLINIC — ENGINE =======================
+ * Content lives in DC_CLASSES, DC_ITEMS, DC_GROUPS, DC_RULES and DC_CASES
+ * above. This module grades picks, draws the patients and runs the clinic.
+ * ==================================================================== */
+const DINO = (function () {
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+  const rnd = n => Math.floor(Math.random() * n);
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const reduced = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const KEY = 'bsg.dino.v1';
+  function load() { try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; } }
+  function save(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) { /* convenience only */ } }
+
+  /* ================= catalog ================= */
+  const CLASS_OF = {};
+  DC_CLASSES.forEach(c => c.items.forEach(i => { CLASS_OF[i] = c; }));
+  const IS_MED = id => !!CLASS_OF[id] && CLASS_OF[id].cat === 'med';
+  DC_GROUPS.meds = Object.keys(DC_ITEMS).filter(IS_MED);
+  const FIRST = new Set(DC_GROUPS.first);
+  const AD = new Set(DC_GROUPS.first.concat(DC_GROUPS.tca, DC_GROUPS.maoi));
+  const SEROTONERGIC = new Set(DC_GROUPS.ssri.concat(DC_GROUPS.snri, ['trazodone', 'vilazodone', 'vortioxetine', 'amitriptyline', 'nortriptyline', 'phenelzine', 'selegiline', 'mirtazapine']));
+  const name = id => DC_ITEMS[id] || id;
+  const lower1 = s => s.charAt(0).toLowerCase() + s.slice(1);
+  const lname = id => /^(CBT|MBCT|ECT|rTMS|IV |St )/.test(name(id)) ? name(id) : lower1(name(id));
+  function expand(tokens) {
+    const out = [];
+    (tokens || []).forEach(t => {
+      if (t.charAt(0) === '@') (DC_GROUPS[t.slice(1)] || []).forEach(x => out.push(x));
+      else out.push(t);
+    });
+    return out;
+  }
+  const planText = plan => plan.length ? plan.map(name).join(' + ') : 'no treatment';
+
+  /* ================= patient predicates ================= */
+  const PRED = {
+    preg: t => !!t.preg,
+    pp: t => !!t.pp,
+    bf: t => !!(t.pp && t.pp.bf),
+    liver: t => !!t.liver,
+    liverMod: t => !!t.liver && /Child-Pugh [BC]/.test(t.liver),
+    obese: t => t.bmi >= 30,
+    under: t => t.bmi < 18.5,
+    qtc: t => t.qtc >= 470,
+    sleepy: t => t.sleep === 'hyper',
+    insomnia: t => t.sleep === 'insom',
+    mi: t => !!(t.heart && t.heart.mi),
+    kidney: t => t.egfr < 60,
+    ckd: t => t.egfr < 60 && !t.dialysis,
+    ckd50: t => t.egfr >= 30 && t.egfr <= 50 && !t.dialysis,
+    kidney30: t => t.egfr < 30 || !!t.dialysis,
+    dialysis: t => !!t.dialysis,
+    seizure: t => !!t.seizure,
+    pain: t => !!t.pain,
+    older: t => t.age >= 65,
+    teen: t => t.age < 18,
+    psychosis: t => !!t.psych,
+    si: t => !!t.si,
+    ocp: t => !!t.meds && /contraceptive/i.test(t.meds),
+    antiplt: t => !!t.meds && /aspirin|clopidogrel|ticagrelor|prasugrel|warfarin|apixaban/i.test(t.meds),
+    htn: t => !!t.htn,
+    acei: t => !!t.meds && /lisinopril|enalapril|ramipril|losartan|valsartan/i.test(t.meds),
+    metop: t => !!t.meds && /metoprolol/i.test(t.meds)
+  };
+  function traitsAt(c, d) {
+    const t = Object.assign({}, c.traits);
+    if (d && d.pp) { t.pp = d.pp; delete t.preg; }
+    return t;
+  }
+
+  /* ================= grading ================= */
+  function matchStart(m, items) {
+    if (!m.s || m.s.length !== items.length) return false;
+    const slots = m.s.map(expand);
+    if (items.length === 1) return slots[0].indexOf(items[0]) >= 0;
+    return (slots[0].indexOf(items[0]) >= 0 && slots[1].indexOf(items[1]) >= 0) ||
+      (slots[0].indexOf(items[1]) >= 0 && slots[1].indexOf(items[0]) >= 0);
+  }
+  function matchNext(m, pick) {
+    if (!m.a || m.a.indexOf(pick.act) < 0) return false;
+    if (m.i) return expand(m.i).indexOf(pick.item) >= 0;
+    return true;
+  }
+  function traitHits(items, t) {
+    const out = { contra: [], poor: [], caution: [], plus: [] };
+    items.forEach(id => (DC_RULES[id] || []).forEach(([cond, lv, text]) => {
+      // "psychotherapy alone" rules only apply when the therapy is alone
+      if (cond === 'psychosis' && CLASS_OF[id].id === 'therapy' && items.length > 1) return;
+      if (PRED[cond] && PRED[cond](t) && out[lv].indexOf(text) < 0) out[lv].push(items.length > 1 ? name(id) + ': ' + text : text);
+    }));
+    return out;
+  }
+  const T = {
+    tcaInit: 'VA/DoD suggests against tricyclics as a first treatment: more side effects, and dangerous in overdose. They are a later switch option.',
+    maoiInit: 'VA/DoD suggests against MAOIs as a first treatment, because of diet and drug restrictions and hypertensive-crisis risk. They are a later switch option.',
+    rapidInit: 'VA/DoD suggests against ketamine or esketamine as a first treatment. They are add-ons after several failed trials.',
+    sgaInit: 'Antipsychotic add-ons augment an antidepressant after a partial response. They are not a starting treatment for nonpsychotic depression.',
+    liInit: 'Lithium augments an antidepressant in MDD. It is not a first treatment for unipolar depression.',
+    zuraOnly: 'Zuranolone is approved only for postpartum depression.',
+    ectCrit: 'VA/DoD recommends ECT for severe MDD with psychotic features, catatonia, severe suicidality, a need for rapid response, a past good response to ECT, other treatments carrying more risk, or poor response to several antidepressants.',
+    rtmsCrit: 'VA/DoD suggests rTMS only after two or more failed adequate medication trials.',
+    rapidCrit: 'VA/DoD suggests ketamine or esketamine only as an add-on after several failed adequate trials.',
+    omega: 'VA/DoD suggests against omega-3 fatty acids or vitamin D as a treatment for MDD.',
+    psilo: 'VA/DoD strongly recommends against psilocybin (and MDMA or cannabis) for depression outside research.',
+    vns: 'VA/DoD suggests against vagus nerve stimulation for depression outside research.',
+    exAlone: 'VA/DoD suggests exercise as an add-on to treatment, not as the treatment on its own.',
+    sjwMild: "VA/DoD suggests St John's wort only as single treatment for mild MDD (PHQ-9 10 to 14), in patients who prefer an herbal option.",
+    sjwPref: "VA/DoD suggests St John's wort only for patients who prefer an herbal treatment, and this one did not ask for one. It also interacts with many drugs.",
+    sjwCombo: "St John's wort plus another serotonergic antidepressant risks serotonin syndrome.",
+    lightMild: 'VA/DoD suggests light therapy for mild-to-moderate MDD. At this severity it is not enough on its own.',
+    twoAD: 'Starting two antidepressants at once is not a guideline strategy. Start one and adjust it.',
+    twoTx: 'Pick one evidence-based psychotherapy at a time.',
+    psychSolo: 'Psychotic depression responds poorly to an antidepressant alone. It needs ECT, or an antidepressant plus an antipsychotic.',
+    combineNote: 'For uncomplicated MDD, VA/DoD recommends starting one treatment, medication or psychotherapy, chosen by preference. It suggests combining for severe, persistent or recurrent MDD.',
+    severeNote: 'At PHQ-9 above 20, VA/DoD suggests combining medication with an evidence-based psychotherapy.'
+  };
+
+  function stageStart(items, t, d, phq, c) {
+    const bad = [], notes = [];
+    const meds = items.filter(IS_MED), ads = items.filter(i => AD.has(i));
+    const hasTx = items.some(i => CLASS_OF[i].id === 'therapy');
+    items.forEach(id => {
+      const cls = CLASS_OF[id].id;
+      if (FIRST.has(id) || cls === 'therapy') return;
+      if (cls === 'tca') bad.push(T.tcaInit);
+      else if (cls === 'maoi') bad.push(T.maoiInit);
+      else if (cls === 'ket') bad.push(T.rapidInit);
+      else if (cls === 'sga') { if (!(t.psych && ads.length)) bad.push(T.sgaInit); }
+      else if (cls === 'li') bad.push(T.liInit);
+      else if (cls === 'neuro') { if (!t.pp) bad.push(T.zuraOnly); }
+      else if (id === 'ect') { if (!(phq >= 20 && (t.psych || t.si || (d.failed || 0) >= 2))) bad.push(T.ectCrit); }
+      else if (id === 'rtms') { if ((d.failed || 0) < 2) bad.push(T.rtmsCrit); }
+      else if (id === 'vns') bad.push(T.vns);
+      else if (id === 'omega') bad.push(T.omega);
+      else if (id === 'psilocybin') bad.push(T.psilo);
+      else if (id === 'exercise') { if (items.length === 1) bad.push(T.exAlone); }
+      else if (id === 'light') { if (phq > 19 && !meds.length) bad.push(T.lightMild); }
+      else if (id === 'sjw') {
+        if (ads.length) bad.push(T.sjwCombo);
+        else if (phq > 14) bad.push(T.sjwMild);
+        else if (!(c && c.herbal)) bad.push(T.sjwPref);
+      }
+    });
+    if (items.length === 2) {
+      if (ads.length === 2) bad.push(T.twoAD);
+      if (items.every(i => CLASS_OF[i].id === 'therapy')) bad.push(T.twoTx);
+    }
+    if (t.psych && ads.length && !items.some(i => CLASS_OF[i].id === 'sga' || i === 'ect')) bad.push(T.psychSolo);
+    if (!bad.length) {
+      if (meds.length && hasTx && phq <= 20) notes.push(T.combineNote);
+      if (phq > 20 && items.length === 1 && !t.psych) notes.push(T.severeNote);
+    }
+    return { bad, notes };
+  }
+
+  function stageNext(pick, t, d, plan) {
+    const bad = [], notes = [];
+    const o = d.outcome, f = d.failed || 0, x = pick.item;
+    const planAD = plan.some(i => AD.has(i));
+    const partial = o === 'partial' || o === 'none';
+    const notMax = partial && !d.maxed;
+    const wordResp = o === 'partial' ? 'a partial response' : 'no meaningful response';
+    if (pick.act === 'continue') {
+      if (o === 'early' || o === 'remission') return { bad, notes };
+      if (o === 'response') { notes.push('Defensible while improvement continues, but the target is remission.'); return { bad, notes }; }
+      if (o === 'sidefx') { bad.push('Ignoring a side effect that is making the patient miserable drives them to stop treatment.'); return { bad, notes }; }
+      bad.push('After an adequate trial, ' + wordResp + ' calls for a change: optimize the dose, switch, or augment (VA/DoD).');
+      return { bad, notes };
+    }
+    if (pick.act === 'raise') {
+      if (o === 'remission') bad.push('Nothing to chase: this is remission. Keep the dose that got them well.');
+      else if (o === 'sidefx') bad.push('Raising the dose will make the side effect worse.');
+      else if (d.maxed) bad.push('Already at the top of its range, or the most this patient can safely take.');
+      else if (o === 'early') notes.push('A titration step is allowed, but 2 weeks is too early to judge the trial.');
+      return { bad, notes };
+    }
+    if (pick.act === 'lower') {
+      if (o === 'remission') bad.push('VA/DoD: continue at the dose that produced remission. Lowering it invites relapse.');
+      else if (o === 'sidefx') bad.push('That medicine is not the one causing the side effect.');
+      else bad.push('Lowering the dose will not treat a depression that has not lifted.');
+      return { bad, notes };
+    }
+    if (pick.act === 'stop') {
+      if (o === 'remission' || o === 'response') bad.push('VA/DoD strongly recommends continuing for at least 6 months after remission. Stopping early raises the risk of relapse.');
+      else bad.push('Stopping leaves the depression untreated.');
+      return { bad, notes };
+    }
+    // switch / add
+    if (plan.indexOf(x) >= 0) { bad.push('Already part of the plan.'); return { bad, notes }; }
+    if (d.postECT) { bad.push('After a successful ECT course, the evidence-based continuation options are continuation ECT or continuation medication (an antidepressant, with lithium in the best-studied regimen).'); return { bad, notes }; }
+    if (o === 'early') { bad.push('Too early to change course: VA/DoD defines an adequate trial as 6 to 12 weeks, with at least 4 to 6 weeks at a maximized dose.'); return { bad, notes }; }
+    if (o === 'remission') { bad.push('This is remission. Do not change a plan that works.'); return { bad, notes }; }
+    if (o === 'sidefx') { bad.push('That does not deal with the side effect.'); return { bad, notes }; }
+    if (o === 'response' && !d.maxed && !(pick.act === 'add' && CLASS_OF[x].id === 'therapy')) {
+      bad.push('A response with room left on the current dose: optimize that before switching or adding drugs.');
+      return { bad, notes };
+    }
+    const cls = CLASS_OF[x].id;
+    const sw = pick.act === 'switch';
+    const SRI = new Set(DC_GROUPS.ssri.concat(DC_GROUPS.snri, ['vortioxetine', 'vilazodone']));
+    const planSRI = plan.some(i => SRI.has(i));
+    if ((cls === 'tca' || cls === 'maoi') && !planAD && !(d.failed > 0)) { bad.push(cls === 'tca' ? T.tcaInit : T.maoiInit); return { bad, notes }; }
+    if (cls === 'therapy' && !sw && plan.some(i => CLASS_OF[i].id === 'therapy')) { bad.push('Already in a psychotherapy. A second one at the same time is not the next step.'); return { bad, notes }; }
+    if (cls === 'therapy' && sw && (t.si || t.psych || d.phq > 20)) { bad.push('At this severity, psychotherapy alone is not enough. Keep the medication and add therapy if anything.'); return { bad, notes }; }
+    if (!sw && SRI.has(x) && planSRI) { bad.push('Two serotonin reuptake blockers together add serotonergic side effects (and serotonin-syndrome risk) without evidence of extra benefit.'); return { bad, notes }; }
+    if (x === 'ect') { if (!(d.phq >= 20 && (t.psych || t.si || f >= 2))) bad.push(T.ectCrit); }
+    else if (x === 'rtms') { if (f < 2) bad.push(T.rtmsCrit); }
+    else if (cls === 'ket') { if (f < 2) bad.push(T.rapidCrit); }
+    else if (x === 'vns') bad.push(T.vns);
+    else if (x === 'omega') bad.push(T.omega);
+    else if (x === 'psilocybin') bad.push(T.psilo);
+    else if (x === 'sjw') bad.push(planAD && !sw ? T.sjwCombo : T.sjwMild);
+    else if (x === 'exercise') bad.push(sw ? T.exAlone : 'Exercise is a sensible add-on, but after an adequate trial it is not enough of a change. VA/DoD’s next steps are switching, adding psychotherapy or adding an antipsychotic.');
+    else if (x === 'light') { if (d.phq > 19 || sw) bad.push(sw ? 'Swapping an adequate treatment for light therapy alone is not a VA/DoD next step; it can be added on in mild-to-moderate MDD.' : T.lightMild); else notes.push('VA/DoD suggests light therapy for mild-to-moderate MDD, and it can be added on, but it is a smaller step than switching or augmenting.'); }
+    else if (cls === 'neuro') { if (!t.pp) bad.push(T.zuraOnly); }
+    else if (cls === 'sga') {
+      if (sw) bad.push('In MDD the antipsychotics are add-ons to an antidepressant, not replacements for it.');
+      else if (!planAD) bad.push('An antipsychotic add-on augments an antidepressant, and there is none in the plan.');
+    } else if (cls === 'li') {
+      if (sw) bad.push('Lithium augments an antidepressant; it is not a stand-alone treatment for unipolar MDD.');
+      else if (!planAD) bad.push('Lithium augments an antidepressant, and there is none in the plan.');
+      else notes.push('Lithium augmentation has older trial support and is in other guidelines, but it is not one of VA/DoD 2022’s named options, and it needs level and renal monitoring.');
+    } else if (cls === 'therapy') {
+      notes.push(sw ? 'Switching to psychotherapy is a VA/DoD option.' : 'Adding psychotherapy is a VA/DoD option.');
+    } else if (cls === 'maoi') {
+      if (!sw && planAD) bad.push('An MAOI cannot be combined with SSRIs, SNRIs, tricyclics and most other antidepressants (serotonin syndrome, hypertensive crisis). Switching needs a washout.');
+      else notes.push('MAOIs are a VA/DoD switch option for resistant depression. They need a washout first (5 weeks after fluoxetine) and diet and drug precautions.');
+    } else if (cls === 'tca') {
+      if (!sw && planAD) bad.push('VA/DoD lists tricyclics as a switch, not an add-on. Stacked on another antidepressant they add cardiac and serotonergic risk, and CYP2D6 inhibitors (bupropion, fluoxetine, paroxetine, duloxetine) raise tricyclic levels.');
+      else notes.push('Tricyclics are a VA/DoD switch option after a failed trial. Check an ECG first, and remember they are dangerous in overdose.');
+    } else if (AD.has(x)) {
+      if (!sw && planAD) notes.push('Combining two antidepressants is weaker evidence than VA/DoD’s named options (adding mirtazapine to an SSRI or SNRI did not help in the MIR trial).');
+    }
+    if (!bad.length && notMax) notes.unshift('Allowed, but the current dose has not been maximized yet. VA/DoD’s switch and augment options assume a maximized trial.');
+    return { bad, notes };
+  }
+
+  function newItems(d, pick) {
+    if (d.kind === 'start') return pick.items.slice();
+    return (pick.act === 'switch' || pick.act === 'add') ? [pick.item] : [];
+  }
+
+  function grade(c, d, pick, plan) {
+    const t = traitsAt(c, d);
+    const phq = d.kind === 'start' ? c.phq : d.phq;
+    const m = d.kind === 'start' ? (k => matchStart(k.m, pick.items)) : (k => matchNext(k.m, pick));
+    const keys = d.keys || [];
+    const best = keys.find(k => k.g === 'best' && m(k));
+    const good = best ? null : keys.find(k => k.g === 'good' && m(k));
+    const hits = traitHits(newItems(d, pick), t);
+    if (d.kind === 'next' && (pick.act === 'switch' || pick.act === 'add') && plan.indexOf(pick.item) >= 0) return { g: 'wrong', reasons: ['Already part of the plan.'], plus: [] };
+    if (best) return { g: 'best', plus: hits.plus, notes: hits.caution };
+    const wrongNote = d.kind === 'next' && d.wrong ? (d.wrong[pick.act + ':' + pick.item] || d.wrong[pick.act]) : null;
+    const bad = [].concat(wrongNote ? [wrongNote] : [], hits.contra, hits.poor);
+    if (bad.length) return { g: 'wrong', reasons: bad, plus: [] };
+    if (good) return { g: 'good', notes: [good.n].concat(hits.caution), plus: hits.plus };
+    const st = d.kind === 'start' ? stageStart(pick.items, t, d, phq, c) : stageNext(pick, t, d, plan);
+    if (st.bad.length) return { g: 'wrong', reasons: st.bad, plus: [] };
+    return { g: 'good', notes: st.notes.concat(hits.caution), plus: hits.plus, auto: true };
+  }
+
+  function nextPlan(d, pick, g, prev) {
+    let carried = false;
+    if (g === 'best' && d.carryBest) carried = true;
+    else if (g !== 'wrong' && d.carry) {
+      const ok = expand(d.carry);
+      const items = newItems(d, pick);
+      carried = items.length > 0 && items.every(i => ok.indexOf(i) >= 0) && (d.kind !== 'start' || items.length === 1);
+    }
+    if (carried) {
+      if (d.kind === 'start') return pick.items.slice();
+      if (pick.act === 'add') return prev.concat([pick.item]);
+      if (pick.act === 'switch') {
+        const out = prev.slice();
+        const at = out.findIndex(i => IS_MED(i) === IS_MED(pick.item));
+        if (at >= 0) out[at] = pick.item; else out.push(pick.item);
+        return out;
+      }
+      return prev.slice();
+    }
+    const tpl = typeof d.plan === 'function' ? d.plan(prev) : (d.plan || prev);
+    const out = [];
+    tpl.forEach(x => { if (x === '$prev') prev.forEach(p => { if (out.indexOf(p) < 0) out.push(p); }); else if (out.indexOf(x) < 0) out.push(x); });
+    return out;
+  }
+
+  function pickLabel(d, pick, plan) {
+    if (d.kind === 'start') return pick.items.map(name).join(' + ');
+    const L = d.actLabels || {};
+    switch (pick.act) {
+      case 'continue': return L.continue || 'Stay the course (' + planText(plan) + ')';
+      case 'raise': return 'Raise the dose of ' + lname(pick.item);
+      case 'lower': return 'Lower the dose of ' + lname(pick.item);
+      case 'stop': return L.stop || 'Taper off and stop';
+      case 'switch': return 'Switch to ' + lname(pick.item);
+      case 'add': return 'Add ' + lname(pick.item);
+    }
+    return '';
+  }
+
+  function readPhq(base, now, d) {
+    const pct = Math.round((base - now) / base * 100);
+    let what;
+    if (now < 5) what = 'remission (PHQ-9 under 5)';
+    else if (pct >= 50) what = 'a response (a drop of 50% or more) but not remission';
+    else if (pct >= 25) what = 'a partial response (a 25% to 49% drop)';
+    else what = 'no meaningful response (under a 25% drop)';
+    if (d.outcome === 'early') what += ', but at ' + d.weeks + ' weeks it is too early to judge';
+    return { pct, what };
+  }
+
+  /* ================= traits: labels for badges, tooltips and the chart ================= */
+  const TRAIT_ORDER = ['age', 'sex', 'preg', 'pp', 'bmi', 'qtc', 'heart', 'egfr', 'liver', 'sleep', 'seizure', 'pain', 'psych', 'si', 'meds'];
+  function traitInfo(k, t) {
+    const F = t.sex === 'F';
+    switch (k) {
+      case 'age': return { on: true, badge: t.age + ' yr', title: 'Age ' + t.age, detail: t.age < 18 ? 'An adolescent.' : t.age >= 65 ? 'An older adult (65 and over).' : 'An adult.', flag: t.age < 18 || t.age >= 65 };
+      case 'sex': return { on: true, badge: F ? 'Female' : 'Male', title: F ? 'Female' : 'Male', detail: F ? (t.age >= 12 && t.age < 50 ? 'Of reproductive age.' : '') : '', flag: false };
+      case 'preg': return t.preg ? { on: true, badge: t.preg + ' weeks', title: 'Pregnant, ' + t.preg + ' weeks', detail: 'Carrying an egg (we will allow it).', flag: true }
+        : (F && !t.pp && t.age >= 12 && t.age < 50 ? { on: false, badge: '', title: 'Not pregnant', detail: '', flag: false } : null);
+      case 'pp': return t.pp ? { on: true, badge: 'Postpartum', title: t.pp.wk + ' weeks postpartum', detail: t.pp.bf ? 'Breastfeeding.' : 'Not breastfeeding.', flag: true } : null;
+      case 'bmi': return { on: t.bmi >= 30 || t.bmi < 18.5, badge: 'BMI ' + t.bmi, title: 'BMI ' + t.bmi, detail: t.bmi >= 30 ? 'Obesity.' : t.bmi < 18.5 ? 'Underweight, and losing weight.' : 'In the healthy range.', flag: t.bmi >= 30 || t.bmi < 18.5 };
+      case 'qtc': return { on: t.qtc >= 470, badge: 'QTc ' + t.qtc, title: 'QTc ' + t.qtc + ' ms', detail: t.qtc >= 470 ? 'Prolonged.' + (t.meds && /long QT/i.test(t.meds) ? ' Congenital long QT syndrome.' : '') : 'Normal.', flag: t.qtc >= 470 };
+      case 'heart': return t.heart ? { on: true, badge: 'Heart', title: 'Heart', detail: t.heart.label + '.', flag: true } : { on: false, badge: '', title: 'Heart', detail: t.htn ? 'Hypertension, controlled.' : 'No heart disease.', flag: false };
+      case 'egfr': return { on: t.egfr < 60, badge: t.dialysis ? 'Dialysis' : 'eGFR ' + t.egfr, title: t.dialysis ? 'Kidneys: on hemodialysis' : 'eGFR ' + t.egfr, detail: t.dialysis ? 'End-stage kidney disease, hemodialysis three times a week.' : t.egfr < 30 ? 'Severely reduced.' : t.egfr < 60 ? 'Mildly to moderately reduced (CKD stage 3).' : 'Normal kidney function.', flag: t.egfr < 60 };
+      case 'liver': return t.liver ? { on: true, badge: 'Liver', title: 'Liver', detail: t.liver + '.', flag: true } : { on: false, badge: '', title: 'Liver', detail: 'Normal liver tests.', flag: false };
+      case 'sleep': return t.sleep ? { on: true, badge: t.sleep === 'hyper' ? 'Oversleeps' : 'Insomnia', title: t.sleep === 'hyper' ? 'Hypersomnia' : 'Insomnia', detail: t.sleep === 'hyper' ? 'Sleeps long hours and is still sleepy and tired by day.' : 'Wakes in the small hours and cannot get back to sleep.', flag: true } : { on: false, badge: '', title: 'Sleep', detail: 'No major change.', flag: false };
+      case 'seizure': return t.seizure ? { on: true, badge: 'Seizures', title: 'Seizure disorder', detail: t.seizure + '.', flag: true } : { on: false, badge: '', title: 'Seizures', detail: 'None.', flag: false };
+      case 'pain': return t.pain ? { on: true, badge: 'Pain', title: 'Chronic pain', detail: t.pain + '.', flag: true } : null;
+      case 'psych': return t.psych ? { on: true, badge: 'Delusion', title: 'Psychotic features', detail: t.psych + '.', flag: true } : null;
+      case 'si': return t.si ? { on: true, badge: 'Suicide risk', title: 'Suicidal thinking', detail: t.si + '.', flag: true } : null;
+      case 'meds': return t.meds ? { on: true, badge: 'Other meds', title: 'Other medicines', detail: t.meds + '.', flag: true } : { on: false, badge: '', title: 'Other medicines', detail: 'None.', flag: false };
+    }
+    return null;
+  }
+
+  /* ================= drawing ================= */
+  // Every patient faces left, toward the wizard. Coordinates are in a 560 x 360
+  // box; the animal itself is drawn in the middle 360 x 300 of it so badges can
+  // ring it without covering it.
+  const SHADE = (hex, k) => {
+    const n = parseInt(hex.slice(1), 16);
+    const f = v => Math.max(0, Math.min(255, Math.round(v * k)));
+    return '#' + [f(n >> 16 & 255), f(n >> 8 & 255), f(n & 255)].map(v => v.toString(16).padStart(2, '0')).join('');
+  };
+  const QUAD = { trike: 1, stego: 1, anky: 1, bronto: 1 };
+
+  function eyeSVG(ex, ey, t, mood, lid) {
+    const jaund = !!t.liver;
+    const white = jaund ? '#f3dc6b' : '#fffdf5';
+    const big = t.sleep === 'insom';
+    const r = big ? 7.5 : 6.5;
+    let s = `<circle cx="${ex}" cy="${ey}" r="${r}" fill="${white}" stroke="#2b2b2b" stroke-width="1.2"/>`;
+    s += `<circle cx="${ex - 1.5}" cy="${ey + 0.5}" r="${big ? 3.4 : 3}" fill="#1d1d1d"/><circle cx="${ex - 2.4}" cy="${ey - 0.8}" r="1" fill="#fff"/>`;
+    if (t.sleep === 'hyper') s += `<path d="M${ex - r - 1},${ey} A${r + 1},${r + 1} 0 0 1 ${ex + r + 1},${ey} Z" fill="${lid}" stroke="#2b2b2b" stroke-width="1.2"/>`;
+    if (big) s += `<path d="M${ex - 7},${ey + 9} Q${ex},${ey + 13} ${ex + 7},${ey + 9}" stroke="#5b4a6b" stroke-width="2.2" fill="none" opacity=".75"/>`;
+    if (mood <= -1) s += `<path d="M${ex - 9},${ey - 13} L${ex + 6},${ey - 9}" stroke="#2b2b2b" stroke-width="2.4" stroke-linecap="round"/>`;
+    if (mood >= 1) s += `<path d="M${ex - 8},${ey - 12} Q${ex},${ey - 16} ${ex + 7},${ey - 12}" stroke="#2b2b2b" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+    if (t.age >= 65) s += `<circle cx="${ex}" cy="${ey}" r="10" fill="none" stroke="#3a2e22" stroke-width="2"/><path d="M${ex + 10},${ey} l10,-3" stroke="#3a2e22" stroke-width="2"/>`;
+    return s;
+  }
+  function mouthSVG(x1, x2, y, mood) {
+    const c = y + mood * 3.2;
+    return `<path d="M${x1},${y} Q${(x1 + x2) / 2},${c} ${x2},${y}" stroke="#2b2b2b" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+  }
+
+  // Returns { svg, eye:[x,y], head:[x,y], neck:[x,y], anchors:{...} }
+  function bodySVG(c, t, mood) {
+    const col = c.color, bel = c.belly, acc = c.accent, dark = SHADE(col, 0.78), outline = SHADE(col, 0.5);
+    const w = t.bmi >= 30 ? Math.min(1.3, 1.08 + (t.bmi - 30) * 0.03) : t.bmi < 18.5 ? 0.88 : 1;
+    const droop = -mood * 4; // degrees: sad heads hang
+    const st = `stroke="${outline}" stroke-width="2"`;
+    let back = '', body = '', head = '', front = '';
+    let eye, mouth, headPivot, A = {};
+    const b = c.body;
+    const bulge = (cx, cy, rx) => (t.preg ? `<ellipse cx="${cx}" cy="${cy + 10}" rx="${rx * 0.62}" ry="30" fill="${bel}" ${st}/>` : '');
+    if (QUAD[b]) {
+      const cy = b === 'anky' ? 208 : 198, rx = (b === 'bronto' ? 98 : 100) * w, ry = b === 'anky' ? 44 : 56;
+      const cx = 250;
+      const legs = b === 'anky' ? [[178, 240], [210, 240], [286, 240], [318, 240]] : [[176, 222], [206, 222], [286, 222], [316, 222]];
+      const lw = b === 'bronto' ? 30 : 26;
+      back += legs.filter((_, i) => i % 2 === 1).map(([x, y]) => `<rect x="${x - lw / 2}" y="${y}" width="${lw}" height="${292 - y}" rx="10" fill="${dark}" ${st}/>`).join('');
+      // tail
+      back += b === 'anky'
+        ? `<path d="M${cx + rx - 10},${cy - 6} Q${cx + rx + 50},${cy + 8} ${cx + rx + 78},${cy + 22} L${cx + rx + 74},${cy + 30} Q${cx + rx + 40},${cy + 22} ${cx + rx - 10},${cy + 22} Z" fill="${col}" ${st}/><ellipse cx="${cx + rx + 84}" cy="${cy + 26}" rx="18" ry="13" fill="${acc}" ${st}/>`
+        : `<path d="M${cx + rx - 14},${cy - 18} Q${cx + rx + 48},${cy - 10} ${cx + rx + 96},${cy + 30} Q${cx + rx + 40},${cy + 16} ${cx + rx - 14},${cy + 22} Z" fill="${col}" ${st}/>`;
+      if (b === 'stego') back += [0, 1, 2, 3].map(i => `<path d="M${cx + rx + 72 + i * 6},${cy + 18 + i * 3} l${10 + i * 2},-${18 - i * 2}" stroke="${acc}" stroke-width="5" stroke-linecap="round"/>`).join('');
+      if (b === 'stego') {
+        for (let i = 0; i < 7; i++) {
+          const px = cx - rx * 0.72 + i * (rx * 1.44 / 6), py = cy - ry * Math.sqrt(Math.max(0, 1 - Math.pow((px - cx) / rx, 2))) + 6;
+          const h = 26 + 14 * Math.sin(Math.PI * i / 6);
+          back += `<path d="M${px - 13},${py} L${px},${py - h} L${px + 13},${py} Z" fill="${acc}" ${st}/>`;
+        }
+      }
+      body += `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${col}" ${st}/>`;
+      body += `<ellipse cx="${cx}" cy="${cy + ry * 0.45}" rx="${rx * 0.78}" ry="${ry * 0.42}" fill="${bel}"/>`;
+      body += bulge(cx - 4, cy + ry * 0.3, rx);
+      if (t.bmi < 18.5) body += [0, 1, 2].map(i => `<path d="M${cx - 40 + i * 22},${cy - 18} q8,18 0,36" stroke="${outline}" stroke-width="1.6" fill="none" opacity=".55"/>`).join('');
+      if (b === 'anky') {
+        for (let i = 0; i < 9; i++) { const px = cx - rx * 0.8 + i * rx * 0.2; body += `<path d="M${px - 8},${cy - ry * 0.55 - Math.sin(Math.PI * i / 8) * 18} l8,-14 l8,14 Z" fill="${acc}" ${st}/>`; }
+        body += [0, 1, 2, 3].map(i => `<circle cx="${cx - 60 + i * 40}" cy="${cy - 10}" r="7" fill="${SHADE(acc, 1.25)}" opacity=".85"/>`).join('');
+      }
+      front += legs.filter((_, i) => i % 2 === 0).map(([x, y]) => `<rect x="${x - lw / 2}" y="${y}" width="${lw}" height="${292 - y}" rx="10" fill="${col}" ${st}/><path d="M${x - lw / 2 + 3},290 h${lw - 6}" stroke="${outline}" stroke-width="3"/>`).join('');
+      A = { chest: [cx - rx * 0.62, cy], belly: [cx, cy + ry * 0.55], back: [cx + 10, cy - ry], flank: [cx + rx * 0.5, cy + 6], legs: [legs[0][0], 268], tail: [cx + rx + 40, cy + 6] };
+      // neck + head
+      if (b === 'bronto') {
+        headPivot = [cx - rx * 0.7, cy - 22];
+        head += `<path d="M${cx - rx * 0.55},${cy - 30} Q${cx - rx - 20},${cy - 70} ${cx - rx - 48},${cy - 152} L${cx - rx - 20},${cy - 160} Q${cx - rx + 4},${cy - 76} ${cx - rx * 0.4},${cy + 4} Z" fill="${col}" ${st}/>`;
+        const hx = cx - rx - 52, hy = cy - 162;
+        head += `<ellipse cx="${hx}" cy="${hy}" rx="30" ry="18" fill="${col}" ${st}/>`;
+        eye = [hx - 4, hy - 5]; mouth = [hx - 26, hx - 8, hy + 8];
+        A.head = [hx, hy - 18]; A.neck = [cx - rx - 20, cy - 90];
+      } else if (b === 'trike') {
+        headPivot = [cx - rx * 0.82, cy - 10];
+        const hx = cx - rx - 26, hy = cy - 10;
+        head += `<ellipse cx="${hx + 26}" cy="${hy - 22}" rx="40" ry="52" fill="${acc}" ${st}/>`;
+        head += [0, 1, 2, 3, 4].map(i => `<circle cx="${hx + 26 + 36 * Math.cos(-Math.PI / 2 + (i - 2) * 0.55)}" cy="${hy - 22 + 48 * Math.sin(-Math.PI / 2 + (i - 2) * 0.55)}" r="5" fill="${SHADE(acc, 1.35)}"/>`).join('');
+        head += `<path d="M${hx + 30},${hy - 26} Q${hx - 10},${hy - 34} ${hx - 44},${hy + 6} Q${hx - 46},${hy + 18} ${hx - 30},${hy + 22} Q${hx + 6},${hy + 34} ${hx + 34},${hy + 16} Z" fill="${col}" ${st}/>`;
+        head += `<path d="M${hx - 4},${hy - 22} L${hx - 30},${hy - 70} L${hx + 8},${hy - 26} Z" fill="#f3ead2" ${st}/><path d="M${hx + 14},${hy - 24} L${hx - 4},${hy - 74} L${hx + 24},${hy - 26} Z" fill="#f3ead2" ${st}/>`;
+        head += `<path d="M${hx - 36},${hy - 2} L${hx - 50},${hy - 26} L${hx - 26},${hy - 8} Z" fill="#f3ead2" ${st}/>`;
+        eye = [hx - 4, hy - 8]; mouth = [hx - 36, hx - 10, hy + 18];
+        A.head = [hx - 10, hy - 56]; A.neck = [hx + 26, hy + 18];
+      } else if (b === 'stego') {
+        headPivot = [cx - rx * 0.86, cy + 6];
+        const hx = cx - rx - 30, hy = cy + 22;
+        head += `<path d="M${cx - rx * 0.7},${cy - 6} Q${cx - rx - 6},${cy + 2} ${hx + 10},${hy - 10} L${hx + 14},${hy + 10} Q${cx - rx},${cy + 26} ${cx - rx * 0.66},${cy + 30} Z" fill="${col}" ${st}/>`;
+        head += `<ellipse cx="${hx}" cy="${hy}" rx="26" ry="14" fill="${col}" ${st}/>`;
+        eye = [hx - 2, hy - 4]; mouth = [hx - 22, hx - 6, hy + 7];
+        A.head = [hx, hy - 16]; A.neck = [cx - rx, cy + 10];
+      } else { // anky
+        headPivot = [cx - rx * 0.86, cy + 4];
+        const hx = cx - rx - 22, hy = cy + 12;
+        head += `<path d="M${hx + 30},${hy - 16} Q${hx - 6},${hy - 26} ${hx - 26},${hy - 4} Q${hx - 28},${hy + 12} ${hx - 14},${hy + 16} L${hx + 34},${hy + 18} Z" fill="${col}" ${st}/>`;
+        head += `<path d="M${hx + 18},${hy - 18} l10,-12 l4,14 Z M${hx - 6},${hy - 20} l4,-12 l8,10 Z" fill="${acc}" ${st}/>`;
+        eye = [hx - 4, hy - 6]; mouth = [hx - 22, hx - 4, hy + 9];
+        A.head = [hx, hy - 24]; A.neck = [hx + 34, hy + 8];
+      }
+    } else {
+      // bipeds
+      const small = b === 'compy' ? 0.82 : 1;
+      const cx = 258, cy = 176, rx = 76 * w, ry = 46;
+      const tilt = (b === 'para' || b === 'maia' || b === 'iguano') ? -8 : -14;
+      // far leg + tail
+      back += `<path d="M${cx + 24},${cy + 22} Q${cx + 40},${cy + 70} ${cx + 30},${cy + 112} L${cx + 52},${cy + 114} Q${cx + 62},${cy + 70} ${cx + 52},${cy + 18} Z" fill="${dark}" ${st}/><path d="M${cx + 22},${cy + 112} h34 l-6,6 h-28 Z" fill="${dark}" ${st}/>`;
+      back += `<path d="M${cx + rx - 18},${cy - 22} Q${cx + rx + 60},${cy - 36} ${cx + rx + 118},${cy - 20} Q${cx + rx + 60},${cy - 4} ${cx + rx - 12},${cy + 26} Z" fill="${col}" ${st}/>`;
+      if (b === 'raptor' || b === 'compy') back += [0, 1, 2].map(i => `<path d="M${cx + rx + 96 + i * 6},${cy - 22 + i * 4} l20,-6" stroke="${acc}" stroke-width="4" stroke-linecap="round"/>`).join('');
+      if (b === 'spino') back += `<path d="M${cx - rx * 0.7},${cy - ry + 10} Q${cx - 10},${cy - ry - 120} ${cx + rx * 0.8},${cy - ry + 6} Z" fill="${acc}" ${st}/>` + [0, 1, 2, 3, 4].map(i => `<path d="M${cx - rx * 0.5 + i * rx * 0.3},${cy - ry + 8} L${cx - rx * 0.4 + i * rx * 0.26},${cy - ry - 70 + Math.abs(i - 2) * 22}" stroke="${SHADE(acc, 0.7)}" stroke-width="2"/>`).join('');
+      body += `<g transform="rotate(${tilt} ${cx} ${cy})"><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${col}" ${st}/><ellipse cx="${cx - 6}" cy="${cy + ry * 0.45}" rx="${rx * 0.72}" ry="${ry * 0.42}" fill="${bel}"/></g>`;
+      body += bulge(cx - 10, cy + 16, rx);
+      if (t.bmi < 18.5) body += [0, 1, 2].map(i => `<path d="M${cx - 34 + i * 20},${cy - 14} q8,16 0,30" stroke="${outline}" stroke-width="1.6" fill="none" opacity=".55"/>`).join('');
+      if (b === 'raptor' || b === 'compy') body += [0, 1, 2, 3].map(i => `<path d="M${cx - 30 + i * 16},${cy - ry + 4} l6,-12" stroke="${acc}" stroke-width="3" stroke-linecap="round"/>`).join('');
+      // near leg
+      front += `<ellipse cx="${cx + 6}" cy="${cy + 30}" rx="30" ry="40" fill="${col}" ${st}/>`;
+      front += `<path d="M${cx - 6},${cy + 56} Q${cx + 4},${cy + 86} ${cx - 8},${cy + 112} L${cx + 14},${cy + 114} Q${cx + 26},${cy + 84} ${cx + 18},${cy + 52} Z" fill="${col}" ${st}/><path d="M${cx - 22},${cy + 112} h40 l-6,6 h-32 Z" fill="${col}" ${st}/>`;
+      if (b === 'raptor') front += `<path d="M${cx - 18},${cy + 110} q-6,-12 4,-14" stroke="#efe6cf" stroke-width="3.2" fill="none" stroke-linecap="round"/>`;
+      // arm
+      const armLen = b === 'rex' ? 16 : b === 'galli' ? 22 : 30;
+      front += `<path d="M${cx - rx * 0.62},${cy + 10} q-${armLen * 0.4},${armLen * 0.5} -${armLen * 0.7},${armLen}" stroke="${outline}" stroke-width="${b === 'rex' ? 7 : 6}" stroke-linecap="round" fill="none"/>`;
+      if (b === 'iguano') front += `<path d="M${cx - rx * 0.62 - armLen * 0.7},${cy + 10 + armLen} l-4,-12 l7,4 Z" fill="#efe6cf" ${st}/>`;
+      if (b === 'raptor' || b === 'compy') front += `<path d="M${cx - rx * 0.62},${cy + 10} q-10,12 -20,22" stroke="${acc}" stroke-width="5" stroke-linecap="round" fill="none" opacity=".8"/>`;
+      A = { chest: [cx - rx * 0.6, cy - 4], belly: [cx - 4, cy + 30], back: [cx + 12, cy - ry], flank: [cx + rx * 0.4, cy + 6], legs: [cx, cy + 96], tail: [cx + rx + 60, cy - 18] };
+      // neck + head
+      const neckLong = b === 'galli' ? 1.6 : b === 'rex' ? 0.7 : 1;
+      const nx = cx - rx * 0.7, ny = cy - 16;
+      const hx = nx - 42 * neckLong - 20, hy = ny - 46 * neckLong;
+      headPivot = [nx, ny];
+      head += `<path d="M${nx + 10},${ny - 22} Q${nx - 20 * neckLong},${ny - 30 * neckLong} ${hx + 18},${hy - 6} L${hx + 24},${hy + 18} Q${nx - 8},${ny - 4} ${nx + 6},${ny + 22} Z" fill="${col}" ${st}/>`;
+      if (b === 'rex' || b === 'allo') {
+        const hw = b === 'rex' ? 1.15 : 0.95;
+        head += `<path d="M${hx + 36},${hy - 20} Q${hx - 10 * hw},${hy - 32} ${hx - 52 * hw},${hy - 6} L${hx - 52 * hw},${hy + 16} Q${hx - 10},${hy + 30} ${hx + 34},${hy + 22} Z" fill="${col}" ${st}/>`;
+        head += `<path d="M${hx - 50 * hw},${hy + 8} L${hx + 20},${hy + 10}" stroke="${outline}" stroke-width="2"/>` + [0, 1, 2, 3, 4].map(i => `<path d="M${hx - 44 * hw + i * 11},${hy + 9} l3,6 l3,-6" fill="#fffdf2" stroke="${outline}" stroke-width=".8"/>`).join('');
+        if (b === 'allo') head += `<path d="M${hx + 2},${hy - 22} l8,-14 l6,14 Z" fill="${acc}" ${st}/>`;
+        eye = [hx + 4, hy - 10]; mouth = [hx - 40 * hw, hx + 10, hy + 20];
+      } else if (b === 'para' || b === 'maia' || b === 'iguano') {
+        head += `<path d="M${hx + 30},${hy - 16} Q${hx},${hy - 26} ${hx - 30},${hy - 8} Q${hx - 46},${hy - 4} ${hx - 46},${hy + 6} Q${hx - 30},${hy + 14} ${hx},${hy + 16} L${hx + 30},${hy + 14} Z" fill="${col}" ${st}/>`;
+        if (b === 'para') head += `<path d="M${hx + 6},${hy - 18} Q${hx + 50},${hy - 60} ${hx + 98},${hy - 40} L${hx + 94},${hy - 30} Q${hx + 48},${hy - 46} ${hx + 18},${hy - 12} Z" fill="${acc}" ${st}/>`;
+        if (b === 'maia') head += `<path d="M${hx - 2},${hy - 20} q8,-12 16,-2" fill="${acc}" ${st}/>`;
+        eye = [hx + 6, hy - 6]; mouth = [hx - 40, hx - 18, hy + 10];
+      } else if (b === 'pachy') {
+        head += `<path d="M${hx + 30},${hy + 14} Q${hx + 40},${hy - 44} ${hx - 6},${hy - 40} Q${hx - 40},${hy - 34} ${hx - 38},${hy + 4} Q${hx - 30},${hy + 18} ${hx},${hy + 18} Z" fill="${col}" ${st}/>`;
+        head += `<path d="M${hx + 26},${hy - 18} Q${hx + 22},${hy - 44} ${hx - 6},${hy - 40} Q${hx - 26},${hy - 36} ${hx - 30},${hy - 20} Q${hx},${hy - 30} ${hx + 26},${hy - 18} Z" fill="${SHADE(col, 1.15)}"/>`;
+        head += [0, 1, 2, 3].map(i => `<circle cx="${hx - 32 + i * 6}" cy="${hy - 14 + i * 2}" r="3" fill="${acc}"/>`).join('');
+        eye = [hx - 4, hy - 8]; mouth = [hx - 32, hx - 10, hy + 10];
+      } else if (b === 'galli') {
+        head += `<ellipse cx="${hx}" cy="${hy}" rx="22" ry="13" fill="${col}" ${st}/><path d="M${hx - 18},${hy - 4} L${hx - 40},${hy + 4} L${hx - 18},${hy + 8} Z" fill="${acc}" ${st}/>`;
+        eye = [hx - 2, hy - 3]; mouth = [hx - 30, hx - 20, hy + 6];
+      } else { // raptor, compy, dilo, spino
+        const sn = b === 'spino' ? 1.35 : 1;
+        head += `<path d="M${hx + 30},${hy - 14} Q${hx - 6},${hy - 24} ${hx - 44 * sn},${hy - 2} Q${hx - 46 * sn},${hy + 8} ${hx - 36 * sn},${hy + 10} Q${hx},${hy + 18} ${hx + 30},${hy + 14} Z" fill="${col}" ${st}/>`;
+        if (b === 'dilo') head += `<path d="M${hx - 26},${hy - 12} Q${hx - 6},${hy - 50} ${hx + 22},${hy - 16} Z" fill="${acc}" ${st}/><path d="M${hx - 16},${hy - 14} Q${hx + 4},${hy - 44} ${hx + 26},${hy - 12}" fill="none" stroke="${SHADE(acc, 0.7)}" stroke-width="2"/>`;
+        eye = [hx + 6, hy - 6]; mouth = [hx - 34 * sn, hx - 4, hy + 10];
+      }
+      A.head = [hx, hy - 40]; A.neck = [nx - 18, ny - 20];
+      if (small !== 1) A._small = small;
+    }
+    // cues on the body
+    let cues = '';
+    if (t.liver) cues += `<ellipse cx="${A.belly[0]}" cy="${A.belly[1] - 4}" rx="34" ry="12" fill="#e8c94a" opacity=".38"/>`;
+    if (t.heart) cues += `<g transform="translate(${A.chest[0] + 8} ${A.chest[1] - 2}) rotate(-20)"><rect x="-11" y="-4" width="22" height="8" rx="3" fill="#f4e4c8" stroke="#a88" stroke-width="1"/><path d="M-3,-4 v8 M3,-4 v8" stroke="#c9a" stroke-width="1"/></g>`;
+    if (t.pain) cues += [[A.back[0] + 18, A.back[1] + 10], [A.flank[0], A.flank[1] + 14]].map(([x, y]) => `<path d="M${x - 10},${y} l5,-7 l5,7 l5,-7 l5,7" stroke="#d2452f" stroke-width="2.6" fill="none" stroke-linejoin="round"/>`).join('');
+    const tiltHead = `rotate(${droop} ${headPivot[0]} ${headPivot[1]})`;
+    let face = eyeSVG(eye[0], eye[1], t, mood, col) + mouthSVG(mouth[0], mouth[1], mouth[2], mood);
+    if (t.age < 18) face += `<path d="M${eye[0] - 18},${eye[1] - 14} Q${eye[0]},${eye[1] - 36} ${eye[0] + 22},${eye[1] - 16} Z" fill="#d2452f" stroke="#7a2418" stroke-width="1.5"/><path d="M${eye[0] + 18},${eye[1] - 17} l16,-2" stroke="#7a2418" stroke-width="4" stroke-linecap="round"/>`;
+    const svg = `<g class="dc-body">${back}${body}${cues}<g class="dc-head" transform="${tiltHead}">${head}${face}</g>${front}</g>`;
+    // rotate the head anchor with the droop so badges point at the face
+    const rot = (p) => { const a = droop * Math.PI / 180, dx = p[0] - headPivot[0], dy = p[1] - headPivot[1]; return [headPivot[0] + dx * Math.cos(a) - dy * Math.sin(a), headPivot[1] + dx * Math.sin(a) + dy * Math.cos(a)]; };
+    A.head = rot(A.head); const eyeR = rot(eye);
+    return { svg, anchors: A, eye: eyeR };
+  }
+
+  const BADGE_ICON = {
+    age: c => `<path d="M-6,-9 h12 M-6,9 h12 M-5,-9 Q-5,-2 0,0 Q5,-2 5,-9 M-5,9 Q-5,2 0,0 Q5,2 5,9" stroke="${c}" stroke-width="2" fill="none"/><path d="M-3,6 h6 l-3,-4 Z" fill="${c}"/>`,
+    sex: (c, t) => t.sex === 'F' ? `<circle cx="0" cy="-3" r="6" stroke="${c}" stroke-width="2.4" fill="none"/><path d="M0,3 v8 M-4,8 h8" stroke="${c}" stroke-width="2.4"/>` : `<circle cx="-2" cy="2" r="6" stroke="${c}" stroke-width="2.4" fill="none"/><path d="M2,-2 l7,-7 M4,-9 h5 v5" stroke="${c}" stroke-width="2.4" fill="none"/>`,
+    preg: c => `<ellipse cx="0" cy="1" rx="8" ry="10.5" fill="#fff6dc" stroke="${c}" stroke-width="2"/><circle cx="-3" cy="-2" r="1.6" fill="${c}"/><circle cx="3" cy="3" r="1.3" fill="${c}"/><circle cx="-1" cy="6" r="1.1" fill="${c}"/>`,
+    pp: (c, t) => `<path d="M-9,2 Q-9,-12 0,-12 Q9,-12 9,2 Z" fill="#7aa35a"/><path d="M-10,2 h20 l-3,8 h-14 Z" fill="#fff6dc" stroke="${c}" stroke-width="1.6"/><path d="M-10,2 l4,-4 l3,3 l4,-4 l3,3 l4,-3 l2,5" fill="none" stroke="${c}" stroke-width="1.4"/><circle cx="2" cy="-5" r="1.4" fill="#222"/>` + (t.pp && t.pp.bf ? `<path d="M10,-12 q3,4 0,6 q-3,-2 0,-6 Z" fill="#9ed0f0" stroke="#3b7aa0" stroke-width=".8"/>` : ''),
+    bmi: c => `<rect x="-10" y="-8" width="20" height="17" rx="4" fill="#fff" stroke="${c}" stroke-width="2"/><path d="M-5,-2 A6,6 0 0 1 5,-2" stroke="${c}" stroke-width="1.6" fill="none"/><path d="M0,-2 l3,-4" stroke="${c}" stroke-width="1.6"/>`,
+    qtc: c => `<path d="M-11,2 h4 l2,-3 l2,3 h1 l2,-12 l2,18 l2,-6 h2 q3,-5 6,0 h1" stroke="${c}" stroke-width="2" fill="none" stroke-linejoin="round"/>`,
+    heart: c => `<path d="M0,9 C-12,0 -9,-11 0,-5 C9,-11 12,0 0,9 Z" fill="#f08a8a" stroke="${c}" stroke-width="1.8"/><rect x="-6" y="-3" width="12" height="5" rx="2" fill="#f4e4c8" transform="rotate(-25)"/>`,
+    egfr: c => `<path d="M3,-10 C-8,-12 -12,0 -6,8 C-2,13 6,10 5,4 C4,1 1,0 2,-3 C3,-6 8,-8 3,-10 Z" fill="#c66a5a" stroke="${c}" stroke-width="1.8"/>`,
+    liver: c => `<path d="M-11,-2 C-10,-9 4,-10 11,-6 C12,-2 9,2 4,4 C0,7 -6,8 -9,4 Z" fill="#a8613f" stroke="${c}" stroke-width="1.8"/><circle cx="-3" cy="-2" r="2" fill="#e8c94a"/>`,
+    sleep: (c, t) => t.sleep === 'hyper' ? `<text x="-8" y="5" font-size="13" font-weight="700" fill="${c}" font-family="Georgia,serif">Z</text><text x="1" y="-1" font-size="9" font-weight="700" fill="${c}" font-family="Georgia,serif">z</text>` : `<path d="M3,-10 A10,10 0 1 0 9,6 A8,8 0 1 1 3,-10 Z" fill="#f2d36b" stroke="${c}" stroke-width="1.6"/>`,
+    seizure: c => `<path d="M3,-12 L-6,2 L0,2 L-3,12 L7,-3 L1,-3 Z" fill="#f2c230" stroke="${c}" stroke-width="1.6" stroke-linejoin="round"/>`,
+    pain: c => `<path d="M0,-11 l3,6 l7,-2 l-3,6 l6,4 l-7,2 l1,7 l-6,-4 l-6,4 l1,-7 l-7,-2 l6,-4 l-3,-6 l7,2 Z" fill="#f08a6a" stroke="${c}" stroke-width="1.4"/>`,
+    psych: c => `<path d="M-10,3 a5,5 0 0 1 2,-9 a6,6 0 0 1 11,-1 a5,5 0 0 1 6,8 Z" fill="#8a8fa3" stroke="${c}" stroke-width="1.6"/><path d="M-3,5 l-2,6 M3,5 l-2,6" stroke="#5a6a9a" stroke-width="1.6"/>`,
+    si: c => `<path d="M0,-11 L11,9 H-11 Z" fill="#fff0e8" stroke="${c}" stroke-width="2" stroke-linejoin="round"/><path d="M0,-3 v6" stroke="${c}" stroke-width="2.4" stroke-linecap="round"/><circle cx="0" cy="6.5" r="1.4" fill="${c}"/>`,
+    meds: c => `<g transform="rotate(-35)"><rect x="-11" y="-5" width="22" height="10" rx="5" fill="#fff" stroke="${c}" stroke-width="1.8"/><path d="M0,-5 v10" stroke="${c}" stroke-width="1.6"/><rect x="0" y="-5" width="11" height="10" rx="5" fill="#f2a65a" opacity=".85"/></g>`
+  };
+  const BADGE_COL = { age: '#5b4a3a', sex: '#5b4a3a', preg: '#b0703a', pp: '#5b7a3a', bmi: '#4a6a8a', qtc: '#c23b3b', heart: '#b8333a', egfr: '#8a3b3b', liver: '#8a5a1a', sleep: '#4a4a8a', seizure: '#a07a10', pain: '#c2452f', psych: '#4a4f6a', si: '#b8333a', meds: '#6a4a8a' };
+  const ANCHOR_OF = { age: 'head', sex: 'chest', preg: 'belly', pp: 'legs', bmi: 'belly', qtc: 'chest', heart: 'chest', egfr: 'flank', liver: 'belly', sleep: 'head', seizure: 'head', pain: 'back', psych: 'head', si: 'head', meds: 'flank' };
+  const SLOTS = [[46, 64], [46, 150], [46, 236], [46, 322], [514, 64], [514, 150], [514, 236], [514, 322], [190, 26], [300, 22], [410, 26]];
+
+  function dinoSVG(c, opts) {
+    opts = opts || {};
+    const t = opts.traits || c.traits;
+    const mood = opts.mood || 0;
+    const OX = 70, OY = 20;
+    const B = bodySVG(c, t, mood);
+    let extra = '';
+    const [ex, ey] = B.eye;
+    if (t.sleep === 'hyper') extra += `<g class="dc-zzz"><text x="${ex - 20}" y="${ey - 30}" font-size="18" font-family="Georgia,serif" font-weight="700" fill="#4a4a8a">Z</text><text x="${ex - 34}" y="${ey - 46}" font-size="13" font-family="Georgia,serif" font-weight="700" fill="#4a4a8a">z</text></g>`;
+    if (t.sleep === 'insom') extra += `<path d="M${ex - 26},${ey - 50} A11,11 0 1 0 ${ex - 18},${ey - 32} A9,9 0 1 1 ${ex - 26},${ey - 50} Z" fill="#f2d36b" stroke="#8a7a2a" stroke-width="1.4"/>`;
+    if (t.psych) extra += `<g opacity=".9"><path d="M${ex - 6},${ey - 48} a10,10 0 0 1 6,-16 a12,12 0 0 1 22,-2 a10,10 0 0 1 10,16 Z" fill="#7d8296" stroke="#4a4f6a" stroke-width="1.5"/><path d="M${ex + 4},${ey - 46} l-3,8 M${ex + 14},${ey - 46} l-3,8" stroke="#5a6a9a" stroke-width="2"/></g>`;
+    if (mood <= -2 && !t.psych) { const cy0 = ey - (t.sleep ? 78 : 54); extra += `<g opacity=".85"><path d="M${ex - 10},${cy0} a9,9 0 0 1 5,-14 a11,11 0 0 1 20,-2 a9,9 0 0 1 9,14 Z" fill="#a9aec0"/>${[0, 1, 2].map(i => `<path d="M${ex - 4 + i * 9},${cy0 + 4} l-2,7" stroke="#6a8ab0" stroke-width="1.8" stroke-linecap="round"/>`).join('')}</g>`; }
+    if (mood >= 2) extra += [[ex - 30, ey - 40], [ex + 14, ey - 52], [ex - 50, ey - 10]].map(([x, y]) => `<path d="M${x},${y - 6} l2,4 l4,2 l-4,2 l-2,4 l-2,-4 l-4,-2 l4,-2 Z" fill="#ffcc4d"/>`).join('');
+    if (t.pp) extra += `<g transform="translate(${B.anchors.legs[0] - 40} 282)"><ellipse cx="0" cy="6" rx="26" ry="8" fill="#9a7a4a"/><path d="M-22,4 Q0,14 22,4" stroke="#6a4a2a" stroke-width="2" fill="none"/><ellipse cx="-6" cy="-4" rx="9" ry="11" fill="#fff6dc" stroke="#8a7a5a"/><ellipse cx="9" cy="-2" rx="8" ry="10" fill="${c.belly}" stroke="${c.accent}"/><circle cx="6" cy="-6" r="1.5" fill="#222"/></g>`;
+    // the animal is drawn 12% larger than its native coordinates, scaled about its feet
+    const K = 1.12, FX = 250, FY = 292;
+    const toSvg = p => [OX + FX + (p[0] - FX) * K, OY + FY + (p[1] - FY) * K];
+    let badges = '', leaders = '';
+    if (!opts.plain) {
+      const keys = TRAIT_ORDER.filter(k => { const i = traitInfo(k, t); return i && i.on; });
+      const used = new Set();
+      // keep badges off the animal's face
+      const hc = toSvg(B.anchors.head), ec = toSvg(B.eye);
+      SLOTS.forEach((sl, i) => { if (Math.hypot(sl[0] - hc[0], sl[1] - hc[1] - 30) < 62 || Math.hypot(sl[0] - ec[0], sl[1] - ec[1]) < 70) used.add(i); });
+      keys.forEach(k => {
+        const an = B.anchors[ANCHOR_OF[k]] || B.anchors.chest;
+        const [ax, ay] = toSvg(an);
+        let bi = -1, bd = 1e9;
+        SLOTS.forEach((s, i) => { if (used.has(i)) return; const dd = (s[0] - ax) * (s[0] - ax) + (s[1] - ay) * (s[1] - ay); if (dd < bd) { bd = dd; bi = i; } });
+        used.add(bi);
+        const [sx, sy] = SLOTS[bi];
+        const info = traitInfo(k, t);
+        const col = BADGE_COL[k] || '#444';
+        const on = opts.flagged && opts.flagged.has(k);
+        leaders += `<path d="M${sx},${sy} L${ax},${ay}" stroke="${col}" stroke-width="1.4" stroke-dasharray="3 4" opacity=".55"/><circle cx="${ax}" cy="${ay}" r="3" fill="${col}" opacity=".7"/>`;
+        const lw = Math.max(44, info.badge.length * 7 + 14);
+        const lx = Math.max(4 - sx, Math.min(556 - sx - lw, -lw / 2));
+        badges += `<g class="dc-mk${on ? ' on' : ''}" data-trait="${k}" tabindex="0" role="button" aria-pressed="${on}" aria-label="${esc(info.title + '. ' + info.detail)}" transform="translate(${sx} ${sy})">` +
+          `<circle r="21" fill="#fffaf0" stroke="${col}" stroke-width="2.5"/>${BADGE_ICON[k] ? BADGE_ICON[k](col, t) : ''}` +
+          `<rect x="${lx}" y="24" width="${lw}" height="17" rx="8.5" fill="#fffaf0" stroke="${col}" stroke-width="1.2"/><text x="${lx + lw / 2}" y="36.5" text-anchor="middle" font-size="11" font-weight="700" fill="${col}">${esc(info.badge)}</text>` +
+          `<g class="dc-check"><circle cx="15" cy="-15" r="8" fill="#2f8a4a" stroke="#fff" stroke-width="1.5"/><path d="M11,-15 l3,3 l5,-6" stroke="#fff" stroke-width="2" fill="none"/></g></g>`;
+      });
+    }
+    const vb = opts.plain ? '90 0 470 335' : '0 0 560 380';
+    return `<svg viewBox="${vb}" class="dc-svg" role="img" aria-label="${esc(c.name + ' the ' + c.species)}">` +
+      `<ellipse cx="${OX + 250}" cy="${OY + 296}" rx="205" ry="15" fill="rgba(0,0,0,.22)"/>` +
+      leaders + `<g transform="translate(${OX} ${OY}) translate(${FX} ${FY}) scale(${K}) translate(${-FX} ${-FY})">${B.svg}${extra}</g>` + badges + `</svg>`;
+  }
+
+  const moodFor = phq => phq >= 20 ? -2 : phq >= 15 ? -2 : phq >= 10 ? -1 : phq >= 5 ? 0 : 2;
+
+  /* ================= state ================= */
+  const view = $('dinoView');
+  const menuEl = $('dcMenu'), playEl = $('dcPlay'), endEl = $('dcEnd');
+  const headEl = $('dcHead'), dinoEl = $('dcDino'), bubbleEl = $('dcBubble'), chartEl = $('dcChart'), considerEl = $('dcConsider');
+  const panelEl = $('dcPanel'), tipEl = $('dcTip'), portalEl = $('dcPortal'), wizEl = $('dcWizard'), menuLink = $('dcMenuLink');
+  let run = null;   // { mode, queue, ci, score, max, tally, log }
+  let cur = null;   // { c, di, plan, flagged, pick, result, phase }
+  let token = 0;
+  const POINTS = { best: 100, good: 50, wrong: 0 };
+
+  function show(which) {
+    menuEl.hidden = which !== 'menu';
+    playEl.hidden = which !== 'play';
+    endEl.hidden = which !== 'end';
+    menuLink.hidden = which === 'menu';
+    hideTip();
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- menu ---------- */
+  function renderMenu() {
+    const st = load();
+    const best = $('dcBest');
+    best.textContent = st.best ? 'Best clinic day: ' + st.best.score + ' of ' + st.best.max + ' points (' + st.best.pct + '%)' + (st.days ? ' · ' + st.days + ' clinic day' + (st.days === 1 ? '' : 's') + ' worked' : '') : 'No clinic days yet. Your best one will show here.';
+    const roster = $('dcRoster');
+    roster.innerHTML = '';
+    DC_CASES.forEach(c => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'dc-pt';
+      const done = st.cases && st.cases[c.id];
+      b.innerHTML = `<span class="dc-pt-art">${dinoSVG(c, { plain: true, mood: 0, traits: { age: c.traits.age, sex: c.traits.sex, bmi: 24, qtc: 420, egfr: 100 } })}</span><span class="dc-pt-name">${esc(c.name)}</span><span class="dc-pt-sp">${esc(c.species)}</span>` + (done ? `<span class="dc-pt-done">Best ${done}%</span>` : '');
+      b.onclick = () => startRun('single', [c.id]);
+      roster.appendChild(b);
+    });
+  }
+
+  function startRun(mode, ids) {
+    let queue;
+    if (ids) queue = ids.slice();
+    else if (mode === 'day') queue = shuffle(DC_CASES.map(c => c.id)).slice(0, 5);
+    else queue = [DC_CASES[rnd(DC_CASES.length)].id];
+    const max = queue.reduce((a, id) => a + DC_CASES.find(c => c.id === id).decisions.length * 100, 0);
+    run = { mode, queue, ci: 0, score: 0, max, tally: { best: 0, good: 0, wrong: 0 }, log: [] };
+    startCase();
+  }
+
+  function startCase() {
+    const c = DC_CASES.find(x => x.id === run.queue[run.ci]);
+    cur = { c, di: 0, plan: (c.start || []).slice(), flagged: new Set(), pick: null, result: null, phase: 'decide', caseLog: [], caseScore: 0, phqNow: c.phq };
+    wizEl.innerHTML = (typeof WIZ !== 'undefined' && WIZ.art) ? WIZ.art(0) : '';
+    show('play');
+    renderAll(true);
+  }
+
+  /* ---------- play screen ---------- */
+  function decision() { return cur.c.decisions[cur.di]; }
+  function renderHead() {
+    const n = run.queue.length;
+    headEl.innerHTML = `<div class="dc-h-who"><b>${esc(cur.c.name)}</b> the ${esc(cur.c.species)}</div>` +
+      `<div class="dc-h-mid">${run.mode === 'day' ? 'Clinic day · patient ' + (run.ci + 1) + ' of ' + n : 'Single case'} · decision ${cur.di + 1} of ${cur.c.decisions.length}</div>` +
+      `<div class="dc-h-score">${run.score} pts</div>`;
+  }
+  function renderDino(anim) {
+    const d = decision();
+    const t = traitsAt(cur.c, d);
+    const phq = cur.phqNow;
+    dinoEl.innerHTML = dinoSVG(cur.c, { traits: t, mood: moodFor(phq), flagged: cur.flagged });
+    dinoEl.className = 'dc-dino' + (anim ? ' ' + anim : '');
+    dinoEl.querySelectorAll('.dc-mk').forEach(g => {
+      const k = g.getAttribute('data-trait');
+      g.addEventListener('mouseenter', () => showTip(g, k));
+      g.addEventListener('mouseleave', hideTip);
+      g.addEventListener('focus', () => showTip(g, k));
+      g.addEventListener('blur', hideTip);
+      g.addEventListener('click', e => { e.stopPropagation(); toggleFlag(k); showTip(dinoEl.querySelector(`.dc-mk[data-trait="${k}"]`), k); });
+      g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleFlag(k); } });
+    });
+  }
+  function renderBubble() {
+    const d = decision();
+    let txt;
+    if (d.kind === 'start' || d.intro) txt = cur.c.say;
+    else txt = d.story.replace('{plan}', planText(cur.plan)).replace('{last}', name(cur.plan[cur.plan.length - 1] || ''));
+    bubbleEl.innerHTML = `<div class="dc-bub-t">${esc(txt)}</div>`;
+    bubbleEl.className = 'dc-bubble' + (d.kind === 'start' || d.intro ? ' speech' : ' note');
+  }
+  function renderChart() {
+    const d = decision();
+    const t = traitsAt(cur.c, d);
+    const c = cur.c;
+    let h = `<h3>Chart</h3><div class="dc-phq">${d.kind === 'start' || d.intro ? `<span>PHQ-9</span><b>${c.phq}</b>` : phqLine(d)}</div>`;
+    h += '<ul class="dc-rows">';
+    TRAIT_ORDER.forEach(k => {
+      const i = traitInfo(k, t);
+      if (!i) return;
+      const on = cur.flagged.has(k);
+      h += `<li class="${i.flag ? 'abn' : ''}"><button type="button" class="dc-row${on ? ' on' : ''}" data-k="${k}" aria-pressed="${on}"><span class="dc-row-t">${esc(i.title)}</span><span class="dc-row-d">${esc(i.detail)}</span><span class="dc-row-add">${on ? '✓' : '+'}</span></button></li>`;
+    });
+    h += '</ul>';
+    if (c.hx && c.hx.length) h += `<h4>History</h4><ul class="dc-hx">${c.hx.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+    if (cur.plan.length) h += `<h4>Current plan</h4><p class="dc-plan">${esc(planText(cur.plan))}</p>`;
+    chartEl.innerHTML = h;
+    chartEl.querySelectorAll('.dc-row').forEach(b => { b.onclick = () => toggleFlag(b.getAttribute('data-k')); });
+  }
+  function phqLine(d) {
+    const r = readPhq(cur.c.phq, d.phq, d);
+    const arrow = d.phq < cur.c.phq ? '↓' : d.phq > cur.c.phq ? '↑' : '→';
+    return `<span>PHQ-9 at week ${d.weeks}</span><b>${d.phq}</b><em>baseline ${cur.c.phq} ${arrow} ${r.pct >= 0 ? '−' + r.pct : '+' + (-r.pct)}%</em>`;
+  }
+  function renderConsider() {
+    const d = decision();
+    const t = traitsAt(cur.c, d);
+    const items = [...cur.flagged];
+    let h = '<h3>Considerations</h3>';
+    if (!items.length) h += '<p class="dc-empty">Hover the badges on the patient (or tap a chart row) and add what should shape the choice.</p>';
+    else h += '<ul class="dc-cons">' + items.map(k => { const i = traitInfo(k, t) || { title: k }; return `<li><span>${esc(i.title)}${i.detail ? ': ' + esc(i.detail) : ''}</span><button type="button" data-k="${k}" aria-label="Remove ${esc(i.title)}">×</button></li>`; }).join('') + '</ul>';
+    considerEl.innerHTML = h;
+    considerEl.querySelectorAll('button[data-k]').forEach(b => { b.onclick = () => toggleFlag(b.getAttribute('data-k')); });
+  }
+  function toggleFlag(k) {
+    if (cur.flagged.has(k)) cur.flagged.delete(k); else cur.flagged.add(k);
+    const g = dinoEl.querySelector(`.dc-mk[data-trait="${k}"]`);
+    if (g) { g.classList.toggle('on', cur.flagged.has(k)); g.setAttribute('aria-pressed', cur.flagged.has(k)); }
+    renderChart(); renderConsider();
+    if (cur.phase === 'feedback') renderFeedback();
+  }
+  function showTip(g, k) {
+    if (!g) return;
+    const t = traitsAt(cur.c, decision());
+    const i = traitInfo(k, t);
+    if (!i) return;
+    const on = cur.flagged.has(k);
+    tipEl.innerHTML = `<b>${esc(i.title)}</b>${i.detail ? `<span>${esc(i.detail)}</span>` : ''}<em>${on ? 'In your considerations. Click to remove.' : 'Click to add to your considerations.'}</em>`;
+    tipEl.hidden = false;
+    const r = g.getBoundingClientRect(), vr = view.getBoundingClientRect();
+    const tw = tipEl.offsetWidth;
+    let x = r.left - vr.left + r.width / 2 - tw / 2;
+    x = Math.max(4, Math.min(view.clientWidth - tw - 4, x));
+    tipEl.style.left = x + 'px';
+    tipEl.style.top = (r.bottom - vr.top + 8) + 'px';
+  }
+  function hideTip() { tipEl.hidden = true; }
+
+  function renderAll(fresh) {
+    renderHead(); renderBubble(); renderDino(fresh ? 'dc-in' : ''); renderChart(); renderConsider();
+    cur.phase = 'decide'; cur.pick = null; cur.result = null;
+    renderDecide();
+  }
+
+  /* ---------- decision panel ---------- */
+  const ACTS = [
+    ['continue', 'Stay the course'], ['raise', 'Raise the dose'], ['lower', 'Lower the dose'],
+    ['switch', 'Switch to…'], ['add', 'Add…'], ['stop', 'Taper off']
+  ];
+  let ui = { cat: 'med', cls: null, items: [], act: null, target: null };
+
+  function renderDecide() {
+    const d = decision();
+    ui = { cat: 'med', cls: null, items: [], act: null, target: null };
+    drawDecide(d);
+  }
+  function drawDecide(d) {
+    const start = d.kind === 'start';
+    let h = `<div class="dc-q">${start ? 'What will the wizard prescribe?' : d.intro ? 'What is the wizard’s next move?' : 'Week ' + d.weeks + ': what is the next line?'}</div>`;
+    if (start) h += `<p class="dc-sub">Pick one treatment, or two to combine (for example a medication and a psychotherapy).</p>`;
+    if (!start) {
+      const L = d.actLabels || {};
+      const meds = cur.plan.filter(IS_MED);
+      h += '<div class="dc-acts" role="group" aria-label="Next step">' + ACTS.map(([a, lbl]) => {
+        const dis = (a === 'raise' || a === 'lower') && !meds.length;
+        return `<button type="button" class="dc-act${ui.act === a ? ' sel' : ''}" data-a="${a}"${dis ? ' disabled' : ''}>${esc(L[a] || lbl)}</button>`;
+      }).join('') + '</div>';
+      if (ui.act === 'raise' || ui.act === 'lower') {
+        h += `<div class="dc-which"><span>Which medicine?</span>${meds.map(m => `<button type="button" class="dc-chip${ui.target === m ? ' sel' : ''}" data-t="${m}">${esc(name(m))}</button>`).join('')}</div>`;
+      }
+    }
+    const needMenu = start || ui.act === 'switch' || ui.act === 'add';
+    if (needMenu) {
+      h += `<div class="dc-tabs" role="tablist"><button type="button" role="tab" class="dc-tab${ui.cat === 'med' ? ' sel' : ''}" data-cat="med" aria-selected="${ui.cat === 'med'}">Medications</button><button type="button" role="tab" class="dc-tab${ui.cat === 'int' ? ' sel' : ''}" data-cat="int" aria-selected="${ui.cat === 'int'}">Interventions</button></div>`;
+      h += '<div class="dc-classes">' + DC_CLASSES.filter(c => c.cat === ui.cat).map(c => `<button type="button" class="dc-cls${ui.cls === c.id ? ' sel' : ''}" data-cls="${c.id}">${esc(c.name)}</button>`).join('') + '</div>';
+      if (ui.cls) {
+        const cl = DC_CLASSES.find(c => c.id === ui.cls);
+        h += '<div class="dc-items">' + cl.items.map(i => `<button type="button" class="dc-item${ui.items.indexOf(i) >= 0 ? ' sel' : ''}" data-i="${i}">${esc(name(i))}</button>`).join('') + '</div>';
+      }
+    }
+    // the prescription
+    const ready = isReady(d);
+    h += `<div class="dc-rx"><span class="dc-rx-l">Prescription</span><span class="dc-rx-v">${esc(rxText(d))}</span>`;
+    if (start && ui.items.length) h += ui.items.map(i => `<button type="button" class="dc-x" data-x="${i}" aria-label="Remove ${esc(name(i))}">× ${esc(name(i))}</button>`).join('');
+    h += `<button type="button" class="dc-cast" id="dcCast"${ready ? '' : ' disabled'}>Cast it ✨</button></div>`;
+    panelEl.innerHTML = h;
+    panelEl.querySelectorAll('.dc-act').forEach(b => b.onclick = () => {
+      ui.act = b.getAttribute('data-a'); ui.items = []; ui.cls = null; ui.target = null;
+      if (ui.act === 'raise' || ui.act === 'lower') { const meds = cur.plan.filter(IS_MED); if (meds.length === 1) ui.target = meds[0]; }
+      drawDecide(d);
+    });
+    panelEl.querySelectorAll('.dc-chip').forEach(b => b.onclick = () => { ui.target = b.getAttribute('data-t'); drawDecide(d); });
+    panelEl.querySelectorAll('.dc-tab').forEach(b => b.onclick = () => { ui.cat = b.getAttribute('data-cat'); ui.cls = null; drawDecide(d); });
+    panelEl.querySelectorAll('.dc-cls').forEach(b => b.onclick = () => { ui.cls = b.getAttribute('data-cls'); drawDecide(d); });
+    panelEl.querySelectorAll('.dc-item').forEach(b => b.onclick = () => {
+      const i = b.getAttribute('data-i');
+      const at = ui.items.indexOf(i);
+      if (at >= 0) ui.items.splice(at, 1);
+      else if (start) { if (ui.items.length >= 2) ui.items.shift(); ui.items.push(i); }
+      else ui.items = [i];
+      drawDecide(d);
+    });
+    panelEl.querySelectorAll('.dc-x').forEach(b => b.onclick = () => { ui.items.splice(ui.items.indexOf(b.getAttribute('data-x')), 1); drawDecide(d); });
+    const cast = $('dcCast');
+    if (cast) cast.onclick = () => submit(d);
+  }
+  function isReady(d) {
+    if (d.kind === 'start') return ui.items.length >= 1;
+    if (!ui.act) return false;
+    if (ui.act === 'raise' || ui.act === 'lower') return !!ui.target;
+    if (ui.act === 'switch' || ui.act === 'add') return ui.items.length === 1;
+    return true;
+  }
+  function currentPick(d) {
+    if (d.kind === 'start') return { items: ui.items.slice() };
+    if (ui.act === 'raise' || ui.act === 'lower') return { act: ui.act, item: ui.target };
+    if (ui.act === 'switch' || ui.act === 'add') return { act: ui.act, item: ui.items[0] };
+    return { act: ui.act };
+  }
+  function rxText(d) {
+    if (d.kind === 'start') return ui.items.length ? ui.items.map(name).join(' + ') : 'Nothing chosen yet';
+    if (!ui.act) return 'Choose a next step';
+    if (!isReady(d)) return (d.actLabels && d.actLabels[ui.act]) || (ACTS.find(a => a[0] === ui.act) || [])[1] || '';
+    return pickLabel(d, currentPick(d), cur.plan);
+  }
+
+  function submit(d) {
+    const pick = currentPick(d);
+    const res = grade(cur.c, d, pick, cur.plan);
+    const pts = POINTS[res.g];
+    run.score += pts; cur.caseScore += pts; run.tally[res.g]++;
+    const label = pickLabel(d, pick, cur.plan);
+    const newPlan = nextPlan(d, pick, res.g, cur.plan);
+    const entry = { q: d.kind === 'start' ? 'First treatment' : (d.intro ? 'Next move' : 'Week ' + d.weeks), pick: label, g: res.g, pts, best: d.best };
+    cur.caseLog.push(entry);
+    cur.pick = pick; cur.result = res; cur.label = label; cur.newPlan = newPlan; cur.phase = 'feedback';
+    renderHead();
+    renderFeedback();
+    panelEl.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'nearest' });
+  }
+
+  function renderFeedback() {
+    const d = decision(), res = cur.result;
+    const t = traitsAt(cur.c, d);
+    const V = { best: ['dc-v-best', 'The wizard’s best choice!', '+100'], good: ['dc-v-good', 'Acceptable, but not the best fit', '+50'], wrong: ['dc-v-wrong', 'Not recommended', '+0'] }[res.g];
+    let h = `<div class="dc-verdict ${V[0]}"><span>${V[1]}</span><b>${V[2]}</b></div>`;
+    h += `<p class="dc-yours"><span>Your pick:</span> ${esc(cur.label)}</p>`;
+    if (d.kind === 'next' && !d.intro) {
+      const r = readPhq(cur.c.phq, d.phq, d);
+      h += `<p class="dc-read"><span>Reading the PHQ-9:</span> ${cur.c.phq} to ${d.phq} is ${r.what}.</p>`;
+    }
+    if (res.g === 'wrong') h += `<div class="dc-why bad"><h4>Why not</h4><ul>${res.reasons.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
+    if (res.g === 'good') h += `<div class="dc-why mid"><h4>Fair, but…</h4><ul>${res.notes.filter(Boolean).map(x => `<li>${esc(x)}</li>`).join('') || '<li>A guideline-concordant option, just not the best fit for this patient.</li>'}</ul></div>`;
+    if (res.plus && res.plus.length && res.g !== 'wrong') h += `<div class="dc-why fit"><h4>What fits</h4><ul>${res.plus.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
+    if (res.g === 'best' && res.notes && res.notes.length) h += `<div class="dc-why mid"><h4>Keep in mind</h4><ul>${res.notes.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
+    h += `<div class="dc-best-box"><h4>${res.g === 'best' ? 'Why it is the best fit' : 'The wizard’s best pick: ' + esc(d.best)}</h4><p>${esc(d.why)}</p></div>`;
+    const kt = d.keyTraits || [];
+    if (kt.length) {
+      h += '<div class="dc-keyt"><span>Traits that drove this answer:</span>' + kt.map(k => {
+        const i = traitInfo(k, t); if (!i) return '';
+        const got = cur.flagged.has(k);
+        return `<em class="${got ? 'got' : ''}">${got ? '✓ ' : ''}${esc(i.title)}</em>`;
+      }).join('') + `<small>${kt.filter(k => cur.flagged.has(k)).length} of ${kt.length} on your list (not scored)</small></div>`;
+    }
+    const plan = cur.newPlan;
+    const last = cur.di === cur.c.decisions.length - 1;
+    if (!last) h += `<p class="dc-going"><span>Going forward:</span> ${esc(planText(plan))}</p>`;
+    const nx = cur.c.decisions[cur.di + 1];
+    const gap = nx ? nx.weeks - (d.weeks || 0) : 0;
+    h += `<div class="dc-next">${last ? `<button type="button" class="dc-cast" id="dcGo">Discharge ${esc(cur.c.name)} →</button>` : `<button type="button" class="dc-cast" id="dcGo">Send ${esc(cur.c.name)} ${gap} week${gap === 1 ? '' : 's'} forward ⏳</button>`}</div>`;
+    panelEl.innerHTML = h;
+    $('dcGo').onclick = () => last ? endCase() : timeTravel();
+  }
+
+  function timeTravel() {
+    const my = ++token;
+    cur.plan = cur.newPlan;
+    const nx = cur.c.decisions[cur.di + 1];
+    hideTip();
+    let done = false;
+    const finish = () => {
+      if (done || my !== token) return;
+      done = true;
+      portalEl.hidden = true;
+      cur.di++;
+      cur.phqNow = nx.phq;
+      renderAll(false);
+      dinoEl.className = 'dc-dino dc-back';
+    };
+    if (reduced()) { finish(); return; }
+    const gap = nx.weeks - (decision().weeks || 0);
+    portalEl.innerHTML = `<div class="dc-swirl"></div><div class="dc-when"><b>${gap}</b> week${gap === 1 ? '' : 's'} later…</div>`;
+    portalEl.hidden = false;
+    dinoEl.className = 'dc-dino dc-warp';
+    panelEl.innerHTML = '<div class="dc-q dc-wait">Through the time portal… <small>(click the portal to skip)</small></div>';
+    setTimeout(finish, 2300);
+    portalEl.onclick = finish;
+  }
+
+  function endCase() {
+    const c = cur.c;
+    const max = c.decisions.length * 100;
+    const pct = Math.round(cur.caseScore / max * 100);
+    run.log.push({ c, score: cur.caseScore, max, entries: cur.caseLog });
+    const st = load();
+    st.cases = st.cases || {};
+    st.cases[c.id] = Math.max(st.cases[c.id] || 0, pct);
+    save(st);
+    const more = run.ci < run.queue.length - 1;
+    let h = `<div class="dc-endcard"><div class="dc-end-art">${dinoSVG(c, { plain: true, mood: 2, traits: traitsAt(c, c.decisions[c.decisions.length - 1]) })}</div>`;
+    h += `<h2>${esc(c.name)} the ${esc(c.species)}</h2><p class="dc-epi">${esc(c.epilogue)}</p>`;
+    h += `<div class="dc-sum-score"><b>${cur.caseScore}</b> of ${max} points</div>`;
+    h += '<table class="dc-log"><thead><tr><th>Step</th><th>Your pick</th><th>Verdict</th><th>Best pick</th></tr></thead><tbody>' +
+      cur.caseLog.map(e => `<tr class="g-${e.g}"><td>${esc(e.q)}</td><td>${esc(e.pick)}</td><td>${e.g === 'best' ? 'Best (+100)' : e.g === 'good' ? 'Acceptable (+50)' : 'Not recommended (0)'}</td><td>${esc(e.best)}</td></tr>`).join('') + '</tbody></table>';
+    h += `<div class="dc-end-btns">${more ? `<button type="button" class="dc-cast" id="dcNextPt">Next patient (${run.ci + 2} of ${run.queue.length}) →</button>` : (run.mode === 'day' ? `<button type="button" class="dc-cast" id="dcDayEnd">Close the clinic →</button>` : `<button type="button" class="dc-cast" id="dcAgain">Another case</button><button type="button" class="dc-ghost" id="dcToMenu">Clinic menu</button>`)}</div></div>`;
+    endEl.innerHTML = h;
+    show('end');
+    if ($('dcNextPt')) $('dcNextPt').onclick = () => { run.ci++; startCase(); };
+    if ($('dcDayEnd')) $('dcDayEnd').onclick = endDay;
+    if ($('dcAgain')) $('dcAgain').onclick = () => startRun('single');
+    if ($('dcToMenu')) $('dcToMenu').onclick = () => { renderMenu(); show('menu'); };
+  }
+
+  function endDay() {
+    const pct = Math.round(run.score / run.max * 100);
+    const stars = pct >= 85 ? 3 : pct >= 65 ? 2 : pct >= 40 ? 1 : 0;
+    const st = load();
+    const isBest = !st.best || pct > st.best.pct || (pct === st.best.pct && run.score > st.best.score);
+    if (isBest) st.best = { score: run.score, max: run.max, pct };
+    st.days = (st.days || 0) + 1;
+    save(st);
+    let h = `<div class="dc-endcard"><h2>Clinic closed</h2><div class="dc-stars" aria-label="${stars} of 3 stars">${[0, 1, 2].map(i => `<span class="${i < stars ? 'on' : ''}">★</span>`).join('')}</div>`;
+    h += `<div class="dc-sum-score"><b>${run.score}</b> of ${run.max} points · ${pct}%${isBest ? ' · <em>new best!</em>' : ''}</div>`;
+    h += `<p class="dc-tally">${run.tally.best} best · ${run.tally.good} acceptable · ${run.tally.wrong} not recommended</p>`;
+    h += '<div class="dc-day-pts">' + run.log.map(l => `<div class="dc-day-pt"><span class="dc-pt-art">${dinoSVG(l.c, { plain: true, mood: l.score / l.max >= 0.7 ? 2 : 0, traits: traitsAt(l.c, l.c.decisions[l.c.decisions.length - 1]) })}</span><b>${esc(l.c.name)}</b><span>${l.score} / ${l.max}</span></div>`).join('') + '</div>';
+    h += `<div class="dc-end-btns"><button type="button" class="dc-cast" id="dcDayAgain">Another clinic day</button><button type="button" class="dc-ghost" id="dcToMenu2">Clinic menu</button></div></div>`;
+    endEl.innerHTML = h;
+    show('end');
+    $('dcDayAgain').onclick = () => startRun('day');
+    $('dcToMenu2').onclick = () => { renderMenu(); show('menu'); };
+  }
+
+  $('dcStartCase').onclick = () => startRun('single');
+  $('dcStartDay').onclick = () => startRun('day');
+  menuLink.onclick = () => { token++; renderMenu(); show('menu'); };
+  view.addEventListener('click', e => { if (!e.target.closest || !e.target.closest('.dc-mk')) hideTip(); });
+  document.addEventListener('keydown', e => { if (!view.hidden && e.key === 'Escape') hideTip(); });
+
+  return {
+    open() {
+      view.hidden = false;
+      document.documentElement.classList.add('dino-active');
+      renderMenu(); show('menu');
+    },
+    close() {
+      if (view.hidden) return;
+      token++;
+      view.hidden = true;
+      hideTip();
+      document.documentElement.classList.remove('dino-active');
+    },
+    // exposed for testing and the fact-check export
+    _grade: grade, _nextPlan: nextPlan, _svg: dinoSVG, _cases: DC_CASES, _label: pickLabel, _traits: traitsAt
+  };
+})();
+
 function route() {
   const id = decodeURIComponent(location.hash.replace(/^#/, ''));
   C4.close();   // reopened below if this hash is a Connect Four game
@@ -23861,6 +26176,7 @@ function route() {
   SLAB.close(); // and the Signal Lab
   ARENA.close(); // and the Wizard Arena
   CASE.close(); // and Case Rounds
+  DINO.close(); // and the Dino Clinic
   LEC.close();  // and the lecture game
 
   // A phone joining the wizard game: #play-ABCD
@@ -23907,6 +26223,18 @@ function route() {
   overlay.classList.remove('active');
   currentClueEl = null;
   currentKey = null;
+
+  if (extra && extra.id === 'dino-clinic') {
+    current = null;
+    hubView.hidden = true;
+    gameView.hidden = true;
+    wizardView.hidden = true;
+    WIZ.close();
+    document.title = extra.title;
+    DINO.open();
+    window.scrollTo(0, 0);
+    return;
+  }
 
   if (extra && extra.id === 'case-rounds') {
     current = null;
@@ -23974,7 +26302,7 @@ function route() {
     gameView.hidden = true;
     hubView.hidden = false;
     // #games, or a hash naming a parked game, opens the games list; anything
-    // else (including an empty hash) is the six-tile home page.
+    // else (including an empty hash) is the seven-tile home page.
     const toList = id === GAMES_LIST_ID || GAMES.some(g => g.id === id);
     renderHub(toList ? 'games' : 'home');
     document.title = toList ? 'Jeopardy & Learning Games — ' + HUB_TITLE : HUB_TITLE;
