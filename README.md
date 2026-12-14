@@ -11,8 +11,9 @@ Receptor Lab, Wizard Arena, Signal Lab, Case Rounds and Dino Clinic. The games l
 
 A small **MedBoard Prep ↗** button sits in the bottom-right corner of every page
 and opens the MedBoard Prep app (https://amangerian.github.io/med-board/) in a new
-tab. It stays out of the phone screens, the lecture deck and a Wizard's Escape run,
-and sits under any open clue or dialog. It is the `mb-link` element just above the
+tab. On screens 600 px wide or less it drops to the very end of the page instead,
+so it never covers a button. It stays out of the phone screens, the lecture deck
+and a Wizard's Escape run, and sits under any open clue or dialog. It is the `mb-link` element just above the
 `<script>` tag, with its CSS at the end of the stylesheet.
 
 ## Games
@@ -318,16 +319,23 @@ saved; a run lasts as long as the page is open.
 **Dino Clinic** *(beta, December 2026)* is a depression-treatment case game in its own
 jungle palette (scoped to `#dinoView` and the `.dino` hub card). A dinosaur
 comes to the wizard for help — the wizard is the same drawing as Wizard's
-Escape, borrowed through `WIZ.art` — and the player treats it. Each patient
-wears its traits as badges around the drawing: age, sex, pregnancy or
-postpartum and breastfeeding, BMI, QTc, kidneys, liver, heart, sleep
-(oversleeping or insomnia), seizures, chronic pain, psychotic features, suicide
-risk and other medicines. Some also show on the animal itself: a wider belly,
-an egg bump, a nest of hatchlings, yellow sclerae, drooping eyelids and floating
-Zs, a moon, reading glasses, a cap on the teenager. Hovering a badge explains
-it; clicking it, or a row of the chart beside the stage, adds it to a
-*Considerations* list. That list is not scored. After each pick the game shows
-which traits drove the answer and how many of them were on the player's list.
+Escape, borrowed through `WIZ.art` — and the player treats it. A patient card
+beside the stage (below it on phones) lists what matters for that patient:
+age, pregnancy or postpartum and breastfeeding, BMI, QTc, kidneys, liver,
+heart and blood pressure, sleep (oversleeping or insomnia), seizures, chronic
+pain, psychotic features, suicide risk and other medicines. Abnormal findings
+get their own row with an icon and a one-line detail; normal ones are folded
+into a single "Checked and normal" line, followed by the history and the
+current plan. Only the obvious findings show on the animal itself: an egg bump
+in pregnancy, a nest of hatchlings after birth, a wider belly or visible ribs,
+yellow sclerae, drooping eyelids and floating Zs, a moon for insomnia, reading
+glasses, a cap on the teenager. After each pick the game names the findings
+that drove the answer.
+
+The dinosaurs are drawn in code (`DC_ART`): flat colours with one ink outline
+traced around each silhouette by an SVG filter (`#dcInk`), species-specific
+heads, crests, plates and armour, and a mood that changes posture and face as
+the patient gets better or worse.
 
 **The menu never changes.** Medications or Interventions, then the class
 (SSRIs, SNRIs, bupropion, mirtazapine, serotonin modulators, tricyclics, MAOIs,
