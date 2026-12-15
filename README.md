@@ -4,7 +4,7 @@ A small collection of browser-based review games for psychiatry / internal
 medicine residents and med students. The landing page has seven tiles: **Jeopardy
 & Learning Games** (which opens a list of every Jeopardy board, the Connect Four
 game and the Feud survey board, playable ones first and *coming soon* ones below), plus Wizard's Escape,
-Receptor Lab, Wizard Arena, Signal Lab, Case Rounds and Dino Clinic. The games list has its own link,
+Receptor Lab, Wizard Arena, Signal Lab, Case Rounds and Pill Run. The games list has its own link,
 `…/MPboardstudy/#games`.
 
 **▶️ Play: https://amangerian.github.io/MPboardstudy/**
@@ -51,7 +51,7 @@ and a Wizard's Escape run, and sits under any open clue or dialog. It is the `mb
 | Signal Lab | Cell map, solo | Second messengers: 18 antidepressant/serotonin cards and 8 mood-stabilizer cards — pick the pathway a receptor couples to and what the drug does to its messenger, or pin every site on a cell map where a mood stabilizer acts |
 | Wizard Arena | Battle, solo or two-wizard duel | Drug interactions: 32 psychiatric medications whose level is too weak or too strong — throw the CYP1A2/2C19/2D6/3A4 inhibitor or inducer that restores it, plus lithium's renal, valproate's and lamotrigine's glucuronidation twists |
 | Case Rounds *(beta)* | Case simulation, solo | One patient across visits in five chapters: interview on a clock, examine, order from the full formulary, set follow-up, live with the consequences; a review with teaching points after each chapter and an evidence-cited debrief. Case 1: a 28-year-old brought in by her sister |
-| Dino Clinic *(beta)* | Case game, solo; one case or a five-patient clinic day | Choosing depression treatment for the patient in front of you: 15 dinosaur patients (pregnancy, breastfeeding, older age, adolescence, obesity, long QTc, post-MI, cirrhosis, dialysis, epilepsy, chronic pain, psychosis, suicide risk, treatment resistance), a fixed menu of 38 treatments, then the next line from each new PHQ-9. Graded against the VA/DoD 2022 guideline and FDA labels. Not in Wizard's Escape |
+| Pill Run *(beta)* | Arcade lane-dodger, solo; shared board | Which patient factors rule an antidepressant out, make it a good fit, or only call for caution: 10 depression drugs, 47 factors, 91 tested pairings, graded against FDA labels, AGS Beers 2023, ACOG, VA/DoD and CPIC. Not in Wizard's Escape |
 
 The eight *coming soon* boards are finished and wizard-ready — every clue carries
 its `short` label and two hand-written `decoys` — but each is parked with
@@ -316,93 +316,51 @@ from deliberately all-wrong to attending — and its scoring was revised from th
 actual decision logs; the content was fact-checked before release. Nothing is
 saved; a run lasts as long as the page is open.
 
-**Dino Clinic** *(beta, December 2026)* is a depression-treatment case game in its own
-jungle palette (scoped to `#dinoView` and the `.dino` hub card). A dinosaur
-comes to the wizard for help — the wizard is the same drawing as Wizard's
-Escape, borrowed through `WIZ.art` — and the player treats it. A patient card
-beside the stage (below it on phones) lists what matters for that patient:
-age, pregnancy or postpartum and breastfeeding, BMI, QTc, kidneys, liver,
-heart and blood pressure, sleep (oversleeping or insomnia), seizures, chronic
-pain, psychotic features, suicide risk and other medicines. Abnormal findings
-get their own row with an icon and a one-line detail; normal ones are folded
-into a single "Checked and normal" line, followed by the history and the
-current plan. Only the obvious findings show on the animal itself: an egg bump
-in pregnancy, a nest of hatchlings after birth, a wider belly or visible ribs,
-yellow sclerae, drooping eyelids and floating Zs, a moon for insomnia, reading
-glasses, a cap on the teenager. After each pick the game names the findings
-that drove the answer.
+**Pill Run** *(beta, December 2026)* replaced the Dino Clinic case game. It is
+an arcade lane-dodger in a neon night-road
+palette (scoped to `#pillView` and the `.pill` hub card; `#dino-clinic` now
+redirects to `#pill-run`). The player is an antidepressant capsule. Rows of
+real patient factors roll toward it, one per lane: dodge what rules the drug out
+(a contraindication, an avoid, a recognised poor fit) or lose a life; catch what
+makes it a good fit for bonus points (missed ones come back once); roll safely
+through factors that are fine or only call for caution for this drug, even when
+they would sink another one. A caution is flagged with what the label asks for.
 
-The dinosaurs are drawn in code (`DC_ART`): flat colours with one ink outline
-traced around each silhouette by an SVG filter (`#dcInk`), species-specific
-heads, crests, plates and armour, and a mood that changes posture and face as
-the patient gets better or worse.
+**How a run goes.** The ten pills come in random order. The first two rows of
+each pill have two lanes, then the road widens to three. The same pill stays
+until every factor tested for it has come up, then a big "NEXT UP" banner names
+the next one and the road carries straight on. Nothing pauses: a hit costs one of
+three lives, and a pill cleared with no misses gives +500 and a life back. Speed
+rises a little every row (4.4 s down to 2.4 s from horizon to pill). A feedback
+bar above the road says what the pill just met and why; the end-of-run review
+lists every miss with its full reason and source, and every pill played.
 
-**The menu never changes.** Medications or Interventions, then the class
-(SSRIs, SNRIs, bupropion, mirtazapine, serotonin modulators, tricyclics, MAOIs,
-antipsychotic add-ons, lithium, ketamine and esketamine, neurosteroid;
-psychotherapy, brain stimulation, light and exercise, supplements and other),
-then the agent: 38 in all, traps included (psilocybin, omega-3, vagus nerve
-stimulation, St John's wort). A first visit takes one treatment, or two to
-combine. A follow-up picks an action — stay the course, raise or lower a dose
-(of a named medicine in the plan), switch, add, taper off — and, for switch or
-add, an agent from the same menu. Then the case goes through a time portal
-(click it to skip; with reduced motion there is none) and comes back weeks
-later with a new PHQ-9, shown with its percent change from baseline. The
-dinosaur's face and posture follow the score.
+**Content.** One drug-by-factor table (`PR_FACTORS`, `PR_DRUGS[].cells`):
+47 short-labelled factors across bupropion, mirtazapine, citalopram,
+paroxetine, duloxetine, amitriptyline, phenelzine, trazodone, sertraline and
+fluoxetine. Each cell is `contra` / `avoid` / `poor` (dodge), `good` (catch),
+`caution` / `fine` (safe lane), or blank (never shown for that drug). Safe lanes
+are dealt without replacement, so no factor repeats for a pill until its pool
+runs out, and never in the next two rows. The table is generated by a script
+from sources cited per cell (current FDA labels, AGS Beers 2023, ACOG CPG No. 5,
+the VA/DoD MDD guideline, CPIC 2018, LactMed and named trials) and was checked
+three times by a separate fact-checking pass.
 
-**Scoring:** best pick 100, acceptable 50, not recommended 0, and every pick
-gets its reasons: why not, or what is fair but not the best fit, plus the
-wizard's best pick and why. *Start a case* deals one random patient; *Start a
-clinic day* deals five in a row and ends on stars (85%, 65%, 40%); any patient
-can also be picked from the roster. The best clinic day and each patient's best
-percentage are kept in `localStorage` (`bsg.dino.v1`); nothing is shared.
+**Sound.** Original music made live with the Web Audio API (a synthwave loop:
+Am-F-C-G bass, arpeggio and drums) whose tempo rises with the road speed, plus
+sound effects. Music and effects each have their own toggle, remembered on the
+device.
 
-**The 15 patients, 41 decisions:** obesity with hypersomnia (bupropion); a
-pregnancy (psychotherapy first, then an SSRI, then breastfeeding); psychotic
-depression in the third trimester (ECT, then continuation treatment); severe
-postpartum depression while breastfeeding (sertraline plus psychotherapy;
-zuranolone acceptable); an older adult with insomnia and weight loss
-(mirtazapine); Child-Pugh B cirrhosis with back pain (escitalopram; duloxetine
-and sertraline are both traps); hemodialysis with diabetic neuropathy
-(sertraline; the duloxetine and lithium traps); six weeks after an MI
-(sertraline, after SADHART); epilepsy with smoking and hypersomnia (the
-bupropion trap); congenital long QT with insomnia (vortioxetine); a severe first
-episode (medication plus psychotherapy, then antipsychotic augmentation, then
-akathisia); two failed trials (rTMS, then ECT); active suicidal ideation with a
-plan (ECT, then lithium or continuation ECT); an adolescent (fluoxetine, CBT or
-IPT, and too early to judge at two weeks); and winter depression on the pill
-(light therapy; the St John's wort trap).
+**Shared board.** At the end of a run a player can post a name (up to 14
+characters) with score, pills finished and first-try percentage to
+`leaderboard/pill`; the top ten by score show on the menu and end screen. Like
+the other boards it needs its rules published (see below). The device best is
+kept in `localStorage` (`bsg.pill.v1`).
 
-**Answer key.** The VA/DoD MDD guideline (2022) sets the sequence: one treatment
-by preference for uncomplicated MDD and both for severe, persistent or
-recurrent MDD; an adequate trial of 6 to 12 weeks with 4 to 6 at a maximized
-dose; switch or augment after a partial or no response; rTMS after two failed
-trials; ketamine or esketamine as add-ons after several; ECT for severe MDD with
-psychosis, severe suicidality, a need for rapid response or several failures;
-at least 6 months after remission. The comorbidity calls come from FDA labels,
-ACOG CPG No. 5 (2023) and its zuranolone update, AACAP (2023), AGS Beers (2023)
-and the trials named in each explanation (SADHART, MIND-IT, CAST, ASCEND,
-Sackeim 2001, CORE, STOP-PD II, Emslie 2008, MIR).
-
-**Where the content lives.** `DC_CLASSES` and `DC_ITEMS` are the menu.
-`DC_RULES` holds each drug's trait rules: `contra` and `poor` make a pick not
-recommended, `caution` adds a note, `plus` says what fits. `DC_CASES` holds the
-patients and their decisions, each with explicit `keys` for the best and
-acceptable answers, the `why` text, and the plan carried into the next visit
-(`plan`, `carry`). A pick the keys do not name falls to the stage rules in the
-engine (`stageStart` and `stageNext` in `DINO`), which encode what VA/DoD allows
-at that point: what to avoid first, when a dose is already maximized, what may
-be switched or added, and what follows a finished ECT course. Every single pick
-(and the common combinations) at every decision, about 2,900 in all, was graded
-by script and reviewed, and the content
-was fact-checked by a separate pass before release (that pass changed the
-cirrhosis case, the ACOG wording, several renal and lactation rules and the
-PHQ-9 cut-offs for light therapy and St John's wort). The patients are
-fictional, doses are only sketched, and nothing is saved beyond the scores.
-It carries a beta badge on its card and title, and a disclaimer at the bottom of
-every Dino Clinic screen: not clinical guidance, not for decisions about real
-patients, no substitute for clinical judgment or current prescribing
-information, and no VA/DoD endorsement implied.
+It carries a beta badge and the same disclaimer as the rest of the site's case
+games: not clinical guidance, not for decisions about real patients, no
+substitute for clinical judgment or current prescribing information, and no
+VA/DoD endorsement implied.
 
 **Wizard's Escape** is a haunted-castle escape: each room's exit is blocked by
 three identical pieces of furniture, each labelled with a candidate answer, and
@@ -818,7 +776,7 @@ is what to paste — **Realtime Database → Rules** in the Firebase console, th
 belong in the repo. The same applies after the file changes: the Receptor Lab's
 `leaderboard/receptor` node was added to it later than the rest, and its
 `receptor-ad` and `receptor-mix` siblings later still, and Wizard Arena's
-`leaderboard/arena` last of all, so a database running
+`leaderboard/arena` after those, and Pill Run's `leaderboard/pill` last of all, so a database running
 older rules refuses to show or accept those runs, and the board says it is not
 published yet.
 
